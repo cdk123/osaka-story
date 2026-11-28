@@ -11,7 +11,8 @@
     "audit:mobile": "node scripts/audit-mobile.mjs",
     "deploy": "npm run build && npm run audit:mobile && npx --yes wrangler deploy",
     "lint:css": "stylelint \"src/**/*.astro\"",
-    "prebuild": "npm run lint:css"
+    "prebuild": "npm run lint:css",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "astro": "^7.4.13"

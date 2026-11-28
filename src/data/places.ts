@@ -1795,7 +1795,7 @@ export const places: Place[] = [
     phone: '06-6630-6230',
     openHours: '11:00~21:30',
     googleQuery: '天ぷら まきの 難波千日前店',
-    officialUrl: 'https://www.toridoll.com/shop/makino/',
+    officialUrl: 'https://tempura-makino.com/',
     image: '/images/places/tempura-makino.jpg',
     fingerOrderItems: [
       { nameJa: 'まきの定食 (玉子天付き)', nameKo: '마키노 정식 (반숙란 튀김 포함)' }

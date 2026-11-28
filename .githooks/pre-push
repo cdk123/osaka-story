@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "[pre-push] Running build (stylelint + astro build) and full mobile audit..."
+npm run build
+npm run audit:mobile

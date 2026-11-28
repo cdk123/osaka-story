@@ -5,287 +5,544 @@ import os from 'node:os';
 import { spawn } from 'node:child_process';
 
 const DIST_DIR = path.resolve('dist');
-const PORT = 4410;
-const CDP_PORT = 9334;
-const CHROME_PATH = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const WIDTHS = [360, 375];
+const HEIGHT = 800;
 
-const ROUTES = [
-  '/',
-  '/stories/',
-  '/stories/prologue/',
-  '/december/',
-  '/places/',
-  '/places/harijyu/',
-  '/survival/',
-  '/picks/'
-];
-
-const MIME = {
+const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
-  '.png': 'image/png',
   '.webp': 'image/webp',
-  '.avif': 'image/avif',
-  '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
-  '.json': 'application/json; charset=utf-8',
-  '.webmanifest': 'application/manifest+json; charset=utf-8'
+  '.woff': 'font/woff',
+  '.ico': 'image/x-icon',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
 };
 
-function startServer() {
-  const server = http.createServer((req, res) => {
-    const reqUrl = new URL(req.url || '/', `http://127.0.0.1:${PORT}`);
-    let pathname = decodeURIComponent(reqUrl.pathname);
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-    if (pathname.endsWith('/')) {
-      pathname = path.join(pathname, 'index.html');
-    } else if (!path.extname(pathname)) {
-      const asDir = path.join(DIST_DIR, pathname, 'index.html');
-      if (fs.existsSync(asDir)) {
-        pathname = path.join(pathname, 'index.html');
+function findChrome() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+  ].filter(Boolean);
+
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) {
+      return candidate;
+    }
+  }
+  throw new Error(`Google Chrome binary not found. Checked: ${candidates.join(', ')}`);
+}
+
+function discoverRoutes(distDir) {
+  if (!fs.existsSync(distDir)) {
+    throw new Error(`dist directory not found at ${distDir}. Run npm run build first.`);
+  }
+
+  const routes = [];
+
+  function walk(currentDir) {
+    const entries = fs.readdirSync(currentDir, { withFileTypes: true });
+    for (const entry of entries) {
+      if (entry.name.startsWith('_')) continue;
+      const fullPath = path.join(currentDir, entry.name);
+      if (entry.isDirectory()) {
+        walk(fullPath);
+      } else if (entry.isFile() && entry.name === 'index.html') {
+        const relDir = path.relative(distDir, currentDir);
+        const route = relDir === '' ? '/' : `/${relDir.split(path.sep).join('/')}/`;
+        routes.push(route);
       }
     }
+  }
 
-    const filePath = path.join(DIST_DIR, pathname);
-    if (!filePath.startsWith(DIST_DIR) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-      res.writeHead(404);
-      res.end('Not Found');
-      return;
+  walk(distDir);
+
+  if (fs.existsSync(path.join(distDir, '404.html'))) {
+    routes.push('/404.html');
+  }
+
+  routes.sort((a, b) => {
+    if (a === '/') return -1;
+    if (b === '/') return 1;
+    if (a === '/404.html') return 1;
+    if (b === '/404.html') return -1;
+    return a.localeCompare(b);
+  });
+
+  return routes;
+}
+
+function startStaticServer(distDir) {
+  const server = http.createServer((req, res) => {
+    try {
+      const reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
+      let reqPath = decodeURIComponent(reqUrl.pathname);
+
+      if (reqPath.endsWith('/')) {
+        reqPath = `${reqPath}index.html`;
+      } else if (!path.extname(reqPath)) {
+        const asHtmlIndex = path.join(distDir, reqPath, 'index.html');
+        if (fs.existsSync(asHtmlIndex)) {
+          reqPath = path.join(reqPath, 'index.html');
+        }
+      }
+
+      const resolved = path.resolve(distDir, `.${reqPath}`);
+      if (!resolved.startsWith(distDir) || !fs.existsSync(resolved) || fs.statSync(resolved).isDirectory()) {
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('Not found');
+        return;
+      }
+
+      const ext = path.extname(resolved).toLowerCase();
+      res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+      fs.createReadStream(resolved).pipe(res);
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end(String(err));
     }
-
-    const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
-    fs.createReadStream(filePath).pipe(res);
   });
 
   return new Promise((resolve, reject) => {
     server.on('error', reject);
-    server.listen(PORT, '127.0.0.1', () => resolve(server));
+    server.listen(0, '127.0.0.1', () => {
+      const addr = server.address();
+      resolve({ server, port: addr.port });
+    });
   });
 }
 
-async function waitForCdp(timeoutMs = 15000) {
-  const start = Date.now();
-  while (Date.now() - start < timeoutMs) {
-    try {
-      const res = await fetch(`http://127.0.0.1:${CDP_PORT}/json/list`);
-      if (res.ok) {
-        const list = await res.json();
-        const page = list.find((t) => t.type === 'page');
-        if (page) return page;
-      }
-    } catch {}
-    await new Promise((r) => setTimeout(r, 200));
+async function launchChrome(chromePath) {
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'osaka-audit-chrome-'));
+  const args = [
+    '--headless=new',
+    '--disable-gpu',
+    '--disable-dev-shm-usage',
+    '--remote-debugging-port=0',
+    `--user-data-dir=${userDataDir}`,
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--mute-audio',
+  ];
+  if (process.env.CI) {
+    args.push('--no-sandbox', '--disable-setuid-sandbox');
   }
-  throw new Error('CDP 연결 시간 초과');
-}
+  args.push('about:blank');
 
-function createCdpClient(wsUrl) {
-  const ws = new WebSocket(wsUrl);
-  let id = 0;
-  const pending = new Map();
+  const proc = spawn(chromePath, args, { stdio: ['ignore', 'pipe', 'pipe'] });
 
-  ws.addEventListener('message', (e) => {
-    const m = JSON.parse(e.data);
-    if (m.id && pending.has(m.id)) {
-      const { resolve, reject } = pending.get(m.id);
-      pending.delete(m.id);
-      if (m.error) reject(new Error(m.error.message));
-      else resolve(m.result);
-    }
+  let wsUrl = null;
+  let stderrBuf = '';
+
+  await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new Error(`Timed out waiting for Chrome DevTools WS URL. stderr: ${stderrBuf}`));
+    }, 15000);
+
+    const onData = (chunk) => {
+      const text = chunk.toString();
+      stderrBuf += text;
+      const match = stderrBuf.match(/DevTools listening on (ws:\/\/[^\s]+)/);
+      if (match) {
+        wsUrl = match[1];
+        clearTimeout(timer);
+        resolve();
+      }
+    };
+
+    proc.stderr.on('data', onData);
+    proc.stdout.on('data', onData);
+    proc.once('exit', (code) => {
+      if (!wsUrl) {
+        clearTimeout(timer);
+        reject(new Error(`Chrome exited early with code ${code}. stderr: ${stderrBuf}`));
+      }
+    });
   });
 
-  const send = (method, params = {}) =>
-    new Promise((resolve, reject) => {
-      const i = ++id;
-      pending.set(i, { resolve, reject });
-      ws.send(JSON.stringify({ id: i, method, params }));
+  // Get first page target WebSocket URL
+  const parsedWs = new URL(wsUrl);
+  const targetsRes = await fetch(`http://127.0.0.1:${parsedWs.port}/json/list`);
+  const targets = await targetsRes.json();
+  const pageTarget = targets.find((t) => t.type === 'page') || targets[0];
+  if (!pageTarget?.webSocketDebuggerUrl) {
+    throw new Error('No inspectable page target returned by Chrome DevTools.');
+  }
+
+  return { proc, userDataDir, pageWsUrl: pageTarget.webSocketDebuggerUrl };
+}
+
+async function closeChrome(proc, userDataDir) {
+  if (proc && proc.exitCode === null && !proc.killed) {
+    proc.kill('SIGTERM');
+    await Promise.race([
+      new Promise((resolve) => proc.once('exit', resolve)),
+      sleep(2000).then(() => {
+        if (proc.exitCode === null) {
+          proc.kill('SIGKILL');
+        }
+      }),
+    ]);
+  }
+  if (userDataDir) {
+    try {
+      fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
+    } catch {
+      // Ignore cleanup race on temp profile dir
+    }
+  }
+}
+
+class CDPClient {
+  constructor(wsUrl) {
+    this.ws = new WebSocket(wsUrl);
+    this.nextId = 1;
+    this.pending = new Map();
+    this.listeners = new Map();
+  }
+
+  async connect() {
+    await new Promise((resolve, reject) => {
+      this.ws.addEventListener('open', resolve, { once: true });
+      this.ws.addEventListener('error', reject, { once: true });
     });
 
-  return {
-    ready: new Promise((resolve, reject) => {
-      ws.addEventListener('open', resolve, { once: true });
-      ws.addEventListener('error', reject, { once: true });
-    }),
-    send,
-    evalJs: async (expression) => {
-      const res = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
-      if (res.exceptionDetails) {
-        throw new Error(res.exceptionDetails.text || 'Runtime.evaluate failed');
+    this.ws.addEventListener('message', (event) => {
+      const msg = JSON.parse(event.data);
+      if (msg.id) {
+        const entry = this.pending.get(msg.id);
+        if (entry) {
+          this.pending.delete(msg.id);
+          if (msg.error) {
+            entry.reject(new Error(`${entry.method}: ${msg.error.message}`));
+          } else {
+            entry.resolve(msg.result);
+          }
+        }
+      } else if (msg.method) {
+        const set = this.listeners.get(msg.method);
+        if (set) {
+          for (const cb of set) cb(msg.params || {});
+        }
       }
-      return res.result?.value;
-    },
-    close: () => ws.close()
-  };
+    });
+  }
+
+  send(method, params = {}) {
+    const id = this.nextId++;
+    return new Promise((resolve, reject) => {
+      this.pending.set(id, { method, resolve, reject });
+      this.ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+
+  on(method, cb) {
+    if (!this.listeners.has(method)) {
+      this.listeners.set(method, new Set());
+    }
+    this.listeners.get(method).add(cb);
+    return () => this.listeners.get(method)?.delete(cb);
+  }
+
+  waitForEvent(method, timeoutMs = 5000) {
+    return new Promise((resolve) => {
+      let done = false;
+      const off = this.on(method, (params) => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        off();
+        resolve({ timedOut: false, params });
+      });
+      const timer = setTimeout(() => {
+        if (done) return;
+        done = true;
+        off();
+        resolve({ timedOut: true, params: null });
+      }, timeoutMs);
+    });
+  }
+
+  close() {
+    try {
+      this.ws.close();
+    } catch {
+      // Ignore close error
+    }
+  }
 }
 
-const AUDIT_FN = (width) => `(() => {
+const AUDIT_PAGE_FN = `async () => {
+  const issues = [];
   const vw = window.innerWidth;
-  const sw = document.documentElement.scrollWidth;
-  const overflow = vw !== ${width} || sw > ${width};
 
-  const interactiveSel = 'a[href], button, select, input, textarea, [role="tab"], summary';
-  const seen = new Set();
-  const smallTargets = [];
-  const smallInputs = [];
-
-  for (const el of document.querySelectorAll(interactiveSel)) {
-    if (seen.has(el)) continue;
-    seen.add(el);
-
-    if (el.closest('[hidden]')) continue;
-    const dlg = el.closest('dialog');
-    if (dlg && !dlg.hasAttribute('open')) continue;
-
+  const isVisible = (el) => {
+    if (!el || el.nodeType !== 1) return false;
+    if (el.closest('[hidden], .sr-only')) return false;
     const cs = getComputedStyle(el);
-    if (cs.visibility === 'hidden' || cs.display === 'none') continue;
-
+    if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) {
+      return false;
+    }
     const r = el.getBoundingClientRect();
-    if (r.width === 0 || r.height === 0) continue;
+    return r.width > 0 && r.height > 0;
+  };
 
-    // 폼 요소 폰트 크기 검사 (16px 미만 시 iOS 자동 확대)
-    if (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) {
-      const fs = parseFloat(cs.fontSize);
-      if (fs < 16) {
-        smallInputs.push({
-          tag: el.tagName.toLowerCase(),
-          id: el.id || '',
-          cls: (el.className || '').toString().trim().split(/\\s+/)[0] || '',
-          fontSize: Number(fs.toFixed(1))
+  const isInsideHorizontalRail = (el) => {
+    let cur = el;
+    while (cur && cur !== document.documentElement && cur !== document.body) {
+      const cs = getComputedStyle(cur);
+      if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && cur.scrollWidth > cur.clientWidth + 1) {
+        return true;
+      }
+      cur = cur.parentElement;
+    }
+    return false;
+  };
+
+  const describeEl = (el) => {
+    const tag = el.tagName.toLowerCase();
+    const id = el.id ? '#' + el.id : '';
+    const cls = typeof el.className === 'string' && el.className.trim()
+      ? '.' + el.className.trim().split(/\\s+/).slice(0, 2).join('.')
+      : '';
+    const text = (el.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 28);
+    return tag + id + cls + (text ? '("' + text + '")' : '');
+  };
+
+  // 1. Viewport / document horizontal overflow
+  if (document.documentElement.scrollWidth > vw + 1) {
+    issues.push({
+      type: 'viewport-overflow',
+      detail: 'scrollWidth=' + document.documentElement.scrollWidth + ' > innerWidth=' + vw,
+    });
+  }
+
+  // 2. Non-rail element horizontal overflow
+  for (const el of document.querySelectorAll('body *')) {
+    if (!isVisible(el) || isInsideHorizontalRail(el)) continue;
+    const r = el.getBoundingClientRect();
+    if (r.right > vw + 1.5 || r.left < -1.5) {
+      issues.push({
+        type: 'non-rail-overflow',
+        detail: describeEl(el) + ' rect=[' + Math.round(r.left) + '..' + Math.round(r.right) + '] vw=' + vw,
+      });
+    }
+  }
+
+  // 3. Touch targets < 44px (excluding inline <a>)
+  const interactiveSelector = 'a, button, summary, input:not([type="hidden"]), select, textarea, [role="button"], [role="tab"]';
+  for (const el of document.querySelectorAll(interactiveSelector)) {
+    if (!isVisible(el)) continue;
+    const cs = getComputedStyle(el);
+    if (el.tagName === 'A' && cs.display === 'inline') continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 43.5 || r.height < 43.5) {
+      issues.push({
+        type: 'small-touch-target',
+        detail: describeEl(el) + ' size=' + r.width.toFixed(1) + 'x' + r.height.toFixed(1),
+      });
+    }
+  }
+
+  // 4. Form controls < 16px (iOS auto-zoom)
+  for (const el of document.querySelectorAll('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), select, textarea')) {
+    if (!isVisible(el)) continue;
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    if (fs < 15.9) {
+      issues.push({
+        type: 'small-input-font',
+        detail: describeEl(el) + ' fontSize=' + fs + 'px',
+      });
+    }
+  }
+
+  // 5. Visible text < 12px
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const checkedFontEls = new Set();
+  let node;
+  while ((node = walker.nextNode())) {
+    if (!node.nodeValue || !node.nodeValue.trim()) continue;
+    const el = node.parentElement;
+    if (!el || checkedFontEls.has(el)) continue;
+    checkedFontEls.add(el);
+    if (el.closest('script, style, noscript, svg, [hidden], .sr-only')) continue;
+    if (!isVisible(el)) continue;
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    if (fs < 11.9) {
+      issues.push({
+        type: 'small-text',
+        detail: describeEl(el) + ' fontSize=' + fs + 'px',
+      });
+    }
+  }
+
+  // 6. Missing or empty alt on <img>
+  for (const img of document.querySelectorAll('img')) {
+    const alt = img.getAttribute('alt');
+    if (alt === null || alt.trim() === '') {
+      issues.push({
+        type: 'missing-alt',
+        detail: 'img src=' + (img.getAttribute('src') || '(none)'),
+      });
+    }
+  }
+
+  // 8. #open-show-dialog interactive check when present
+  const showTrigger = document.getElementById('open-show-dialog');
+  if (showTrigger) {
+    showTrigger.click();
+    await new Promise((r) => setTimeout(r, 120));
+    const dialog = document.querySelector('dialog[open]') || document.getElementById('show-dialog');
+    if (!dialog || !dialog.open) {
+      issues.push({
+        type: 'dialog-open-failed',
+        detail: '#open-show-dialog did not open dialog',
+      });
+    } else {
+      const dlgRect = dialog.getBoundingClientRect();
+      if (dialog.scrollWidth > dialog.clientWidth + 1 || dlgRect.right > vw + 1.5 || dlgRect.left < -1.5) {
+        issues.push({
+          type: 'dialog-overflow',
+          detail: 'dialog scrollWidth=' + dialog.scrollWidth + ' clientWidth=' + dialog.clientWidth + ' vw=' + vw,
+        });
+      }
+      const tabs = dialog.querySelectorAll('[role="tab"], .show-tab');
+      if (tabs.length >= 2) {
+        const tabList = tabs[0].parentElement;
+        if (tabList && tabList.scrollWidth > tabList.clientWidth + 1) {
+          issues.push({
+            type: 'dialog-tab-overflow',
+            detail: 'tablist scrollWidth=' + tabList.scrollWidth + ' > clientWidth=' + tabList.clientWidth,
+          });
+        }
+      }
+      for (const btn of dialog.querySelectorAll('button, [role="tab"], a')) {
+        if (!isVisible(btn)) continue;
+        const br = btn.getBoundingClientRect();
+        if (br.width < 43.5 || br.height < 43.5) {
+          issues.push({
+            type: 'dialog-small-touch-target',
+            detail: describeEl(btn) + ' size=' + br.width.toFixed(1) + 'x' + br.height.toFixed(1),
+          });
+        }
+      }
+      const closeBtn = dialog.querySelector('[data-close-dialog], .dialog-close, button[aria-label*="닫기"], button[value="cancel"]');
+      if (closeBtn) {
+        closeBtn.click();
+      } else {
+        dialog.close();
+      }
+      await new Promise((r) => setTimeout(r, 60));
+      if (dialog.open) {
+        issues.push({
+          type: 'dialog-close-failed',
+          detail: 'dialog remained open after close',
         });
       }
     }
-
-    // 유일한 예외: 문장 안의 inline 링크(display === 'inline')
-    if (el.tagName === 'A' && cs.display === 'inline') continue;
-
-    const minSide = Math.min(r.width, r.height);
-    if (minSide < 44) {
-      smallTargets.push({
-        tag: el.tagName.toLowerCase(),
-        cls: (el.className && typeof el.className === 'string' ? el.className.trim().split(/\\s+/)[0] : '') || el.id || el.tagName.toLowerCase(),
-        w: Math.round(r.width),
-        h: Math.round(r.height),
-        txt: (el.innerText || el.getAttribute('aria-label') || '').trim().replace(/\\s+/g, ' ').slice(0, 20)
-      });
-    }
   }
 
-  // 클래스별 집계
-  const targetSummary = {};
-  for (const t of smallTargets) {
-    const k = t.cls + ':' + t.w + 'x' + t.h;
-    if (!targetSummary[k]) targetSummary[k] = { ...t, count: 0 };
-    targetSummary[k].count++;
-  }
-
-  return {
-    vw,
-    sw,
-    overflow,
-    smallTargetCount: smallTargets.length,
-    smallTargets: Object.values(targetSummary).sort((a, b) => b.count - a.count),
-    smallInputs
-  };
-})()`;
+  return issues;
+}`;
 
 async function main() {
-  if (!fs.existsSync(DIST_DIR)) {
-    console.error('dist 폴더가 없습니다. 먼저 npm run build를 실행하세요.');
-    process.exit(1);
-  }
+  const routes = discoverRoutes(DIST_DIR);
+  const chromePath = findChrome();
+  const { server, port } = await startStaticServer(DIST_DIR);
+  const { proc, userDataDir, pageWsUrl } = await launchChrome(chromePath);
+  const cdp = new CDPClient(pageWsUrl);
 
-  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'osaka-audit-'));
-  const server = await startServer();
-  const chrome = spawn(
-    CHROME_PATH,
-    [
-      '--headless=new',
-      `--remote-debugging-port=${CDP_PORT}`,
-      `--user-data-dir=${userDataDir}`,
-      '--disable-gpu',
-      '--no-first-run',
-      '--no-default-browser-check',
-      'about:blank'
-    ],
-    { stdio: 'ignore' }
-  );
-
-  let client;
-  let hasFailures = false;
+  const failures = [];
+  let totalChecks = 0;
 
   try {
-    const page = await waitForCdp();
-    client = createCdpClient(page.webSocketDebuggerUrl);
-    await client.ready;
-    await client.send('Page.enable');
-    await client.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+    await cdp.connect();
+    await cdp.send('Page.enable');
+    await cdp.send('Runtime.enable');
+    await cdp.send('Log.enable');
+
+    let runtimeErrors = [];
+    cdp.on('Runtime.exceptionThrown', (params) => {
+      const text = params.exceptionDetails?.exception?.description || params.exceptionDetails?.text || 'Runtime exception';
+      runtimeErrors.push(text);
+    });
+    cdp.on('Log.entryAdded', (params) => {
+      if (params.entry?.level === 'error') {
+        runtimeErrors.push(params.entry.text || 'Log error');
+      }
+    });
+    cdp.on('Runtime.consoleAPICalled', (params) => {
+      if (params.type === 'error') {
+        const text = (params.args || []).map((a) => a.value ?? a.description ?? '').join(' ').trim();
+        runtimeErrors.push(text || 'console.error');
+      }
+    });
 
     for (const width of WIDTHS) {
-      await client.send('Emulation.setDeviceMetricsOverride', {
+      await cdp.send('Emulation.setDeviceMetricsOverride', {
         width,
-        height: 740,
+        height: HEIGHT,
         deviceScaleFactor: 2,
-        mobile: true
+        mobile: true,
       });
 
-      for (const route of ROUTES) {
-        await client.send('Page.navigate', { url: `http://127.0.0.1:${PORT}${route}` });
-        await new Promise((r) => setTimeout(r, 900));
-        const res = await client.evalJs(AUDIT_FN(width));
+      for (const route of routes) {
+        totalChecks += 1;
+        runtimeErrors = [];
+        const url = `http://127.0.0.1:${port}${route}`;
+        const loadedPromise = cdp.waitForEvent('Page.loadEventFired', 5000);
+        await cdp.send('Page.navigate', { url });
+        await loadedPromise;
+        await sleep(150);
 
-        const routeFailed = res.overflow || res.smallTargetCount > 0 || res.smallInputs.length > 0;
-        if (routeFailed) hasFailures = true;
+        const evalRes = await cdp.send('Runtime.evaluate', {
+          expression: `(${AUDIT_PAGE_FN})()`,
+          awaitPromise: true,
+          returnByValue: true,
+        });
 
-        const status = routeFailed ? 'FAIL' : 'PASS';
-        console.log(`[${status}] width=${width} route=${route} vw=${res.vw} scrollW=${res.sw} under44=${res.smallTargetCount} smallInputs=${res.smallInputs.length}`);
-
-        if (res.overflow) {
-          console.log(`  - 가로 넘침: innerWidth=${res.vw}, scrollWidth=${res.sw} (기준 ${width})`);
+        const pageIssues = Array.isArray(evalRes?.result?.value) ? evalRes.result.value : [];
+        for (const err of runtimeErrors) {
+          pageIssues.push({ type: 'console-or-runtime-error', detail: err });
         }
-        if (res.smallInputs.length > 0) {
-          console.log(`  - 16px 미만 입력창: ${res.smallInputs.map((i) => `${i.tag}#${i.id}(${i.fontSize}px)`).join(', ')}`);
-        }
-        if (res.smallTargets.length > 0) {
-          for (const t of res.smallTargets.slice(0, 15)) {
-            console.log(`  - 44px 미만 (${t.count}개): .${t.cls} [${t.w}x${t.h}] "${t.txt}"`);
-          }
-          if (res.smallTargets.length > 15) {
-            console.log(`  - ... 외 ${res.smallTargets.length - 15}개 유형`);
-          }
+
+        if (pageIssues.length > 0) {
+          failures.push({ width, route, issues: pageIssues });
         }
       }
     }
   } finally {
-    if (client) client.close();
-    if (chrome.exitCode === null) {
-      await new Promise((resolve) => {
-        const timer = setTimeout(() => {
-          chrome.kill('SIGKILL');
-          resolve();
-        }, 2000);
-        chrome.once('exit', () => {
-          clearTimeout(timer);
-          resolve();
-        });
-        chrome.kill('SIGTERM');
-      });
-    }
-    server.close();
-    try {
-      fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
-    } catch {}
+    cdp.close();
+    await closeChrome(proc, userDataDir);
+    await new Promise((resolve) => server.close(resolve));
   }
 
-  if (hasFailures) {
-    console.error('\n모바일 회귀 검사 실패: 위 위반 사항을 해결해야 합니다.');
-    process.exit(1);
+  console.log(`Mobile audit summary: routes=${routes.length}, widths=[${WIDTHS.join(', ')}], pageRuns=${totalChecks}, failedPages=${failures.length}`);
+
+  if (failures.length > 0) {
+    for (const failure of failures) {
+      console.error(`\n[FAIL] ${failure.width}px ${failure.route}`);
+      for (const issue of failure.issues) {
+        console.error(`  - ${issue.type}: ${issue.detail}`);
+      }
+    }
+    process.exitCode = 1;
+  } else {
+    console.log('PASS: All routes passed all mobile audit checks with 0 violations.');
   }
-  console.log('\n모바일 회귀 검사 통과: 모든 경로에서 위반 0건');
 }
 
 main().catch((err) => {
