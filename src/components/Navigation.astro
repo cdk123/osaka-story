@@ -1,8 +1,10 @@
 ---
+import { places } from '../data/places';
+
 const tabs = [
   { href: '/', label: '홈·도시', shortLabel: '홈', icon: '🏠', sub: '스토리포털·부산비교·6대구역' },
   { href: '/stories/', label: '오사카 이야기', shortLabel: '이야기', icon: '📖', sub: '프롤로그~8장·별책' },
-  { href: '/places/', label: '맛집·명소 도감', shortLabel: '도감', icon: '🍽️', sub: '89곳·맛집·명소·장인' },
+  { href: '/places/', label: '맛집·명소 도감', shortLabel: '도감', icon: '🍽️', sub: `${places.length}곳·맛집·명소·장인` },
   { href: '/picks/', label: '내 찜 바구니', shortLabel: '찜', icon: '♥', sub: '권역별 동선', isPicks: true },
   { href: '/survival/', label: '초보 생존·사투리', shortLabel: '생존', icon: '🚇', sub: '공항·교통·예절·음성방언' }
 ];

@@ -129,7 +129,7 @@ export const districts: CityDistrict[] = [
     characterKo: '쇼와 레트로의 원초적 에너지와 300m 초고층 아베노 하루카스의 대비',
     highlights: ['츠텐카쿠 전망대 & 빌리켄 신상', '원조 쿠시카츠 거리', '아베노 하루카스 300 전망대', '시텐노지 1400년 사찰'],
     subwayStations: ['텐노지역', '에비스초역', '도부츠엔마에역'],
-    description: '1912년 파리의 에펠탑을 모티브로 세워진 츠텐카쿠 탑과 서민들의 꼬치튀김(쿠시카츠)이 탄생한 레트로의 성지 신세카이, 그리고 건너편에 일본 최고 높이의 초현대 빌딩 아베노 하루카스가 극적인 시간 여행을 선사합니다.',
+    description: '1912년 파리의 에펠탑을 모티브로 세워진 츠텐카쿠 탑과 서민들의 꼬치튀김(쿠시카츠)이 탄생한 레트로의 성지 신세카이, 그리고 건너편에 서일본 최고층(높이 300m · 일본 2위) 초현대 빌딩 아베노 하루카스가 극적인 시간 여행을 선사합니다.',
     color: '#B8860B',
     image: '/images/city/district-tennoji.jpg',
     googleQuery: '新世界 通天閣 天王寺',
@@ -191,8 +191,8 @@ export const markets: TraditionalMarket[] = [
     access: '오사카메트로 미도스지선·요츠바시선 다이코쿠초역 1번 출구 도보 3분',
     image: '/images/city/market-kizu.jpg',
     googleQuery: '大阪木津卸売市場',
-    placeId: 'honke-shibato',
-    placeLabel: '300년 마무시 장어 본가 시바토 보기 →'
+    placeId: 'kizu-market',
+    placeLabel: '키즈 도매시장 새벽 미식 가이드 보기 →'
   },
   {
     nameKo: '덴진바시스지 상점가',
@@ -203,8 +203,8 @@ export const markets: TraditionalMarket[] = [
     access: '오사카메트로 사카이스지선 오기마치역 / 미나미모리마치역 직결',
     image: '/images/city/market-tenjinbashi.jpg',
     googleQuery: '天神橋筋商店街 大阪',
-    placeId: 'sumiyoshi-taisha-hatsumode',
-    placeLabel: '오사카 텐만구 & 스미요시 축제 보기 →'
+    placeId: 'tenjinbashisuji-street',
+    placeLabel: '덴진바시스지 상점가 가이드 보기 →'
   }
 ];
 

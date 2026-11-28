@@ -23,7 +23,7 @@ export const GET: APIRoute = () => {
   ];
 
   const swCode = `// PWA Service Worker for Osaka Story (Network-First for HTML, Stale-While-Revalidate for Assets)
-const CACHE_NAME = 'osaka-story-v10';
+const CACHE_NAME = 'osaka-story-v11';
 const ASSETS_TO_CACHE = ${JSON.stringify(precacheUrls, null, 2)};
 
 self.addEventListener('install', (event) => {

@@ -2,6 +2,7 @@
 import { Font } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Navigation from '../components/Navigation.astro';
+import { places } from '../data/places';
 
 interface Props {
   title?: string;
@@ -10,7 +11,7 @@ interface Props {
 
 const {
   title = "알면 맛있는 오사카 — 친구처럼 들려주는 오사카 음식·역사·골목 이야기",
-  description = "스토리를 먼저 읽고 즐기는 오사카! 400년 음식·역사 화보 스토리텔링, 12월·연말연시 풍습(코모다루·그라코로), 89곳 엄선 맛집·명소 도감, 초보 생존 가이드와 스마트 찜 바구니"
+  description = `스토리를 먼저 읽고 즐기는 오사카! 400년 음식·역사 화보 스토리텔링, 12월·연말연시 풍습(코모다루·그라코로), ${places.length}곳 엄선 맛집·명소 도감, 초보 생존 가이드와 스마트 찜 바구니`
 } = Astro.props;
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-story.sonagicreative.workers.dev';
