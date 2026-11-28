@@ -23,13 +23,13 @@ const placesLite = places.map((p) => ({
       </div>
     </div>
     <div class="banner-actions">
-      <button type="button" id="btn-merge-picks" class="banner-btn btn-merge">
+      <button type="button" id="btn-merge-picks" class="btn btn--primary banner-btn">
         ➕ 내 찜에 합치기
       </button>
-      <button type="button" id="btn-replace-picks" class="banner-btn btn-replace">
+      <button type="button" id="btn-replace-picks" class="btn btn--secondary banner-btn">
         🔄 새 목록으로 교체
       </button>
-      <button type="button" id="btn-ignore-picks" class="banner-btn btn-ignore">
+      <button type="button" id="btn-ignore-picks" class="btn banner-btn btn-ignore">
         👀 구경만 하기
       </button>
     </div>
@@ -45,12 +45,12 @@ const placesLite = places.map((p) => ({
     </div>
 
     <div class="picks-global-actions">
-      <button type="button" id="btn-share-picks-link" class="action-share-link">
+      <button type="button" id="btn-share-picks-link" class="btn btn--primary action-share-link">
         <span class="icon">🔗</span>
         <span>카톡·친구 공유 링크 복사</span>
       </button>
 
-      <button type="button" id="btn-clear-all-picks" class="action-clear-all" title="전체 삭제">
+      <button type="button" id="btn-clear-all-picks" class="btn action-clear-all" title="전체 삭제">
         비우기
       </button>
     </div>
@@ -63,7 +63,7 @@ const placesLite = places.map((p) => ({
     <p class="empty-desc">
       [도감]에서 마음에 드는 가게 카드의 하트(♥)를 눌러보세요!
     </p>
-    <a href="/places/" class="btn-primary-action">
+    <a href="/places/" class="btn btn--secondary btn-primary-action">
       🔍 맛집·명소 둘러보러 가기
     </a>
   </div>
@@ -108,6 +108,17 @@ const placesLite = places.map((p) => ({
   </div>
 
   <script type="application/json" id="places-lite" set:html={JSON.stringify(placesLite)}></script>
+
+  <dialog id="picks-confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-dialog-title">
+    <form method="dialog" class="confirm-shell">
+      <h3 id="confirm-dialog-title" class="confirm-title">확인</h3>
+      <p id="confirm-dialog-msg" class="confirm-msg"></p>
+      <div class="confirm-actions">
+        <button type="submit" value="cancel" class="btn btn-cancel">취소</button>
+        <button type="submit" value="confirm" class="btn btn--primary">확인</button>
+      </div>
+    </form>
+  </dialog>
 </div>
 
 <style>
@@ -128,10 +139,6 @@ const placesLite = places.map((p) => ({
     flex-direction: column;
     gap: 12px;
     box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15);
-  }
-
-  .shared-banner[hidden] {
-    display: none !important;
   }
 
   .banner-content {
@@ -235,11 +242,6 @@ const placesLite = places.map((p) => ({
     font-size: var(--fs-sm);
     font-weight: var(--fw-bold);
     box-shadow: 0 2px 6px rgba(214, 59, 34, 0.25);
-    transition: all 0.15s ease;
-  }
-
-  .action-share-link:hover {
-    background: #B52812;
   }
 
   .action-clear-all {
@@ -253,9 +255,50 @@ const placesLite = places.map((p) => ({
     font-weight: var(--fw-regular);
   }
 
-  .action-clear-all:hover {
-    color: #EF4444;
-    border-color: #FCA5A5;
+  .confirm-dialog {
+    margin: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    padding: 0;
+    max-width: min(360px, calc(100vw - 32px));
+    width: 100%;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.25);
+  }
+
+  .confirm-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+  }
+
+  .confirm-shell {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .confirm-title {
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
+    color: #0F172A;
+  }
+
+  .confirm-msg {
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
+    line-height: var(--lh-ui);
+  }
+
+  .confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .btn-cancel {
+    background: #F1F5F9;
+    color: var(--text-sub);
+    border-color: #CBD5E1;
   }
 
   /* 빈 상태 */
@@ -563,7 +606,7 @@ const placesLite = places.map((p) => ({
 
           const removeBtn = document.createElement('button');
           removeBtn.type = 'button';
-          removeBtn.className = 'picked-lite-remove picked';
+          removeBtn.className = 'icon-btn picked-lite-remove picked';
           removeBtn.setAttribute('data-pick-toggle', place.id);
           removeBtn.setAttribute('aria-pressed', 'true');
           removeBtn.setAttribute('aria-label', `${place.nameKo} 찜 해제`);
@@ -607,12 +650,31 @@ const placesLite = places.map((p) => ({
       });
     }
 
+    const confirmDialog = document.getElementById('picks-confirm-dialog') as HTMLDialogElement | null;
+    const confirmTitle = document.getElementById('confirm-dialog-title');
+    const confirmMsg = document.getElementById('confirm-dialog-msg');
+
+    function askConfirm(title: string, msg: string): Promise<boolean> {
+      return new Promise((resolve) => {
+        if (!confirmDialog) {
+          resolve(false);
+          return;
+        }
+        if (confirmTitle) confirmTitle.textContent = title;
+        if (confirmMsg) confirmMsg.textContent = msg;
+        confirmDialog.addEventListener('close', () => {
+          resolve(confirmDialog.returnValue === 'confirm');
+        }, { once: true });
+        confirmDialog.showModal();
+      });
+    }
+
     const clearAllBtn = document.getElementById('btn-clear-all-picks');
     if (clearAllBtn) {
-      clearAllBtn.addEventListener('click', () => {
+      clearAllBtn.addEventListener('click', async () => {
         const myPicks = sanitize(getPicks());
         if (myPicks.length === 0) return;
-        if (confirm('찜한 모든 장소를 삭제하시겠습니까?')) {
+        if (await askConfirm('찜 목록 비우기', '찜한 모든 장소를 삭제하시겠습니까?')) {
           setPicks([]);
           toast('찜 목록을 비웠습니다.');
         }
@@ -659,8 +721,8 @@ const placesLite = places.map((p) => ({
       toast('친구의 찜 목록이 내 찜에 안전하게 합쳐졌습니다!');
     });
 
-    document.getElementById('btn-replace-picks')?.addEventListener('click', () => {
-      if (confirm('기존 내 찜 목록을 지우고 친구의 찜 목록으로 완전히 교체하시겠습니까?')) {
+    document.getElementById('btn-replace-picks')?.addEventListener('click', async () => {
+      if (await askConfirm('찜 목록 교체', '기존 내 찜 목록을 지우고 친구의 찜 목록으로 완전히 교체하시겠습니까?')) {
         setPicks(pendingSharedPicks);
         banner?.setAttribute('hidden', 'true');
         cleanPicksParamFromUrl();

@@ -192,20 +192,20 @@ const spotCount = spotSections.reduce((s, sec) => s + sec.items.length, 0);
   <!-- 2. 필터 & 검색 컨트롤 -->
   <section class="filter-bar" id="catalog-filter-bar">
     <div class="cat-chips-rail" aria-label="분류 선택">
-      <button type="button" class="cat-chip active" data-cat-chip="all" aria-pressed="true">
+      <button type="button" class="chip cat-chip active" data-cat-chip="all" aria-pressed="true">
         <span>전체</span>
         <span class="chip-cnt">{places.length}</span>
       </button>
-      <button type="button" class="cat-chip" data-cat-chip="food" aria-pressed="false">
+      <button type="button" class="chip cat-chip" data-cat-chip="food" aria-pressed="false">
         <span>🍽️ 미식 전체</span>
         <span class="chip-cnt">{foodCount}</span>
       </button>
-      <button type="button" class="cat-chip" data-cat-chip="spot" aria-pressed="false">
+      <button type="button" class="chip cat-chip" data-cat-chip="spot" aria-pressed="false">
         <span>🛍️ 명소·명품 전체</span>
         <span class="chip-cnt">{spotCount}</span>
       </button>
       {allSections.map((sec) => (
-        <button type="button" class="cat-chip" data-cat-chip={sec.id} aria-pressed="false">
+        <button type="button" class="chip cat-chip" data-cat-chip={sec.id} aria-pressed="false">
           <span>{sec.icon} {sec.shortChip}</span>
           <span class="chip-cnt">{sec.items.length}</span>
         </button>
@@ -222,7 +222,7 @@ const spotCount = spotSections.reduce((s, sec) => s + sec.items.length, 0);
           class="search-input"
           autocomplete="off"
         />
-        <button type="button" id="btn-clear-search" class="btn-clear-search" aria-label="검색어 지우기" hidden>
+        <button type="button" id="btn-clear-search" class="icon-btn btn-clear-search" aria-label="검색어 지우기" hidden>
           ✕
         </button>
       </div>
@@ -249,7 +249,7 @@ const spotCount = spotSections.reduce((s, sec) => s + sec.items.length, 0);
           ))}
         </select>
 
-        <button type="button" id="btn-reset-filters" class="btn-reset-filters" title="필터 초기화">
+        <button type="button" id="btn-reset-filters" class="btn btn--ghost btn-reset-filters" title="필터 초기화">
           🔄 초기화 (<span id="matching-count">{places.length}</span>곳)
         </button>
       </div>
@@ -279,7 +279,7 @@ const spotCount = spotSections.reduce((s, sec) => s + sec.items.length, 0);
               <p class="cat-desc">{sec.description}</p>
               <div class="cat-tip-bar">{sec.tip}</div>
               <div class="cat-story-action">
-                <a href={`/stories/${sec.storyChapterId}/`} class="btn-open-story-chapter">
+                <a href={`/stories/${sec.storyChapterId}/`} class="btn btn--secondary btn-open-story-chapter">
                   📖 관련 역사·배경 이야기 읽기 →
                 </a>
               </div>
@@ -304,7 +304,7 @@ const spotCount = spotSections.reduce((s, sec) => s + sec.items.length, 0);
       <span class="no-res-icon">🏮</span>
       <h4 class="no-res-title">조건에 맞는 장소를 찾지 못했습니다.</h4>
       <p class="no-res-desc">검색어를 지우거나 권역·분류 필터를 ‘전체’로 초기화해 보세요.</p>
-      <button type="button" id="btn-reset-filters-empty" class="btn-reset-filters large">
+      <button type="button" id="btn-reset-filters-empty" class="btn btn--ghost btn-reset-filters large">
         🔄 모든 필터 초기화하고 전체 보기
       </button>
     </div>
@@ -483,10 +483,6 @@ const spotCount = spotSections.reduce((s, sec) => s + sec.items.length, 0);
     color: var(--text-muted);
   }
 
-  .btn-clear-search[hidden] {
-    display: none;
-  }
-
   .filter-selects-wrap {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -540,10 +536,6 @@ const spotCount = spotSections.reduce((s, sec) => s + sec.items.length, 0);
     gap: 20px;
   }
 
-  .cat-section-block[hidden] {
-    display: none !important;
-  }
-
   .cat-section-header {
     background: #FFFFFF;
     border: 1px solid var(--color-border);
@@ -562,7 +554,7 @@ const spotCount = spotSections.reduce((s, sec) => s + sec.items.length, 0);
 
   @media (min-width: 900px) {
     .cat-story-grid {
-      grid-template-columns: 1.55fr minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
       gap: 24px;
     }
   }
@@ -708,10 +700,6 @@ const spotCount = spotSections.reduce((s, sec) => s + sec.items.length, 0);
     flex-direction: column;
     align-items: center;
     gap: 8px;
-  }
-
-  .no-results-box[hidden] {
-    display: none !important;
   }
 
   .no-res-icon {

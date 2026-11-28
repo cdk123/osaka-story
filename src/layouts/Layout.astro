@@ -124,6 +124,10 @@ const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
         -webkit-tap-highlight-color: transparent;
       }
 
+      [hidden] {
+        display: none !important;
+      }
+
       html {
         -webkit-text-size-adjust: 100%;
       }
@@ -202,6 +206,143 @@ const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
         padding-right: var(--container-pad);
       }
 
+      /* ================================================================
+         UI 기본 부품 4종 (.btn · .chip · .icon-btn · .badge) + .card
+         ================================================================ */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: var(--tap-min);
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: var(--fs-sm);
+        font-weight: var(--fw-bold);
+        line-height: var(--lh-tight);
+        text-align: center;
+        border: 1px solid transparent;
+        transition: transform 0.12s ease, opacity 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .btn--primary {
+        background: var(--color-vermilion);
+        border-color: var(--color-vermilion);
+        color: #FFFFFF;
+      }
+
+      .btn--secondary {
+        background: #1E293B;
+        border-color: #1E293B;
+        color: #FFFFFF;
+      }
+
+      .btn--ghost {
+        background: #FFF5F5;
+        border-color: #FECACA;
+        color: #B52812;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: var(--tap-min);
+        padding: 8px 14px;
+        border-radius: 22px;
+        font-size: var(--fs-sm);
+        font-weight: var(--fw-bold);
+        line-height: var(--lh-tight);
+        white-space: nowrap;
+        flex-shrink: 0;
+        background: #F1F5F9;
+        border: 1px solid #CBD5E1;
+        color: var(--text-sub);
+        transition: transform 0.12s ease, opacity 0.12s ease, background-color 0.15s ease;
+      }
+
+      .chip[aria-pressed="true"],
+      .chip.is-active,
+      .chip.active {
+        background: #1E293B;
+        border-color: #1E293B;
+        color: #FFFFFF;
+      }
+
+      .icon-btn {
+        display: inline-grid;
+        place-items: center;
+        min-width: var(--tap-min);
+        min-height: var(--tap-min);
+        border-radius: 50%;
+        transition: transform 0.12s ease, opacity 0.12s ease, background-color 0.15s ease;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: var(--fs-xs);
+        font-weight: var(--fw-bold);
+        padding: 3px 8px;
+        border-radius: 6px;
+        line-height: var(--lh-tight);
+      }
+
+      .card {
+        background: var(--color-card);
+        border: 1px solid var(--color-border);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+
+      button:active,
+      [role="tab"]:active,
+      a:active {
+        transform: scale(0.97);
+        opacity: 0.85;
+      }
+
+      :is(.btn, .chip, .icon-btn, a, button, input, select, textarea):focus-visible {
+        outline: 2px solid var(--color-vermilion);
+        outline-offset: 2px;
+      }
+
+      @media (hover: hover) {
+        .btn--primary:hover {
+          background: #B52812;
+          border-color: #B52812;
+        }
+        .btn--secondary:hover {
+          background: #334155;
+          border-color: #334155;
+        }
+        .btn--ghost:hover {
+          background: var(--color-vermilion);
+          border-color: var(--color-vermilion);
+          color: #FFFFFF;
+        }
+        .chip:hover {
+          border-color: #94A3B8;
+        }
+        .card:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+        }
+        .kifuda-tab:hover {
+          background: #FAF4EB;
+          border-color: var(--color-wood-dark);
+          transform: translateY(-1px);
+        }
+        .scroll-top-fab:hover {
+          background: var(--color-vermilion);
+          transform: translateY(-2px);
+        }
+      }
+
       /* 붉은 낙관 배지 (元祖, 名物, 老舗, 匠人) — 인장 표현이라 소형 명조 예외 */
       .stamp-badge {
         display: inline-flex;
@@ -268,17 +409,6 @@ const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
         box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
         backdrop-filter: blur(6px);
         transition: all 0.2s ease;
-      }
-
-      .scroll-top-fab[hidden] {
-        display: none !important;
-      }
-
-      @media (hover: hover) {
-        .scroll-top-fab:hover {
-          background: var(--color-vermilion);
-          transform: translateY(-2px);
-        }
       }
 
       @media (min-width: 768px) {
@@ -360,10 +490,6 @@ const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
         box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
         max-width: calc(100vw - 32px);
         text-align: center;
-      }
-
-      .toast[hidden] {
-        display: none;
       }
 
       @media (min-width: 768px) {

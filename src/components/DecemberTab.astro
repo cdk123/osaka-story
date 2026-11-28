@@ -212,7 +212,7 @@ const decStories = [
                     pl && (
                       <a
                         href={`/places/${pl.id}/`}
-                        class="btn-jump-place-chip"
+                        class="btn btn-jump-place-chip"
                       >
                         <span class="chip-thumb-mini">
                           <img src={pl.image} alt={pl.nameKo} loading="lazy" />
@@ -275,7 +275,7 @@ const decStories = [
                 <span class="order-label">🗣️ 카운터 주문 문장 (점원에게 보여주거나 그대로 읽기)</span>
                 <button
                   type="button"
-                  class="btn-mcd-speak"
+                  class="btn btn--secondary btn-mcd-speak"
                   data-speak={item.orderJa}
                   aria-label={`${item.nameKo} 주문 일본어 발음 듣기`}
                 >
@@ -293,7 +293,7 @@ const decStories = [
 
     <div class="mcd-bottom-link-bar">
       <span>📍 도톤보리 에비스바시점·난바·우메다 등 오사카 시내 맥도날드 매장 위치와 상세 정보가 궁금하다면?</span>
-      <a href="/places/mcdonalds-japan-gracoro/" class="btn-mcd-jump">
+      <a href="/places/mcdonalds-japan-gracoro/" class="btn btn--secondary btn-mcd-jump">
         🏪 일본 맥도날드 매장 상세 카드로 이동 →
       </a>
     </div>
@@ -388,7 +388,7 @@ const decStories = [
 
   .illum-strip-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
     padding: clamp(18px, 2.5vw, 24px);
     background: #FFFDF9;
@@ -626,12 +626,6 @@ const decStories = [
     transition: all 0.15s ease;
   }
 
-  .btn-jump-place-chip:hover {
-    background: #FFF5F5;
-    border-color: var(--color-vermilion);
-    transform: translateY(-1px);
-  }
-
   .chip-thumb-mini {
     width: 36px;
     height: 36px;
@@ -704,7 +698,7 @@ const decStories = [
 
   .mcd-cards-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--card-gap);
   }
 
@@ -739,10 +733,6 @@ const decStories = [
     object-fit: cover;
     display: block;
     transition: transform 0.35s ease;
-  }
-
-  .mcd-card:hover .mcd-img {
-    transform: scale(1.04);
   }
 
   .mcd-badge {
@@ -844,19 +834,7 @@ const decStories = [
     color: var(--text-sub);
   }
 
-  .btn-mcd-speak {
-    background: #1E293B;
-    color: #FFFFFF;
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-regular);
-    padding: 4px 10px;
-    border-radius: 14px;
-    transition: background 0.15s ease;
-  }
-
-  .btn-mcd-speak:hover {
-    background: var(--color-vermilion);
-  }
+  .btn-mcd-speak { font-size: var(--fs-xs); padding: 8px 14px; border-radius: 22px; }
 
   .order-ko-meaning {
     font-size: var(--fs-sm);
@@ -903,18 +881,5 @@ const decStories = [
     }
   }
 
-  .btn-mcd-jump {
-    background: #1E293B;
-    color: #FFFFFF;
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-bold);
-    padding: 9px 16px;
-    border-radius: 8px;
-    white-space: nowrap;
-    transition: background 0.15s ease;
-  }
-
-  .btn-mcd-jump:hover {
-    background: var(--color-vermilion);
-  }
+  .btn-mcd-jump { white-space: nowrap; }
 </style>

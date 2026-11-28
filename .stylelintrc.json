@@ -9,5 +9,13 @@
       "letter-spacing": ["/^var\\(--ls-heading\\)$/"],
       "font": ["inherit"]
     }
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/components/**/*.astro", "src/pages/**/*.astro"],
+      "rules": {
+        "selector-disallowed-list": ["/:hover/"]
+      }
+    }
+  ]
 }

@@ -15,7 +15,7 @@
       </div>
 
       <div class="header-actions">
-        <button type="button" id="btn-share-app" class="share-btn" aria-label="링크 공유">
+        <button type="button" id="btn-share-app" class="btn share-btn" aria-label="링크 공유">
           <span>공유</span>
         </button>
       </div>
@@ -129,30 +129,19 @@
   }
 
   .share-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     min-width: var(--tap-min);
-    min-height: var(--tap-min);
-    font-size: var(--fs-xs);
     padding: 8px 14px;
     border-radius: 22px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.25);
     color: #F8FAFC;
     background: rgba(255, 255, 255, 0.1);
     white-space: nowrap;
-    transition: background 0.2s ease;
   }
 
   @media (min-width: 640px) {
     .share-btn {
-      font-size: var(--fs-sm);
       padding: 8px 16px;
     }
-  }
-
-  .share-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
   }
 
   /* 노렌 하단 슬릿 (천 조각 분할) */

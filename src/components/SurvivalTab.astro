@@ -13,7 +13,7 @@ import { mediaWorks, photoSpots } from '../data/media';
         <strong>12월 31일~1월 3일 오사카 여행자라면?</strong> 짚 감은 술통(코모다루)·해넘이 소바·스미요시 신년 축제·백화점 휴무 생존법과 일본 맥도날드 ‘그라코로’ 주문 가이드는 전용 탭에서 사진과 함께 보실 수 있습니다.
       </p>
     </div>
-    <a href="/december/" class="btn-nys-go">
+    <a href="/december/" class="btn btn--primary btn-nys-go">
       🎄 12월·연말연시 특집 보러가기 →
     </a>
   </section>
@@ -152,7 +152,7 @@ import { mediaWorks, photoSpots } from '../data/media';
             <span class="dia-tag">{d.tag}</span>
             <button
               type="button"
-              class="btn-speak-dialect"
+              class="btn btn--secondary btn-speak-dialect"
               data-speak={d.phraseJa}
               aria-label={`${d.phraseJa} 일본어 발음 듣기`}
             >
@@ -214,7 +214,7 @@ import { mediaWorks, photoSpots } from '../data/media';
               <p>{work.quoteOrScene}</p>
             </blockquote>
             {work.placeId && (
-              <a href={`/places/${work.placeId}/`} class="btn-survival-place-jump">
+              <a href={`/places/${work.placeId}/`} class="btn btn--ghost btn-survival-place-jump">
                 🏪 {work.placeLabel || '배경 명소·가게 상세 보기 →'}
               </a>
             )}
@@ -253,7 +253,7 @@ import { mediaWorks, photoSpots } from '../data/media';
               <span class="ptip-text">{spot.tip}</span>
             </div>
             {spot.placeId && (
-              <a href={`/places/${spot.placeId}/`} class="btn-survival-place-jump">
+              <a href={`/places/${spot.placeId}/`} class="btn btn--ghost btn-survival-place-jump">
                 📍 {spot.placeLabel || '이 명소 상세 카드 보기 →'}
               </a>
             )}
@@ -312,18 +312,7 @@ import { mediaWorks, photoSpots } from '../data/media';
     line-height: var(--lh-ui);
   }
 
-  .btn-nys-go {
-    align-self: flex-start;
-    flex-shrink: 0;
-    background: #D63B22;
-    color: #FFFFFF;
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-bold);
-    padding: 9px 16px;
-    border-radius: 8px;
-    white-space: nowrap;
-    transition: background 0.15s ease;
-  }
+  .btn-nys-go { align-self: flex-start; flex-shrink: 0; white-space: nowrap; }
 
   @media (min-width: 768px) {
     .btn-nys-go {
@@ -331,28 +320,7 @@ import { mediaWorks, photoSpots } from '../data/media';
     }
   }
 
-  .btn-nys-go:hover {
-    background: #B52812;
-  }
-
-  .btn-survival-place-jump {
-    margin-top: auto;
-    align-self: flex-start;
-    background: #FFF5F5;
-    border: 1px solid #FECACA;
-    color: #B52812;
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-bold);
-    padding: 7px 12px;
-    border-radius: 8px;
-    transition: all 0.15s ease;
-  }
-
-  .btn-survival-place-jump:hover {
-    background: var(--color-vermilion);
-    border-color: var(--color-vermilion);
-    color: #FFFFFF;
-  }
+  .btn-survival-place-jump { margin-top: auto; align-self: flex-start; font-size: var(--fs-xs); padding: 8px 14px; }
 
   .survival-section {
     display: flex;
@@ -392,7 +360,7 @@ import { mediaWorks, photoSpots } from '../data/media';
   /* 공항 3대장 (태블릿 2단 + 3번째 풀와이드 -> 데스크톱 3단) */
   .airport-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--card-gap);
   }
 
@@ -479,7 +447,7 @@ import { mediaWorks, photoSpots } from '../data/media';
   /* 대중교통 그리드 (태블릿 2단 -> 데스크톱 3단) */
   .transit-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--card-gap);
   }
 
@@ -552,19 +520,19 @@ import { mediaWorks, photoSpots } from '../data/media';
   /* 표지판 그리드 */
   .signboards-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 
   @media (min-width: 640px) {
     .signboards-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 1024px) {
     .signboards-grid {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
@@ -627,13 +595,13 @@ import { mediaWorks, photoSpots } from '../data/media';
   /* 식당 예절 그리드 */
   .etiquette-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
 
   @media (min-width: 768px) {
     .etiquette-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
@@ -698,13 +666,13 @@ import { mediaWorks, photoSpots } from '../data/media';
   /* 사투리 10선 그리드 */
   .dialects-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
 
   @media (min-width: 640px) {
     .dialects-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
@@ -734,22 +702,7 @@ import { mediaWorks, photoSpots } from '../data/media';
     border-radius: 4px;
   }
 
-  .btn-speak-dialect {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-regular);
-    color: #FFFFFF;
-    background: #1E293B;
-    padding: 4px 10px;
-    border-radius: 16px;
-    transition: all 0.15s ease;
-  }
-
-  .btn-speak-dialect:hover {
-    background: var(--color-vermilion);
-  }
+  .btn-speak-dialect { font-size: var(--fs-xs); padding: 8px 14px; border-radius: 22px; }
 
   .dia-phrase-group {
     display: flex;
@@ -820,7 +773,7 @@ import { mediaWorks, photoSpots } from '../data/media';
   /* 미디어 4선 */
   .media-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--card-gap);
   }
 
@@ -857,11 +810,6 @@ import { mediaWorks, photoSpots } from '../data/media';
     object-fit: cover;
     display: block;
     transition: transform 0.35s ease;
-  }
-
-  .media-card:hover .media-thumb-img,
-  .photo-card:hover .photo-thumb-img {
-    transform: scale(1.04);
   }
 
   .media-body-inner,
@@ -929,7 +877,7 @@ import { mediaWorks, photoSpots } from '../data/media';
   /* 포토존 그리드 */
   .photospot-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--card-gap);
   }
 
