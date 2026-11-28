@@ -8,7 +8,8 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "npm run build && npx --yes wrangler deploy",
+    "audit:mobile": "node scripts/audit-mobile.mjs",
+    "deploy": "npm run build && npm run audit:mobile && npx --yes wrangler deploy",
     "lint:css": "stylelint \"src/**/*.astro\"",
     "prebuild": "npm run lint:css"
   },
