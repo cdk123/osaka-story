@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { places } from '../data/places';
+import { img } from '../lib/images';
 
 const placesMap = new Map(places.map(p => [p.id, p]));
 
@@ -130,10 +132,14 @@ const decStories = [
   <!-- 1. 12월 · 연말연시 메인 히어로 배너 (스토리 & 빛의 축제) -->
   <section class="dec-hero-card">
     <div class="dec-hero-visual">
-      <img
-        src="/images/dec/dec-midosuji-illum.jpg"
+      <Image
+        src={img('/images/dec/dec-midosuji-illum.jpg')}
         alt="오사카 미도스지 일루미네이션 & 나카노시마 빛의 르네상스"
-        loading="lazy"
+        widths={[400, 800]}
+        sizes="100vw"
+        format="webp"
+        loading="eager"
+        fetchpriority="high"
         class="dec-hero-img"
       />
       <div class="dec-hero-overlay">
@@ -178,7 +184,7 @@ const decStories = [
         <article class="dec-story-article">
           <div class="ds-media-col">
             <figure class="ds-figure">
-              <img src={st.image} alt={st.title} loading="lazy" class="ds-img" />
+              <Image src={img(st.image)} alt={st.title} widths={[400, 800]} sizes="(min-width: 900px) 45vw, 100vw" format="webp" loading="lazy" class="ds-img" />
               <figcaption class="ds-caption">📸 {st.imageCaption}</figcaption>
             </figure>
           </div>
@@ -215,7 +221,7 @@ const decStories = [
                         class="btn btn-jump-place-chip"
                       >
                         <span class="chip-thumb-mini">
-                          <img src={pl.image} alt={pl.nameKo} loading="lazy" />
+                          <Image src={img(pl.image)} alt={pl.nameKo} widths={[160, 400]} sizes="80px" format="webp" loading="lazy" />
                         </span>
                         <span class="chip-text-group">
                           <strong class="chip-ko">{pl.nameKo}</strong>
@@ -252,7 +258,7 @@ const decStories = [
       {mcdMenuItems.map((item) => (
         <article class="mcd-card">
           <div class="mcd-media">
-            <img src={item.image} alt={item.nameKo} loading="lazy" class="mcd-img" />
+            <Image src={img(item.image)} alt={item.nameKo} widths={[400, 800]} sizes="(min-width: 640px) 50vw, 100vw" format="webp" loading="lazy" class="mcd-img" />
             <span class="mcd-badge">{item.badge}</span>
           </div>
           <div class="mcd-body">

@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import { stories } from '../../data/stories';
 import { chapterMeta } from '../../data/storiesMeta';
+import { img } from '../../lib/images';
 ---
 
 <Layout title="오사카 400년 미식·역사 이야기 — 알면 맛있는 오사카">
@@ -25,7 +27,7 @@ import { chapterMeta } from '../../data/storiesMeta';
         return (
           <a href={`/stories/${ch.id}/`} class="chapter-index-card">
             <div class="ci-media">
-              <img src={meta?.heroImg || '/images/city/hero-osaka.jpg'} alt={ch.title} loading="lazy" class="ci-img" />
+              <Image src={img(meta?.heroImg || '/images/city/hero-osaka.jpg')} alt={ch.title} widths={[400, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" format="webp" loading="lazy" class="ci-img" />
               <span class="ci-num-pill">{idx === 0 ? '序 프롤로그' : ch.number}</span>
             </div>
             <div class="ci-body">
@@ -40,7 +42,7 @@ import { chapterMeta } from '../../data/storiesMeta';
 
       <a href="/stories/special-appendix/" class="chapter-index-card appendix-card">
         <div class="ci-media">
-          <img src="/images/places/soraniwa-onsen.jpg" alt="별책부록 오사카 6대 비화" loading="lazy" class="ci-img" />
+          <Image src={img('/images/places/soraniwa-onsen.jpg')} alt="별책부록 오사카 6대 비화" widths={[400, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" format="webp" loading="lazy" class="ci-img" />
           <span class="ci-num-pill">別冊 별책부록</span>
         </div>
         <div class="ci-body">

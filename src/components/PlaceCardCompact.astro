@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import type { Place } from '../data/types';
+import { img } from '../lib/images';
 
 interface Props {
   place: Place;
@@ -20,9 +22,12 @@ const { place, sectionId = place.category } = Astro.props;
 >
   <a href={`/places/${place.id}/`} class="card-link">
     <div class="card-media">
-      <img
-        src={place.image}
+      <Image
+        src={img(place.image)}
         alt={`${place.nameKo} (${place.nameJa})`}
+        widths={[400, 800]}
+        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+        format="webp"
         loading="lazy"
         class="card-img"
       />

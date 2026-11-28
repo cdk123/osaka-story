@@ -1,15 +1,22 @@
 ---
+import { getImage } from 'astro:assets';
 import { places } from '../data/places';
+import { img } from '../lib/images';
 
-const placesLite = places.map((p) => ({
-  id: p.id,
-  nameKo: p.nameKo,
-  nameJa: p.nameJa,
-  area: p.area,
-  areaLabel: p.areaLabel,
-  categoryLabel: p.categoryLabel,
-  image: p.image
-}));
+const placesLite = await Promise.all(
+  places.map(async (p) => {
+    const opt = await getImage({ src: img(p.image), width: 400, format: 'webp' });
+    return {
+      id: p.id,
+      nameKo: p.nameKo,
+      nameJa: p.nameJa,
+      area: p.area,
+      areaLabel: p.areaLabel,
+      categoryLabel: p.categoryLabel,
+      image: opt.src
+    };
+  })
+);
 ---
 
 <div class="picks-view">

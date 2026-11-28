@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { busanComparison, districts, markets, specialties } from '../data/city';
+import { img } from '../lib/images';
 ---
 
 <div class="overview-view">
@@ -15,9 +17,13 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
   <!-- 히어로 배너: 오사카 도시 비주얼 & 부산 비교 인포그래픽 -->
   <section class="city-hero-card">
     <div class="hero-visual-banner">
-      <img
-        src={busanComparison.heroImage}
+      <Image
+        src={img(busanComparison.heroImage)}
         alt="물의 도시 오사카 도톤보리 야경"
+        widths={[400, 800]}
+        sizes="(min-width: 1024px) 100vw, 100vw"
+        format="webp"
+        loading="eager"
         fetchpriority="high"
         class="hero-banner-img"
       />
@@ -127,7 +133,7 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
     <div class="teaser-grid">
       <article class="teaser-card">
         <div class="teaser-media">
-          <img src="/images/places/hozenji-bunraku.jpg" alt="호젠지 초록 이끼 부동명왕" loading="lazy" class="teaser-img" />
+          <Image src={img('/images/places/hozenji-bunraku.jpg')} alt="호젠지 초록 이끼 부동명왕" widths={[400, 800]} sizes="(min-width: 1100px) 33vw, (min-width: 768px) 50vw, 100vw" format="webp" loading="lazy" class="teaser-img" />
           <span class="teaser-badge">거리 미스터리 & 예술</span>
         </div>
         <div class="teaser-body">
@@ -144,7 +150,7 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
 
       <article class="teaser-card">
         <div class="teaser-media">
-          <img src="/images/places/cupnoodles-museum-ikeda.jpg" alt="컵누들 뮤지엄 오사카 이케다" loading="lazy" class="teaser-img" />
+          <Image src={img('/images/places/cupnoodles-museum-ikeda.jpg')} alt="컵누들 뮤지엄 오사카 이케다" widths={[400, 800]} sizes="(min-width: 1100px) 33vw, (min-width: 768px) 50vw, 100vw" format="webp" loading="lazy" class="teaser-img" />
           <span class="teaser-badge">인류를 바꾼 오사카 발명</span>
         </div>
         <div class="teaser-body">
@@ -161,7 +167,7 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
 
       <article class="teaser-card">
         <div class="teaser-media">
-          <img src="/images/places/nakanoshima-culture.jpg" alt="나카노시마 중앙공회당과 다도 문화" loading="lazy" class="teaser-img" />
+          <Image src={img('/images/places/nakanoshima-culture.jpg')} alt="나카노시마 중앙공회당과 다도 문화" widths={[400, 800]} sizes="(min-width: 1100px) 33vw, (min-width: 768px) 50vw, 100vw" format="webp" loading="lazy" class="teaser-img" />
           <span class="teaser-badge">다도 혁명 & 명건축</span>
         </div>
         <div class="teaser-body">
@@ -178,7 +184,7 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
 
       <article class="teaser-card">
         <div class="teaser-media">
-          <img src="/images/dec/dec-komodaru.jpg" alt="짚을 감은 연말연시 술통 코모다루" loading="lazy" class="teaser-img" />
+          <Image src={img('/images/dec/dec-komodaru.jpg')} alt="짚을 감은 연말연시 술통 코모다루" widths={[400, 800]} sizes="(min-width: 1100px) 33vw, (min-width: 768px) 50vw, 100vw" format="webp" loading="lazy" class="teaser-img" />
           <span class="teaser-badge">연말연시 술통의 유래</span>
         </div>
         <div class="teaser-body">
@@ -195,7 +201,7 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
 
       <article class="teaser-card">
         <div class="teaser-media">
-          <img src="/images/places/sushiman.jpg" alt="오사카 전통 판초밥 하코즈시" loading="lazy" class="teaser-img" />
+          <Image src={img('/images/places/sushiman.jpg')} alt="오사카 전통 판초밥 하코즈시" widths={[400, 800]} sizes="(min-width: 1100px) 33vw, (min-width: 768px) 50vw, 100vw" format="webp" loading="lazy" class="teaser-img" />
           <span class="teaser-badge">370년 오사카 초밥의 비밀</span>
         </div>
         <div class="teaser-body">
@@ -212,7 +218,7 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
 
       <article class="teaser-card">
         <div class="teaser-media">
-          <img src="/images/places/hokkyokusei-omurice.jpg" alt="1925년 세계 최초 오므라이스" loading="lazy" class="teaser-img" />
+          <Image src={img('/images/places/hokkyokusei-omurice.jpg')} alt="1925년 세계 최초 오므라이스" widths={[400, 800]} sizes="(min-width: 1100px) 33vw, (min-width: 768px) 50vw, 100vw" format="webp" loading="lazy" class="teaser-img" />
           <span class="teaser-badge">1925년 대오사카의 정(情)</span>
         </div>
         <div class="teaser-body">
@@ -251,7 +257,7 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
               class="district-media-link"
               title={`${d.nameKo} 구글 공식 로컬 정보 및 지도 보기`}
             >
-              <img src={d.image} alt={d.nameKo} loading="lazy" class="district-img" />
+              <Image src={img(d.image)} alt={d.nameKo} widths={[400, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" format="webp" loading="lazy" class="district-img" />
               <span class="district-media-badge" style={`background: ${d.color};`}>
                 {d.nameKo.split(' ')[0]}
               </span>
@@ -318,7 +324,7 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
               class="market-media-link"
               title={`${m.nameKo} 구글 공식 로컬 정보 보기`}
             >
-              <img src={m.image} alt={m.nameKo} loading="lazy" class="market-img" />
+              <Image src={img(m.image)} alt={m.nameKo} widths={[400, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" format="webp" loading="lazy" class="market-img" />
               <span class="district-local-hint">🏪 구글 공식 로컬 정보 ↗</span>
             </a>
             <div class="market-body">
@@ -365,7 +371,7 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
       {specialties.map((item) => (
         <article class="specialty-card">
           <div class="spec-media">
-            <img src={item.image} alt={item.nameKo} loading="lazy" class="spec-img" />
+            <Image src={img(item.image)} alt={item.nameKo} widths={[400, 800]} sizes="(min-width: 640px) 50vw, 100vw" format="webp" loading="lazy" class="spec-img" />
             <span class="spec-cat-floating">{item.category}</span>
           </div>
           <div class="spec-body">

@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import { airportRoutes, transitTips, signboards, etiquetteRules } from '../data/survival';
 import { dialects } from '../data/dialect';
 import { mediaWorks, photoSpots } from '../data/media';
+import { img } from '../lib/images';
 ---
 
 <div class="survival-view">
@@ -195,7 +197,7 @@ import { mediaWorks, photoSpots } from '../data/media';
       {mediaWorks.map((work) => (
         <div class="media-card">
           <div class="media-thumb-wrap">
-            <img src={work.image} alt={work.titleKo} loading="lazy" class="media-thumb-img" />
+            <Image src={img(work.image)} alt={work.titleKo} widths={[400, 800]} sizes="(min-width: 640px) 50vw, 100vw" format="webp" loading="lazy" class="media-thumb-img" />
             <span class="media-cat-badge">{work.category}</span>
           </div>
           <div class="media-body-inner">
@@ -238,7 +240,7 @@ import { mediaWorks, photoSpots } from '../data/media';
       {photoSpots.map((spot, idx) => (
         <div class="photo-card">
           <div class="photo-thumb-wrap">
-            <img src={spot.image} alt={spot.titleKo} loading="lazy" class="photo-thumb-img" />
+            <Image src={img(spot.image)} alt={spot.titleKo} widths={[400, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" format="webp" loading="lazy" class="photo-thumb-img" />
             <div class="photo-num-badge">SPOT 0{idx + 1}</div>
           </div>
           <div class="photo-body-inner">

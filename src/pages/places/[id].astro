@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import { places } from '../../data/places';
 import { stories } from '../../data/stories';
+import { img } from '../../lib/images';
 
 export function getStaticPaths() {
   return places.map((place) => ({
@@ -51,9 +53,14 @@ const copyPayload = telHref
 
     <article class="detail-card">
       <div class="detail-media">
-        <img
-          src={place.image}
+        <Image
+          src={img(place.image)}
           alt={`${place.nameKo} (${place.nameJa}) 공식·현지 대표 사진`}
+          widths={[400, 800]}
+          sizes="(min-width: 780px) 780px, 100vw"
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
           class="detail-img"
         />
         <div class="media-overlay">

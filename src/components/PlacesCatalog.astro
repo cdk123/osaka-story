@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { places } from '../data/places';
+import { img } from '../lib/images';
 import PlaceCardCompact from './PlaceCardCompact.astro';
 
 const areaOptions = [
@@ -286,7 +288,7 @@ const spotCount = spotSections.reduce((s, sec) => s + sec.items.length, 0);
             </div>
 
             <figure class="cat-story-figure">
-              <img src={sec.storyImage} alt={sec.titleKo} loading="lazy" class="cat-story-img" />
+              <Image src={img(sec.storyImage)} alt={sec.titleKo} widths={[400, 800]} sizes="(min-width: 900px) 40vw, 100vw" format="webp" loading="lazy" class="cat-story-img" />
               <figcaption class="cat-story-caption">📸 {sec.storyCaption}</figcaption>
             </figure>
           </div>

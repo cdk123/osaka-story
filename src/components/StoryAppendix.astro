@@ -1,13 +1,15 @@
 ---
+import { Image } from 'astro:assets';
 import { specialThemes } from '../data/media';
 import { stories } from '../data/stories';
+import { img } from '../lib/images';
 
 const lastChapter = stories[stories.length - 1];
 ---
 
 <article class="story-chapter-panel" id="special-appendix">
   <div class="ch-hero-banner">
-    <img src="/images/places/soraniwa-onsen.jpg" alt="오사카 알짜 테마" loading="lazy" class="ch-hero-img" />
+    <Image src={img('/images/places/soraniwa-onsen.jpg')} alt="오사카 알짜 테마" widths={[400, 800]} sizes="(min-width: 768px) 800px, 100vw" format="webp" loading="eager" fetchpriority="high" class="ch-hero-img" />
     <div class="ch-hero-overlay">
       <div class="ch-badge-row">
         <span class="ch-num-pill">별책부록</span>
@@ -24,7 +26,7 @@ const lastChapter = stories[stories.length - 1];
         <div class="special-theme-card">
           {t.image && (
             <div class="theme-thumb-wrap">
-              <img src={t.image} alt={t.titleKo} loading="lazy" class="theme-thumb-img" />
+              <Image src={img(t.image)} alt={t.titleKo} widths={[400, 800]} sizes="(min-width: 640px) 50vw, 100vw" format="webp" loading="lazy" class="theme-thumb-img" />
             </div>
           )}
           <span class="theme-num">STORY THEME 0{tIdx + 1}</span>
