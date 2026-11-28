@@ -71,8 +71,8 @@ const googleLocalInfoUrl = `https://www.google.com/maps/search/?api=1&query=${en
         </div>
       </div>
       <div class="place-name-ja-row">
-        <span class="place-name-ja">{place.nameJa} {place.branchJa}</span>
-        <span class="place-name-kana">[{place.nameKana}]</span>
+        <span class="place-name-ja" lang="ja">{place.nameJa} {place.branchJa}</span>
+        <span class="place-name-kana" lang="ja">[{place.nameKana}]</span>
         {place.officialUrl && (
           <a
             href={place.officialUrl}
@@ -194,8 +194,8 @@ const googleLocalInfoUrl = `https://www.google.com/maps/search/?api=1&query=${en
     position: absolute;
     bottom: 8px;
     right: 8px;
-    font-size: 0.72rem;
-    font-weight: 500;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
     padding: 4px 8px;
     border-radius: 6px;
     background: rgba(15, 23, 42, 0.82);
@@ -218,8 +218,8 @@ const googleLocalInfoUrl = `https://www.google.com/maps/search/?api=1&query=${en
   .official-site-chip {
     display: inline-flex;
     align-items: center;
-    font-size: 0.72rem;
-    font-weight: 500;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
     padding: 1px 6px;
     border-radius: 4px;
     background: #F1F5F9;
@@ -257,8 +257,8 @@ const googleLocalInfoUrl = `https://www.google.com/maps/search/?api=1&query=${en
   }
 
   .area-chip {
-    font-size: 0.75rem;
-    font-weight: 500;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
     padding: 3px 8px;
     border-radius: 4px;
     background: rgba(30, 41, 59, 0.88);
@@ -290,7 +290,7 @@ const googleLocalInfoUrl = `https://www.google.com/maps/search/?api=1&query=${en
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.25rem;
+    font-size: var(--fs-lg);
     color: #94A3B8;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     z-index: 2;
@@ -333,17 +333,16 @@ const googleLocalInfoUrl = `https://www.google.com/maps/search/?api=1&query=${en
   }
 
   .place-name-ko {
-    font-size: 1.12rem;
-    font-weight: 600;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
     color: #0F172A;
-    line-height: 1.35;
-    letter-spacing: -0.02em;
+    line-height: var(--lh-tight);
   }
 
   .branch-ko {
-    font-size: 0.85rem;
-    font-weight: 400;
-    color: #64748B;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
+    color: var(--text-muted);
     margin-left: 4px;
   }
 
@@ -353,8 +352,8 @@ const googleLocalInfoUrl = `https://www.google.com/maps/search/?api=1&query=${en
     gap: 2px;
     background: #FEF3C7;
     color: #92400E;
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     padding: 2px 6px;
     border-radius: 4px;
     flex-shrink: 0;
@@ -369,25 +368,25 @@ const googleLocalInfoUrl = `https://www.google.com/maps/search/?api=1&query=${en
     align-items: center;
     flex-wrap: wrap;
     gap: 6px;
-    font-size: 0.82rem;
+    font-size: var(--fs-sm);
   }
 
   .place-name-ja {
-    font-family: var(--font-serif);
-    font-weight: 500;
+    font-family: var(--font-sans);
+    font-weight: var(--fw-regular);
     color: #334155;
   }
 
   .place-name-kana {
-    color: #64748B;
+    color: var(--text-muted);
   }
 
   .station-walk {
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 0.78rem;
-    color: #475569;
+    font-size: var(--fs-xs);
+    color: var(--text-sub);
     margin-top: 2px;
   }
 
@@ -395,9 +394,9 @@ const googleLocalInfoUrl = `https://www.google.com/maps/search/?api=1&query=${en
     display: flex;
     align-items: flex-start;
     gap: 4px;
-    font-size: 0.76rem;
-    color: #475569;
-    line-height: 1.4;
+    font-size: var(--fs-xs);
+    color: var(--text-sub);
+    line-height: var(--lh-tight);
   }
 
   /* 생존 칩 리스트 */
@@ -408,11 +407,11 @@ const googleLocalInfoUrl = `https://www.google.com/maps/search/?api=1&query=${en
   }
 
   .survival-chip {
-    font-size: 0.72rem;
-    font-weight: 500;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
     padding: 2px 7px;
     border-radius: 4px;
-    line-height: 1.4;
+    line-height: var(--lh-tight);
   }
 
   .chip-seat { background: #EEF2FF; color: #3730A3; border: 1px solid #C7D2FE; }
@@ -429,7 +428,7 @@ const googleLocalInfoUrl = `https://www.google.com/maps/search/?api=1&query=${en
     border-left: 3px solid var(--color-vermilion);
     padding: 6px 10px;
     border-radius: 0 4px 4px 0;
-    font-size: 0.82rem;
+    font-size: var(--fs-sm);
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
@@ -438,18 +437,18 @@ const googleLocalInfoUrl = `https://www.google.com/maps/search/?api=1&query=${en
 
   .menu-title {
     color: var(--color-vermilion-text);
-    font-weight: 600;
-    font-size: 0.75rem;
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-xs);
   }
 
   .menu-desc {
     color: #1E293B;
-    font-weight: 400;
+    font-weight: var(--fw-regular);
   }
 
   .price-range {
-    color: #64748B;
-    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
     margin-left: auto;
   }
 
@@ -462,9 +461,9 @@ const googleLocalInfoUrl = `https://www.google.com/maps/search/?api=1&query=${en
   }
 
   .story-desc {
-    font-size: 0.84rem;
+    font-size: var(--fs-sm);
     color: #334155;
-    line-height: 1.55;
+    line-height: var(--lh-ui);
   }
 
   .tip-box {
@@ -472,13 +471,13 @@ const googleLocalInfoUrl = `https://www.google.com/maps/search/?api=1&query=${en
     border: 1px dashed #FCD34D;
     padding: 8px 10px;
     border-radius: 6px;
-    font-size: 0.78rem;
-    line-height: 1.5;
+    font-size: var(--fs-xs);
+    line-height: var(--lh-ui);
     color: #78350F;
   }
 
   .tip-label {
-    font-weight: 600;
+    font-weight: var(--fw-bold);
     display: inline-block;
     margin-right: 4px;
   }
@@ -499,8 +498,8 @@ const googleLocalInfoUrl = `https://www.google.com/maps/search/?api=1&query=${en
     gap: 5px;
     padding: 8px 6px;
     border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 500;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
     text-align: center;
     transition: all 0.15s ease;
   }
@@ -527,12 +526,11 @@ const googleLocalInfoUrl = `https://www.google.com/maps/search/?api=1&query=${en
   }
 
   .action-icon {
-    font-size: 0.95rem;
-    line-height: 1;
+    font-size: var(--fs-base);
+    line-height: var(--lh-none);
   }
 
   .action-text {
     white-space: nowrap;
-    letter-spacing: -0.3px;
   }
 </style>

@@ -8,9 +8,15 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && npx --yes wrangler deploy"
+    "deploy": "npm run build && npx --yes wrangler deploy",
+    "lint:css": "stylelint \"src/**/*.astro\"",
+    "prebuild": "npm run lint:css"
   },
   "dependencies": {
-    "astro": "^5.0.0"
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "postcss-html": "^2.0.1",
+    "stylelint": "^18.1.0"
   }
 }

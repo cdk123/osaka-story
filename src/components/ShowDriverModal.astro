@@ -44,19 +44,19 @@ const modalPlacesData = places.map(p => ({
       <!-- 1. 택시 탭 -->
       <section id="modal-tab-taxi" class="modal-tab-pane active" role="tabpanel">
         <div class="lead-phrase-box">
-          <p class="japanese-lead">運転手さん、ここまでお願いします。</p>
+          <p class="japanese-lead" lang="ja">運転手さん、ここまでお願いします。</p>
           <span class="korean-lead">기사님, 여기로 가주세요.</span>
         </div>
 
         <div class="giant-destination-box">
-          <div class="giant-name-ja" id="modal-place-name-ja">松阪牛焼肉 M 法善寺横丁店</div>
+          <div class="giant-name-ja" lang="ja" id="modal-place-name-ja">松阪牛焼肉 M 法善寺横丁店</div>
           <div class="giant-name-ko" id="modal-place-name-ko">마츠사카규 야키니쿠 M (호젠지 요코초 본점)</div>
         </div>
 
         <div class="address-card">
           <div class="addr-row">
             <span class="addr-label">住所 (주소)</span>
-            <span class="addr-value" id="modal-place-address-ja">大阪府大阪市中央区難波1-1-19</span>
+            <span class="addr-value" id="modal-place-address-ja" lang="ja">大阪府大阪市中央区難波1-1-19</span>
             <span class="addr-sub-ko" id="modal-place-address-ko">오사카시 주오구 난바 1-1-19</span>
           </div>
           <div class="addr-row">
@@ -74,7 +74,7 @@ const modalPlacesData = places.map(p => ({
 
         <div class="driver-note-box" id="modal-taxi-note-container">
           <span class="driver-note-icon">💡</span>
-          <p class="driver-note-text" id="modal-place-taxi-note">
+          <p class="driver-note-text" lang="ja" id="modal-place-taxi-note">
             近くの大きな通りでおろしていただいても大丈夫です。
             <br /><span class="korean-sub">골목 진입이 어려우면 근처 큰길가에서 내려주셔도 됩니다.</span>
           </p>
@@ -95,7 +95,7 @@ const modalPlacesData = places.map(p => ({
           <div class="phrase-header">
             <span class="badge-role">예약 없이 현장 입장 문의</span>
           </div>
-          <p class="phrase-ja-giant">予約していないのですが、今入れますか？</p>
+          <p class="phrase-ja-giant" lang="ja">予約していないのですが、今入れますか？</p>
           <p class="phrase-pronounce">요야쿠 시테이나이노데스가, 이마 하이레마스카?</p>
           <p class="phrase-meaning">예약하지 않았는데, 지금 들어갈 수 있나요? (손가락으로 인원수 표시)</p>
         </div>
@@ -104,7 +104,7 @@ const modalPlacesData = places.map(p => ({
           <div class="phrase-header">
             <span class="badge-role golden">★ 초강력 웨이팅 단축 치트키</span>
           </div>
-          <p class="phrase-ja-giant">席が分かれても大丈夫です。</p>
+          <p class="phrase-ja-giant" lang="ja">席が分かれても大丈夫です。</p>
           <p class="phrase-pronounce">세키가 와카레테모 다이죠-부데스.</p>
           <p class="phrase-meaning">자리가 서로 나뉘어 앉아도 괜찮습니다!</p>
           <div class="cheat-explain">
@@ -116,7 +116,7 @@ const modalPlacesData = places.map(p => ({
           <div class="phrase-header">
             <span class="badge-role">입식 테이블석 요청</span>
           </div>
-          <p class="phrase-ja-giant">できればテーブル席（または掘りごたつ）でお願いします。</p>
+          <p class="phrase-ja-giant" lang="ja">できればテーブル席（または掘りごたつ）でお願いします。</p>
           <p class="phrase-pronounce">데키레바 테-부루세키(마타와 호리고타츠)데 오네가이시마스.</p>
           <p class="phrase-meaning">가능하면 좌식 방바닥 대신 입식 테이블석(또는 다리를 내리는 좌석)으로 부탁드립니다.</p>
         </div>
@@ -125,7 +125,7 @@ const modalPlacesData = places.map(p => ({
           <div class="phrase-header">
             <span class="badge-role">예약 확인</span>
           </div>
-          <p class="phrase-ja-giant">予約した者です。予約画面を見せます。</p>
+          <p class="phrase-ja-giant" lang="ja">予約した者です。予約画面を見せます。</p>
           <p class="phrase-pronounce">요야쿠시타 모노데스. 요야쿠 가멘오 미세마스.</p>
           <p class="phrase-meaning">예약한 사람입니다. 예약 확인 화면을 보여드리겠습니다.</p>
         </div>
@@ -134,7 +134,7 @@ const modalPlacesData = places.map(p => ({
       <!-- 3. 손가락 주문판 탭 -->
       <section id="modal-tab-order" class="modal-tab-pane" role="tabpanel">
         <div class="order-lead-box">
-          <p class="phrase-ja-giant">これをお願いします。</p>
+          <p class="phrase-ja-giant" lang="ja">これをお願いします。</p>
           <span class="korean-lead">손가락으로 메뉴를 가리키며: “이걸로 주세요.”</span>
         </div>
 
@@ -148,32 +148,32 @@ const modalPlacesData = places.map(p => ({
           <h4 class="options-title">자주 쓰는 실전 요청 카드 (손가락으로 콕 짚기)</h4>
           
           <div class="option-item-card">
-            <div class="opt-ja">生卵は別皿でお願いします。</div>
+            <div class="opt-ja" lang="ja">生卵は別皿でお願いします。</div>
             <div class="opt-ko">날계란은 다른 접시에 따로 담아주세요. (카레/우동 등)</div>
           </div>
 
           <div class="option-item-card">
-            <div class="opt-ja">わさび抜きでお願いします。</div>
+            <div class="opt-ja" lang="ja">わさび抜きでお願いします。</div>
             <div class="opt-ko">와사비(고추냉이)는 빼고 만들어 주세요.</div>
           </div>
 
           <div class="option-item-card">
-            <div class="opt-ja">わさびは別添えでお願いします。</div>
+            <div class="opt-ja" lang="ja">わさびは別添えでお願いします。</div>
             <div class="opt-ko">와사비는 접시 옆에 따로 담아주세요.</div>
           </div>
 
           <div class="option-item-card">
-            <div class="opt-ja">味を少し薄めにしていただけますか？</div>
+            <div class="opt-ja" lang="ja">味を少し薄めにしていただけますか？</div>
             <div class="opt-ko">음식 간을 조금 덜 짜게(싱겁게) 해주실 수 있나요?</div>
           </div>
 
           <div class="option-item-card">
-            <div class="opt-ja">お冷（お水）をいただけますか？</div>
+            <div class="opt-ja" lang="ja">お冷（お水）をいただけますか？</div>
             <div class="opt-ko">시원한 물 좀 더 주시겠어요?</div>
           </div>
 
           <div class="option-item-card">
-            <div class="opt-ja">お会計をお願いします。（別々で）</div>
+            <div class="opt-ja" lang="ja">お会計をお願いします。（別々で）</div>
             <div class="opt-ko">계산 부탁드립니다. (영수증 따로)</div>
           </div>
         </div>
@@ -245,9 +245,8 @@ const modalPlacesData = places.map(p => ({
   .m-tab-btn {
     padding: 6px 3px;
     border-radius: 6px;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: -0.4px;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
     color: #CBD5E1;
     background: rgba(255, 255, 255, 0.08);
     display: inline-flex;
@@ -270,8 +269,7 @@ const modalPlacesData = places.map(p => ({
     }
     .m-tab-btn {
       padding: 6px 12px;
-      font-size: 0.84rem;
-      letter-spacing: 0;
+      font-size: var(--fs-sm);
     }
   }
 
@@ -286,7 +284,7 @@ const modalPlacesData = places.map(p => ({
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.15);
     color: #FFFFFF;
-    font-size: 1.1rem;
+    font-size: var(--fs-md);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -319,15 +317,15 @@ const modalPlacesData = places.map(p => ({
   }
 
   .japanese-lead {
-    font-size: 1.35rem;
-    font-weight: 700;
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-bold);
     color: #000000;
-    line-height: 1.3;
+    line-height: var(--lh-tight);
   }
 
   .korean-lead {
-    font-size: 0.85rem;
-    color: #475569;
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
     display: block;
     margin-top: 2px;
   }
@@ -341,19 +339,19 @@ const modalPlacesData = places.map(p => ({
   }
 
   .giant-name-ja {
-    font-family: var(--font-serif);
-    font-size: 1.85rem;
-    font-weight: 700;
+    font-family: var(--font-sans);
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
     color: #000000;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
+    line-height: var(--lh-tight);
+    letter-spacing: var(--ls-heading);
     overflow-wrap: anywhere;
   }
 
   .giant-name-ko {
-    font-size: 1rem;
-    font-weight: 500;
-    color: #475569;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-regular);
+    color: var(--text-sub);
     margin-top: 6px;
   }
 
@@ -375,29 +373,29 @@ const modalPlacesData = places.map(p => ({
   }
 
   .addr-label {
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: #64748B;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
+    color: var(--text-muted);
   }
 
   .addr-value {
-    font-size: 1.15rem;
-    font-weight: 600;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
     color: #0F172A;
-    line-height: 1.35;
+    line-height: var(--lh-tight);
     word-break: normal;
     overflow-wrap: anywhere;
   }
 
   .addr-sub-ko {
-    font-size: 0.84rem;
-    color: #475569;
-    line-height: 1.45;
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
+    line-height: var(--lh-ui);
   }
 
   .addr-value.phone {
-    font-family: monospace;
-    font-size: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-lg);
     color: #2563EB;
   }
 
@@ -406,8 +404,8 @@ const modalPlacesData = places.map(p => ({
     background: #FFFFFF;
     border: 1.5px solid #94A3B8;
     border-radius: 6px;
-    font-size: 0.85rem;
-    font-weight: 500;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
     color: #1E293B;
     margin-top: 4px;
     transition: all 0.15s ease;
@@ -415,7 +413,7 @@ const modalPlacesData = places.map(p => ({
 
   .btn-copy-addr:hover {
     background: #F1F5F9;
-    border-color: #475569;
+    border-color: var(--text-sub);
   }
 
   .driver-note-box {
@@ -425,20 +423,20 @@ const modalPlacesData = places.map(p => ({
     border-radius: 8px;
     display: flex;
     gap: 8px;
-    font-size: 0.95rem;
+    font-size: var(--fs-base);
     color: #78350F;
     min-width: 0;
     max-width: 100%;
   }
 
   .driver-note-icon {
-    font-size: 1.2rem;
+    font-size: var(--fs-lg);
     flex-shrink: 0;
   }
 
   .driver-note-text {
-    font-weight: 600;
-    line-height: 1.45;
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-ui);
     flex: 1;
     min-width: 0;
     word-break: normal;
@@ -446,8 +444,8 @@ const modalPlacesData = places.map(p => ({
   }
 
   :global(.korean-sub) {
-    font-weight: 400;
-    font-size: 0.82rem;
+    font-weight: var(--fw-regular);
+    font-size: var(--fs-sm);
     color: #92400E;
   }
 
@@ -460,16 +458,16 @@ const modalPlacesData = places.map(p => ({
 
   .warn-title {
     color: #991B1B;
-    font-size: 0.9rem;
-    font-weight: 600;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
     display: block;
     margin-bottom: 4px;
   }
 
   .warn-desc {
-    font-size: 0.82rem;
+    font-size: var(--fs-sm);
     color: #7F1D1D;
-    line-height: 1.5;
+    line-height: var(--lh-ui);
   }
 
   /* 식당 입구 탭 */
@@ -489,9 +487,9 @@ const modalPlacesData = places.map(p => ({
   }
 
   .badge-role {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: #475569;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    color: var(--text-sub);
     background: #E2E8F0;
     padding: 2px 8px;
     border-radius: 4px;
@@ -504,22 +502,22 @@ const modalPlacesData = places.map(p => ({
   }
 
   .phrase-ja-giant {
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
     color: #000000;
-    line-height: 1.3;
+    line-height: var(--lh-tight);
     word-break: normal;
     overflow-wrap: anywhere;
   }
 
   .phrase-pronounce {
-    font-size: 0.88rem;
-    font-weight: 500;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
     color: #0284C7;
   }
 
   .phrase-meaning {
-    font-size: 0.9rem;
+    font-size: var(--fs-base);
     color: #334155;
   }
 
@@ -528,7 +526,7 @@ const modalPlacesData = places.map(p => ({
     border: 1px dashed #F87171;
     border-radius: 6px;
     padding: 8px 10px;
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
     color: #B91C1C;
     margin-top: 4px;
   }
@@ -560,16 +558,16 @@ const modalPlacesData = places.map(p => ({
   }
 
   :global(.sig-ja) {
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-bold);
     color: #14532D;
-    line-height: 1.35;
+    line-height: var(--lh-tight);
     word-break: normal;
     overflow-wrap: anywhere;
   }
 
   :global(.sig-ko) {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     color: #15803D;
     margin-top: 3px;
   }
@@ -582,8 +580,8 @@ const modalPlacesData = places.map(p => ({
   }
 
   .options-title {
-    font-size: 0.9rem;
-    font-weight: 600;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
     color: #334155;
   }
 
@@ -595,16 +593,16 @@ const modalPlacesData = places.map(p => ({
   }
 
   .opt-ja {
-    font-size: 1.15rem;
-    font-weight: 700;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
     color: #000000;
     word-break: normal;
     overflow-wrap: anywhere;
   }
 
   .opt-ko {
-    font-size: 0.8rem;
-    color: #64748B;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
     margin-top: 2px;
   }
 
@@ -621,8 +619,8 @@ const modalPlacesData = places.map(p => ({
     border-radius: 8px;
     background: #1E293B;
     color: #FFFFFF;
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
   }
 </style>
 
@@ -705,6 +703,7 @@ const modalPlacesData = places.map(p => ({
           textWrap.style.minWidth = '0';
           const jaDiv = document.createElement('div');
           jaDiv.className = 'sig-ja';
+          jaDiv.lang = 'ja';
           jaDiv.textContent = item.nameJa || '';
           const koDiv = document.createElement('div');
           koDiv.className = 'sig-ko';
@@ -712,7 +711,7 @@ const modalPlacesData = places.map(p => ({
           textWrap.appendChild(jaDiv);
           textWrap.appendChild(koDiv);
           const handSpan = document.createElement('span');
-          handSpan.style.fontSize = '1.4rem';
+          handSpan.style.fontSize = 'var(--fs-xl)';
           handSpan.style.flexShrink = '0';
           handSpan.textContent = '👉';
           div.appendChild(textWrap);

@@ -86,8 +86,8 @@
   }
 
   .lantern-icon {
-    font-size: 1.5rem;
-    line-height: 1;
+    font-size: var(--fs-xl);
+    line-height: var(--lh-none);
     flex-shrink: 0;
     filter: drop-shadow(0 2px 4px rgba(214, 59, 34, 0.5));
   }
@@ -99,9 +99,8 @@
   }
 
   .sub-title {
-    font-size: 0.66rem;
+    font-size: var(--fs-xs);
     color: #94A3B8;
-    letter-spacing: -0.3px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -109,11 +108,10 @@
 
   .main-title {
     font-family: var(--font-serif);
-    font-size: 1.08rem;
-    font-weight: 700;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
     color: #FFFFFF;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
+    line-height: var(--lh-tight);
     white-space: nowrap;
     margin: 0;
   }
@@ -126,22 +124,22 @@
       gap: 10px;
     }
     .lantern-icon {
-      font-size: 1.8rem;
+      font-size: var(--fs-2xl);
     }
     .main-title {
-      font-size: 1.25rem;
+      font-size: var(--fs-lg);
     }
     .sub-title {
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
     }
   }
 
   @media (min-width: 768px) {
     .sub-title {
-      font-size: 0.8rem;
+      font-size: var(--fs-sm);
     }
     .main-title {
-      font-size: 1.5rem;
+      font-size: var(--fs-xl);
     }
     .noren-curtain {
       padding: 16px 0 12px 0;
@@ -179,8 +177,8 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-size: 0.76rem;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     padding: 5px 8px;
     border-radius: 20px;
     background: var(--color-vermilion);
@@ -193,7 +191,7 @@
   @media (min-width: 640px) {
     .header-picks-btn {
       gap: 5px;
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       padding: 5px 11px;
     }
   }
@@ -212,8 +210,8 @@
   .picks-badge-num {
     background: #FFFFFF;
     color: #D63B22;
-    font-size: 0.72rem;
-    font-weight: 700;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     min-width: 18px;
     height: 18px;
     border-radius: 9px;
@@ -227,7 +225,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.76rem;
+    font-size: var(--fs-xs);
     padding: 5px 9px;
     border-radius: 20px;
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -239,7 +237,7 @@
 
   @media (min-width: 640px) {
     .share-btn {
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       padding: 4px 12px;
     }
   }

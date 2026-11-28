@@ -1,4 +1,6 @@
 ---
+import { Font } from 'astro:assets';
+
 interface Props {
   title?: string;
   description?: string;
@@ -42,14 +44,15 @@ const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-s
       } catch (e) {}
     </script>
     
-    <!-- Fonts: Pretendard Variable + Noto Serif KR + Shippori Mincho -->
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Serif+JP:wght@500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
+    <!-- 서체: 본문·일본어는 OS 내장, 한국어 제목 명조만 셀프호스팅(astro.config.mjs fonts) -->
+    <Font cssVariable="--font-noto-serif-kr" />
     
     <style is:global>
+      /* ================================================================
+         타이포그래피 토큰 SSOT — 컴포넌트는 아래 var()만 사용한다.
+         (stylelint가 font-size·font-family·font-weight·line-height·
+          letter-spacing 리터럴을 차단)
+         ================================================================ */
       :root {
         --color-bg: #FBF8F3;
         --color-card: #FFFFFF;
@@ -60,10 +63,43 @@ const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-s
         --color-border: #E2DDD3;
         --color-wood: #D4A373;
         --color-wood-dark: #8C531B;
-        
-        --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
-        --font-serif: 'Noto Serif KR', 'Shippori Mincho', 'Noto Serif JP', 'Batang', serif;
-        
+
+        /* 텍스트 색: 모두 배경(#FBF8F3·#F1F5F9·#FFF) 위 WCAG AA 4.5:1 이상 */
+        --text: #1E293B;
+        --text-sub: #475569;
+        --text-muted: #5E6B80;
+
+        /* 서체 */
+        --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", "Noto Sans KR", Roboto, sans-serif;
+        --font-serif: var(--font-noto-serif-kr);
+        --font-ja: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, Meiryo, "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+        --font-ja-serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif CJK JP", "Noto Serif JP", serif;
+        --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+        /* 크기 8단계 (+장식 아이콘 1) — rem 기준이라 브라우저 확대·큰 글씨 모드에 비례 */
+        --fs-2xs: 0.75rem;    /* 12px 하단 탭 라벨 전용 */
+        --fs-xs: 0.8125rem;   /* 13px 배지·메타·캡션 */
+        --fs-sm: 0.875rem;    /* 14px 보조 설명·버튼 */
+        --fs-base: 1rem;      /* 16px 본문 */
+        --fs-md: 1.125rem;    /* 18px 카드 제목·리드 */
+        --fs-lg: 1.25rem;     /* 20px 소제목 */
+        --fs-xl: clamp(1.5rem, 1.25rem + 0.8vw, 1.75rem);   /* 24→28px 섹션 제목 */
+        --fs-2xl: clamp(1.75rem, 1.3rem + 1.6vw, 2.25rem);  /* 28→36px 히어로·페이지 제목 */
+        --fs-icon: 3rem;      /* 장식 이모지·인용부호 (글자 아님) */
+
+        /* 행간 4단계 */
+        --lh-none: 1;
+        --lh-tight: 1.3;
+        --lh-ui: 1.5;
+        --lh-body: 1.75;
+
+        /* 자간: 20px 이상 제목에만 */
+        --ls-heading: -0.02em;
+
+        /* 굵기 2단계 (맑은 고딕 등 2굵기 OS에서도 동일하게 보이도록) */
+        --fw-regular: 400;
+        --fw-bold: 600;
+
         --font-scale: 100%;
         --container-max: 1280px;
         --container-pad: clamp(16px, 4vw, 44px);
@@ -72,6 +108,17 @@ const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-s
 
       html.large-text {
         --font-scale: 112.5%;
+      }
+
+      /* 일본어: lang="ja" 요소는 서체·줄바꿈을 일본어 규칙으로 자동 전환 */
+      :lang(ja) {
+        --font-sans: var(--font-ja);
+        --font-serif: var(--font-ja-serif);
+        word-break: normal;
+        line-break: strict;
+      }
+      :where(:lang(ja)) {
+        font-family: var(--font-sans);
       }
 
       * {
@@ -88,11 +135,11 @@ const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-s
 
       body {
         font-family: var(--font-sans);
-        font-weight: 400;
+        font-size: var(--fs-base);
+        font-weight: var(--fw-regular);
         background-color: var(--color-bg);
-        color: var(--color-text);
-        line-height: 1.72;
-        letter-spacing: -0.01em;
+        color: var(--text);
+        line-height: var(--lh-body);
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         word-break: keep-all;
@@ -101,8 +148,16 @@ const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-s
         min-height: 100vh;
       }
 
+      h1, h2, h3, h4 {
+        text-wrap: balance;
+      }
+
+      p {
+        text-wrap: pretty;
+      }
+
       strong, b {
-        font-weight: 600;
+        font-weight: var(--fw-bold);
       }
 
       /* 배경 잔잔한 화지 질감 */
@@ -122,8 +177,12 @@ const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-s
         text-decoration: none;
       }
 
+      button, input, select, textarea {
+        font: inherit;
+        color: inherit;
+      }
+
       button {
-        font-family: inherit;
         cursor: pointer;
         border: none;
         background: none;
@@ -138,21 +197,20 @@ const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-s
         padding-right: var(--container-pad);
       }
 
-      /* 붉은 낙관 배지 (元祖, 名物, 老舗, 匠人) */
+      /* 붉은 낙관 배지 (元祖, 名物, 老舗, 匠人) — 인장 표현이라 소형 명조 예외 */
       .stamp-badge {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         font-family: var(--font-serif);
-        font-weight: 600;
-        font-size: 0.76rem;
-        line-height: 1;
+        font-weight: var(--fw-bold);
+        font-size: var(--fs-xs);
+        line-height: var(--lh-none);
         padding: 4px 8px;
         color: #D63B22;
         border: 1.5px solid #D63B22;
         border-radius: 4px;
         background: rgba(214, 59, 34, 0.06);
-        letter-spacing: 0.5px;
         white-space: nowrap;
       }
 
@@ -170,7 +228,7 @@ const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-s
         display: inline-flex;
         align-items: center;
         gap: 4px;
-        font-size: 0.76rem;
+        font-size: var(--fs-xs);
         padding: 5px 9px;
         border-radius: 20px;
         border: 1px solid rgba(255, 255, 255, 0.3);
@@ -181,14 +239,14 @@ const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-s
       }
       @media (min-width: 640px) {
         .large-text-btn {
-          font-size: 0.82rem;
+          font-size: var(--fs-sm);
           padding: 5px 12px;
         }
       }
       .large-text-btn.active {
         background: var(--color-vermilion);
         border-color: var(--color-vermilion);
-        font-weight: 600;
+        font-weight: var(--fw-bold);
       }
 
       /* 모달 열렸을 때 스크롤 잠금 */

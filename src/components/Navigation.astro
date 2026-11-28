@@ -127,14 +127,14 @@ const tabs = [
   }
 
   .tab-icon {
-    font-size: 1.15rem;
-    line-height: 1;
+    font-size: var(--fs-md);
+    line-height: var(--lh-none);
     flex-shrink: 0;
   }
 
   @media (min-width: 1180px) {
     .tab-icon {
-      font-size: 1.25rem;
+      font-size: var(--fs-lg);
     }
   }
 
@@ -145,25 +145,25 @@ const tabs = [
   }
 
   .tab-title {
-    font-size: 0.8rem;
-    font-weight: 500;
-    line-height: 1.25;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-tight);
     white-space: nowrap;
   }
 
   .kifuda-tab.active .tab-title {
-    font-weight: 700;
+    font-weight: var(--fw-bold);
   }
 
   @media (min-width: 1180px) {
     .tab-title {
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
     }
   }
 
   .tab-sub {
     display: none;
-    font-size: 0.68rem;
+    font-size: var(--fs-xs);
     color: #78716C;
     margin-top: 2px;
     white-space: nowrap;
@@ -216,23 +216,22 @@ const tabs = [
     align-items: center;
     justify-content: center;
     gap: 3px;
-    color: #64748B;
+    color: var(--text-muted);
     transition: all 0.15s ease;
   }
 
   .mobile-tab-btn.active {
     color: var(--color-vermilion);
-    font-weight: 600;
+    font-weight: var(--fw-bold);
   }
 
   .m-icon {
-    font-size: 1.12rem;
-    line-height: 1;
+    font-size: var(--fs-md);
+    line-height: var(--lh-none);
   }
 
   .m-label {
-    font-size: 0.65rem;
-    letter-spacing: -0.4px;
+    font-size: var(--fs-2xs);
     white-space: nowrap;
   }
 </style>

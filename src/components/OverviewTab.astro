@@ -252,7 +252,7 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
             <div class="district-body">
               <div class="d-names">
                 <h4 class="d-name-ko">{d.nameKo}</h4>
-                <span class="d-name-ja">{d.nameJa}</span>
+                <span class="d-name-ja" lang="ja">{d.nameJa}</span>
               </div>
               <p class="d-character">{d.characterKo}</p>
               <p class="d-desc">{d.description}</p>
@@ -315,7 +315,7 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
             <div class="market-body">
               <header class="m-card-header">
                 <h4 class="m-name">{m.nameKo}</h4>
-                <span class="m-name-ja">{m.nameJa}</span>
+                <span class="m-name-ja" lang="ja">{m.nameJa}</span>
               </header>
               <div class="m-history">
                 <span class="m-hist-badge">역사</span>
@@ -363,7 +363,7 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
             <div class="spec-head">
               <div class="spec-titles">
                 <h4 class="spec-ko">{item.nameKo}</h4>
-                <span class="spec-ja">{item.nameJa}</span>
+                <span class="spec-ja" lang="ja">{item.nameJa}</span>
               </div>
             </div>
             <span class="spec-origin">📍 산지: {item.originArea}</span>
@@ -469,17 +469,17 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
 
   .hero-title {
     font-family: var(--font-serif);
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-heading);
     color: #FFFFFF;
-    line-height: 1.32;
+    line-height: var(--lh-tight);
   }
 
   .hero-lead {
-    font-size: 0.92rem;
+    font-size: var(--fs-base);
     color: #E2E8F0;
-    line-height: 1.6;
+    line-height: var(--lh-ui);
     max-width: 720px;
   }
 
@@ -491,10 +491,10 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
       padding: 36px 28px 28px 28px;
     }
     .hero-title {
-      font-size: 1.9rem;
+      font-size: var(--fs-2xl);
     }
     .hero-lead {
-      font-size: 1.02rem;
+      font-size: var(--fs-base);
     }
   }
 
@@ -523,27 +523,27 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
   }
 
   .stat-label {
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     color: var(--color-vermilion-text);
   }
 
   .stat-main {
-    font-size: 1.15rem;
-    font-weight: 700;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
     color: #0F172A;
   }
 
   .stat-compare {
-    font-size: 0.85rem;
-    font-weight: 500;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
     color: #2563EB;
   }
 
   .stat-note {
-    font-size: 0.78rem;
-    color: #64748B;
-    line-height: 1.45;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    line-height: var(--lh-ui);
     margin-top: auto;
   }
 
@@ -651,8 +651,8 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
     left: 12px;
     background: rgba(15, 23, 42, 0.88);
     color: #FDE68A;
-    font-size: 0.74rem;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     padding: 4px 10px;
     border-radius: 6px;
     backdrop-filter: blur(4px);
@@ -667,18 +667,17 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
   }
 
   .teaser-title {
-    font-family: var(--font-serif);
-    font-size: 1.12rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
+    font-family: var(--font-sans);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
     color: #0F172A;
-    line-height: 1.42;
+    line-height: var(--lh-tight);
   }
 
   .teaser-text {
-    font-size: 0.86rem;
+    font-size: var(--fs-sm);
     color: #334155;
-    line-height: 1.65;
+    line-height: var(--lh-body);
   }
 
   .teaser-actions {
@@ -692,8 +691,8 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
   .btn-teaser-story {
     background: #1E293B;
     color: #FFFFFF;
-    font-size: 0.78rem;
-    font-weight: 500;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
     padding: 7px 12px;
     border-radius: 8px;
     transition: background 0.15s ease;
@@ -707,8 +706,8 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
     background: #FFF5F5;
     border: 1px solid #FECACA;
     color: #B52812;
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     padding: 7px 12px;
     border-radius: 8px;
     transition: all 0.15s ease;
@@ -727,13 +726,13 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
   }
 
   .portal-icon {
-    font-size: 1.75rem;
-    line-height: 1;
+    font-size: var(--fs-2xl);
+    line-height: var(--lh-none);
   }
 
   .portal-tag {
-    font-size: 0.72rem;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     padding: 3px 9px;
     border-radius: 20px;
     background: #F1F5F9;
@@ -746,23 +745,23 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
   }
 
   .portal-title {
-    font-family: var(--font-serif);
-    font-size: 1.18rem;
-    font-weight: 600;
+    font-family: var(--font-sans);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
     color: #0F172A;
   }
 
   .portal-desc {
-    font-size: 0.84rem;
-    color: #475569;
-    line-height: 1.6;
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
+    line-height: var(--lh-ui);
   }
 
   .portal-cta {
     margin-top: auto;
     padding-top: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
     color: var(--color-vermilion-text);
   }
 
@@ -776,8 +775,8 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
   }
 
   .section-badge {
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     color: var(--color-vermilion-text);
     background: rgba(214, 59, 34, 0.08);
     padding: 2px 8px;
@@ -786,15 +785,15 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
 
   .section-heading {
     font-family: var(--font-serif);
-    font-size: 1.35rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-heading);
     color: #0F172A;
   }
 
   .section-sub {
-    font-size: 0.86rem;
-    color: #64748B;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
   }
 
   /* 6대 구역 그리드 (모바일 1단 -> 태블릿 2단 -> 데스크톱 3단) */
@@ -863,8 +862,8 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
     top: 10px;
     left: 10px;
     color: #FFFFFF;
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     padding: 4px 10px;
     border-radius: 6px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
@@ -876,8 +875,8 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
     right: 8px;
     background: rgba(15, 23, 42, 0.82);
     color: #FFFFFF;
-    font-size: 0.72rem;
-    font-weight: 500;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
     padding: 3px 8px;
     border-radius: 5px;
     backdrop-filter: blur(4px);
@@ -898,28 +897,28 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
   }
 
   .d-name-ko {
-    font-size: 1.12rem;
-    font-weight: 600;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
     color: #0F172A;
   }
 
   .d-name-ja {
-    font-family: var(--font-serif);
-    font-size: 0.82rem;
-    color: #64748B;
+    font-family: var(--font-sans);
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
   }
 
   .d-character {
-    font-size: 0.86rem;
-    font-weight: 500;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
     color: var(--color-vermilion-text);
-    line-height: 1.45;
+    line-height: var(--lh-ui);
   }
 
   .d-desc {
-    font-size: 0.84rem;
+    font-size: var(--fs-sm);
     color: #334155;
-    line-height: 1.6;
+    line-height: var(--lh-ui);
   }
 
   .d-highlights-wrap {
@@ -932,8 +931,8 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
   }
 
   .d-sub-title {
-    font-size: 0.72rem;
-    color: #64748B;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
   }
 
   .d-pill-list {
@@ -947,8 +946,8 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
     background: #FFFFFF;
     border: 1px solid #CBD5E1;
     border-radius: 4px;
-    font-size: 0.75rem;
-    font-weight: 500;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
     color: #334155;
     padding: 2px 6px;
   }
@@ -967,13 +966,13 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 0.76rem;
-    color: #64748B;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
   }
 
   .btn-district-explore {
-    font-size: 0.76rem;
-    font-weight: 500;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
     color: #FFFFFF;
     background: #1E293B;
     padding: 5px 10px;
@@ -1048,57 +1047,57 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
   }
 
   .m-name {
-    font-size: 1.12rem;
-    font-weight: 600;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
     color: #0F172A;
   }
 
   .m-name-ja {
-    font-family: var(--font-serif);
-    font-size: 0.82rem;
-    color: #64748B;
+    font-family: var(--font-sans);
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
   }
 
   .m-history {
     display: flex;
     align-items: baseline;
     gap: 6px;
-    font-size: 0.82rem;
-    color: #475569;
-    line-height: 1.45;
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
+    line-height: var(--lh-ui);
   }
 
   .m-hist-badge {
     background: #FEF3C7;
     color: #92400E;
-    font-size: 0.7rem;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     padding: 1px 5px;
     border-radius: 3px;
     flex-shrink: 0;
   }
 
   .m-features {
-    font-size: 0.84rem;
+    font-size: var(--fs-sm);
     color: #334155;
-    line-height: 1.6;
+    line-height: var(--lh-ui);
   }
 
   .m-food-box {
     background: #FFFBEB;
     border-left: 3px solid #F59E0B;
     padding: 6px 10px;
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
     color: #78350F;
   }
 
   .food-label {
-    font-weight: 600;
+    font-weight: var(--fw-bold);
   }
 
   .m-access {
-    font-size: 0.78rem;
-    color: #64748B;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
     margin-top: auto;
     display: flex;
     gap: 4px;
@@ -1141,8 +1140,8 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
     position: absolute;
     top: 10px;
     left: 10px;
-    font-size: 0.72rem;
-    font-weight: 500;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
     color: #FFFFFF;
     background: rgba(30, 41, 59, 0.88);
     padding: 3px 8px;
@@ -1166,27 +1165,27 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
   }
 
   .spec-ko {
-    font-size: 1.08rem;
-    font-weight: 600;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
     color: #0F172A;
   }
 
   .spec-ja {
-    font-family: var(--font-serif);
-    font-size: 0.82rem;
-    color: #64748B;
+    font-family: var(--font-sans);
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
   }
 
   .spec-origin {
-    font-size: 0.78rem;
-    font-weight: 500;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
     color: var(--color-vermilion-text);
   }
 
   .spec-desc {
-    font-size: 0.84rem;
+    font-size: var(--fs-sm);
     color: #334155;
-    line-height: 1.6;
+    line-height: var(--lh-ui);
   }
 
   .spec-tip {
@@ -1194,14 +1193,14 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
     border: 1px solid #BBF7D0;
     border-radius: 6px;
     padding: 8px 10px;
-    font-size: 0.78rem;
+    font-size: var(--fs-xs);
     color: #166534;
-    line-height: 1.45;
+    line-height: var(--lh-ui);
     margin-top: auto;
   }
 
   .tip-badge {
-    font-weight: 600;
+    font-weight: var(--fw-bold);
     display: inline-block;
     margin-right: 4px;
   }

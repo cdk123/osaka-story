@@ -110,7 +110,7 @@ const placesMap = new Map(spotsAndGoods.map(p => [p.id, p]));
                       <span>{sec.icon}</span>
                       <span>{sec.titleKo}</span>
                     </h3>
-                    <span class="sg-title-ja">{sec.titleJa}</span>
+                    <span class="sg-title-ja" lang="ja">{sec.titleJa}</span>
                   </div>
                   <span class="sg-count-pill">엄선 <strong>{secPlaces.length}</strong>곳</span>
                 </div>
@@ -200,9 +200,9 @@ const placesMap = new Map(spotsAndGoods.map(p => [p.id, p]));
   }
 
   .sg-sub-pill {
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: #475569;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
+    color: var(--text-sub);
     background: #F1F5F9;
     padding: 3px 8px;
     border-radius: 4px;
@@ -210,17 +210,17 @@ const placesMap = new Map(spotsAndGoods.map(p => [p.id, p]));
 
   .sg-page-title {
     font-family: var(--font-serif);
-    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-heading);
     color: #0F172A;
-    line-height: 1.38;
+    line-height: var(--lh-tight);
   }
 
   .sg-page-desc {
-    font-size: 0.92rem;
+    font-size: var(--fs-base);
     color: #334155;
-    line-height: 1.65;
+    line-height: var(--lh-body);
   }
 
   .sg-chips-rail {
@@ -241,8 +241,8 @@ const placesMap = new Map(spotsAndGoods.map(p => [p.id, p]));
     border: 1px solid #CBD5E1;
     background: #F8FAFC;
     color: #334155;
-    font-size: 0.82rem;
-    font-weight: 500;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
     white-space: nowrap;
     transition: all 0.15s ease;
   }
@@ -321,10 +321,10 @@ const placesMap = new Map(spotsAndGoods.map(p => [p.id, p]));
 
   .sg-story-caption {
     padding: 9px 12px;
-    font-size: 0.76rem;
-    font-weight: 400;
-    color: #475569;
-    line-height: 1.5;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
+    color: var(--text-sub);
+    line-height: var(--lh-ui);
   }
 
   .sg-story-action {
@@ -339,8 +339,8 @@ const placesMap = new Map(spotsAndGoods.map(p => [p.id, p]));
     border-radius: 8px;
     background: #1E293B;
     color: #FFFFFF;
-    font-size: 0.8rem;
-    font-weight: 500;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
     transition: background 0.15s ease;
   }
 
@@ -363,51 +363,50 @@ const placesMap = new Map(spotsAndGoods.map(p => [p.id, p]));
   }
 
   .sg-num-badge {
-    font-size: 0.72rem;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     color: var(--color-vermilion-text);
-    letter-spacing: 0.6px;
   }
 
   .sg-main-title {
     font-family: var(--font-serif);
-    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-heading);
     color: #0F172A;
     display: flex;
     align-items: center;
     gap: 8px;
-    line-height: 1.35;
+    line-height: var(--lh-tight);
   }
 
   .sg-title-ja {
-    font-family: var(--font-serif);
-    font-size: 0.84rem;
-    color: #64748B;
-    font-weight: 400;
+    font-family: var(--font-sans);
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    font-weight: var(--fw-regular);
   }
 
   .sg-count-pill {
     background: #1E293B;
     color: #FFFFFF;
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
     padding: 4px 12px;
     border-radius: 20px;
     white-space: nowrap;
   }
 
   .sg-subtitle {
-    font-size: 0.94rem;
-    font-weight: 500;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-regular);
     color: #785204;
-    line-height: 1.48;
+    line-height: var(--lh-ui);
   }
 
   .sg-desc {
-    font-size: 0.88rem;
+    font-size: var(--fs-sm);
     color: #334155;
-    line-height: 1.72;
+    line-height: var(--lh-body);
   }
 
   .sg-tip-bar {
@@ -415,10 +414,10 @@ const placesMap = new Map(spotsAndGoods.map(p => [p.id, p]));
     border: 1px dashed #FCD34D;
     border-radius: 8px;
     padding: 10px 12px;
-    font-size: 0.82rem;
+    font-size: var(--fs-sm);
     color: #78350F;
-    font-weight: 400;
-    line-height: 1.55;
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-ui);
   }
 
   .sg-places-grid {

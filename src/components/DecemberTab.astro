@@ -260,7 +260,7 @@ const decStories = [
             <div class="mcd-titles">
               <h4 class="mcd-ko">{item.nameKo}</h4>
               <div class="mcd-ja-row">
-                <span class="mcd-ja">{item.nameJa}</span>
+                <span class="mcd-ja" lang="ja">{item.nameJa}</span>
                 <span class="mcd-pronounce">[{item.pronounce}]</span>
               </div>
             </div>
@@ -285,7 +285,7 @@ const decStories = [
               </div>
               <div class="order-ko-meaning">🇰🇷 “{item.orderKo}”</div>
               <div class="order-ko-pronounce">🗣️ 발음: <strong>“{item.orderPronounce}”</strong></div>
-              <div class="order-ja-text">🇯🇵 {item.orderJa}</div>
+              <div class="order-ja-text" lang="ja">🇯🇵 {item.orderJa}</div>
             </div>
           </div>
         </article>
@@ -362,8 +362,8 @@ const decStories = [
   }
 
   .dec-sub-pill {
-    font-size: 0.76rem;
-    font-weight: 500;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
     color: #FCD34D;
     background: rgba(252, 211, 77, 0.16);
     border: 1px solid rgba(252, 211, 77, 0.45);
@@ -373,17 +373,17 @@ const decStories = [
 
   .dec-hero-title {
     font-family: var(--font-serif);
-    font-size: clamp(1.45rem, 2.8vw, 2rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-heading);
     color: #FFFFFF;
-    line-height: 1.32;
+    line-height: var(--lh-tight);
   }
 
   .dec-hero-lead {
-    font-size: clamp(0.92rem, 1.4vw, 1.02rem);
+    font-size: var(--fs-base);
     color: #E2E8F0;
-    line-height: 1.7;
+    line-height: var(--lh-body);
     max-width: 860px;
   }
 
@@ -413,29 +413,29 @@ const decStories = [
   }
 
   .illum-badge {
-    font-size: 0.74rem;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     color: #785204;
   }
 
   .illum-title {
-    font-family: var(--font-serif);
-    font-size: 1.06rem;
-    font-weight: 600;
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
     color: #0F172A;
   }
 
   .illum-desc {
-    font-size: 0.86rem;
+    font-size: var(--fs-sm);
     color: #334155;
-    line-height: 1.65;
+    line-height: var(--lh-body);
   }
 
   .inline-place-jump {
     color: var(--color-vermilion-text);
-    font-weight: 600;
+    font-weight: var(--fw-bold);
     text-decoration: underline;
-    font-size: 0.84rem;
+    font-size: var(--fs-sm);
   }
 
   /* 2. 연말연시 4대 테마 스토리 아티클 */
@@ -505,12 +505,12 @@ const decStories = [
 
   .ds-caption {
     padding: 10px 14px;
-    font-size: 0.76rem;
-    font-weight: 400;
-    color: #475569;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
+    color: var(--text-sub);
     background: #FFFFFF;
     border-top: 1px solid #F1F5F9;
-    line-height: 1.5;
+    line-height: var(--lh-ui);
   }
 
   .ds-content-col {
@@ -539,32 +539,32 @@ const decStories = [
   .ds-num-badge {
     background: #1E293B;
     color: #FFFFFF;
-    font-size: 0.72rem;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     padding: 3px 8px;
     border-radius: 4px;
   }
 
   .ds-kicker {
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     color: var(--color-vermilion-text);
   }
 
   .ds-title {
     font-family: var(--font-serif);
-    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-heading);
     color: #0F172A;
-    line-height: 1.38;
+    line-height: var(--lh-tight);
   }
 
   .ds-subtitle {
-    font-size: 0.92rem;
-    font-weight: 500;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-regular);
     color: #785204;
-    line-height: 1.5;
+    line-height: var(--lh-ui);
   }
 
   .ds-paragraphs {
@@ -574,9 +574,9 @@ const decStories = [
   }
 
   .ds-para {
-    font-size: 0.95rem;
+    font-size: var(--fs-base);
     color: #1E293B;
-    line-height: 1.82;
+    line-height: var(--lh-body);
   }
 
   .ds-tip-callout {
@@ -585,10 +585,10 @@ const decStories = [
     border-left: 4px solid #D63B22;
     border-radius: 8px;
     padding: 12px 14px;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     color: #78350F;
-    font-weight: 400;
-    line-height: 1.65;
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-body);
   }
 
   /* 스토리 하단 관련 가게 점프 칩 */
@@ -602,9 +602,9 @@ const decStories = [
   }
 
   .linked-label {
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: #475569;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    color: var(--text-sub);
   }
 
   .linked-chips-wrap {
@@ -656,15 +656,15 @@ const decStories = [
   }
 
   .chip-ko {
-    font-size: 0.82rem;
-    font-weight: 600;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
     color: #0F172A;
   }
 
   .chip-sub {
-    font-size: 0.72rem;
+    font-size: var(--fs-xs);
     color: var(--color-vermilion-text);
-    font-weight: 500;
+    font-weight: var(--fw-regular);
   }
 
   /* 3. 맥도날드 12월 한정판 섹션 */
@@ -683,24 +683,24 @@ const decStories = [
   }
 
   .sec-kicker-text {
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     color: var(--color-vermilion-text);
   }
 
   .sec-main-heading {
     font-family: var(--font-serif);
-    font-size: clamp(1.3rem, 2.3vw, 1.65rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-heading);
     color: #0F172A;
-    line-height: 1.38;
+    line-height: var(--lh-tight);
   }
 
   .sec-main-sub {
-    font-size: 0.92rem;
+    font-size: var(--fs-base);
     color: #334155;
-    line-height: 1.68;
+    line-height: var(--lh-body);
   }
 
   .mcd-cards-grid {
@@ -752,8 +752,8 @@ const decStories = [
     left: 12px;
     background: #D63B22;
     color: #FFFFFF;
-    font-size: 0.74rem;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     padding: 4px 10px;
     border-radius: 6px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
@@ -768,10 +768,10 @@ const decStories = [
   }
 
   .mcd-ko {
-    font-size: 1.15rem;
-    font-weight: 600;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
     color: #0F172A;
-    line-height: 1.35;
+    line-height: var(--lh-tight);
   }
 
   .mcd-ja-row {
@@ -782,15 +782,15 @@ const decStories = [
   }
 
   .mcd-ja {
-    font-family: var(--font-serif);
-    font-size: 0.92rem;
-    font-weight: 500;
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-regular);
     color: #334155;
   }
 
   .mcd-pronounce {
-    font-size: 0.82rem;
-    color: #64748B;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
   }
 
   .mcd-meta-row {
@@ -800,8 +800,8 @@ const decStories = [
   }
 
   .mcd-meta-pill {
-    font-size: 0.74rem;
-    font-weight: 500;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
     padding: 3px 8px;
     border-radius: 5px;
     background: #F1F5F9;
@@ -814,9 +814,9 @@ const decStories = [
   }
 
   .mcd-desc {
-    font-size: 0.88rem;
+    font-size: var(--fs-sm);
     color: #334155;
-    line-height: 1.72;
+    line-height: var(--lh-body);
   }
 
   /* 맥도날드 한글발음 + 한국어 뜻 + 일본어 + 음성 주문 박스 */
@@ -840,16 +840,16 @@ const decStories = [
   }
 
   .order-label {
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: #475569;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    color: var(--text-sub);
   }
 
   .btn-mcd-speak {
     background: #1E293B;
     color: #FFFFFF;
-    font-size: 0.74rem;
-    font-weight: 500;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
     padding: 4px 10px;
     border-radius: 14px;
     transition: background 0.15s ease;
@@ -860,24 +860,24 @@ const decStories = [
   }
 
   .order-ko-meaning {
-    font-size: 0.86rem;
-    font-weight: 500;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
     color: #334155;
   }
 
   .order-ko-pronounce {
-    font-size: 0.98rem;
+    font-size: var(--fs-base);
     color: #B52812;
     background: #FFF5F5;
     padding: 6px 10px;
     border-radius: 6px;
-    line-height: 1.4;
+    line-height: var(--lh-tight);
   }
 
   .order-ja-text {
-    font-family: var(--font-serif);
-    font-size: 0.9rem;
-    font-weight: 600;
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
     color: #0F172A;
   }
 
@@ -892,8 +892,8 @@ const decStories = [
     gap: 10px;
     align-items: flex-start;
     justify-content: space-between;
-    font-size: 0.88rem;
-    font-weight: 400;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
     color: #334155;
   }
 
@@ -907,8 +907,8 @@ const decStories = [
   .btn-mcd-jump {
     background: #1E293B;
     color: #FFFFFF;
-    font-size: 0.82rem;
-    font-weight: 600;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
     padding: 9px 16px;
     border-radius: 8px;
     white-space: nowrap;

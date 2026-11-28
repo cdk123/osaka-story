@@ -92,8 +92,8 @@ import { mediaWorks, photoSpots } from '../data/media';
       {signboards.map((s) => (
         <div class={`sign-card sign-${s.colorType}`}>
           <div class="sign-top">
-            <span class="sign-kanji">{s.kanji}</span>
-            <span class="sign-kana">{s.kana}</span>
+            <span class="sign-kanji" lang="ja">{s.kanji}</span>
+            <span class="sign-kana" lang="ja">{s.kana}</span>
           </div>
           <div class="sign-meaning">
             <strong class="meaning-text">{s.meaningKo}</strong>
@@ -124,7 +124,7 @@ import { mediaWorks, photoSpots } from '../data/media';
           </div>
           <div class="eti-body">
             <h4 class="eti-title">{rule.titleKo}</h4>
-            {rule.ruleJa && <span class="eti-ja">{rule.ruleJa}</span>}
+            {rule.ruleJa && <span class="eti-ja" lang="ja">{rule.ruleJa}</span>}
             <p class="eti-summary">{rule.summary}</p>
             <p class="eti-detail">{rule.detailedGuide}</p>
           </div>
@@ -161,7 +161,7 @@ import { mediaWorks, photoSpots } from '../data/media';
           </div>
 
           <div class="dia-phrase-group">
-            <span class="dia-ja">{d.phraseJa}</span>
+            <span class="dia-ja" lang="ja">{d.phraseJa}</span>
             <span class="dia-pronounce">{d.pronounceKo}</span>
           </div>
 
@@ -173,7 +173,7 @@ import { mediaWorks, photoSpots } from '../data/media';
 
           <div class="dia-example-box">
             <span class="ex-label">실전 사용</span>
-            <p class="ex-ja">{d.exampleJa}</p>
+            <p class="ex-ja" lang="ja">{d.exampleJa}</p>
             <p class="ex-ko">{d.exampleKo}</p>
           </div>
         </div>
@@ -307,9 +307,9 @@ import { mediaWorks, photoSpots } from '../data/media';
   }
 
   .nys-text {
-    font-size: 0.86rem;
+    font-size: var(--fs-sm);
     color: #E2E8F0;
-    line-height: 1.55;
+    line-height: var(--lh-ui);
   }
 
   .btn-nys-go {
@@ -317,8 +317,8 @@ import { mediaWorks, photoSpots } from '../data/media';
     flex-shrink: 0;
     background: #D63B22;
     color: #FFFFFF;
-    font-size: 0.82rem;
-    font-weight: 600;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
     padding: 9px 16px;
     border-radius: 8px;
     white-space: nowrap;
@@ -341,8 +341,8 @@ import { mediaWorks, photoSpots } from '../data/media';
     background: #FFF5F5;
     border: 1px solid #FECACA;
     color: #B52812;
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     padding: 7px 12px;
     border-radius: 8px;
     transition: all 0.15s ease;
@@ -369,23 +369,23 @@ import { mediaWorks, photoSpots } from '../data/media';
 
   .sec-title {
     font-family: var(--font-serif);
-    font-size: 1.35rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-heading);
     color: #0F172A;
   }
 
   .sec-sub {
-    font-size: 0.86rem;
-    color: #64748B;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
   }
 
   @media (min-width: 768px) {
     .sec-title {
-      font-size: 1.65rem;
+      font-size: var(--fs-xl);
     }
     .sec-sub {
-      font-size: 0.95rem;
+      font-size: var(--fs-base);
     }
   }
 
@@ -435,14 +435,14 @@ import { mediaWorks, photoSpots } from '../data/media';
   }
 
   .air-name {
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
     color: #0F172A;
   }
 
   .air-dest {
-    font-size: 0.8rem;
-    font-weight: 500;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
     color: var(--color-vermilion-text);
   }
 
@@ -450,8 +450,8 @@ import { mediaWorks, photoSpots } from '../data/media';
     display: flex;
     flex-direction: column;
     gap: 4px;
-    font-size: 0.78rem;
-    color: #475569;
+    font-size: var(--fs-xs);
+    color: var(--text-sub);
     background: #F8FAFC;
     padding: 8px 10px;
     border-radius: 6px;
@@ -459,9 +459,9 @@ import { mediaWorks, photoSpots } from '../data/media';
 
   .air-features {
     list-style: square inside;
-    font-size: 0.82rem;
+    font-size: var(--fs-sm);
     color: #334155;
-    line-height: 1.5;
+    line-height: var(--lh-ui);
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -471,7 +471,7 @@ import { mediaWorks, photoSpots } from '../data/media';
     background: #FFFBEB;
     border-left: 3px solid #F59E0B;
     padding: 6px 10px;
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
     color: #78350F;
     margin-top: auto;
   }
@@ -506,9 +506,9 @@ import { mediaWorks, photoSpots } from '../data/media';
   }
 
   .trans-cat-title {
-    font-family: var(--font-serif);
-    font-size: 1.05rem;
-    font-weight: 600;
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
     color: #0F172A;
     border-bottom: 2px solid #F1F5F9;
     padding-bottom: 8px;
@@ -535,7 +535,7 @@ import { mediaWorks, photoSpots } from '../data/media';
   }
 
   .tip-t {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     color: #0F172A;
   }
 
@@ -544,9 +544,9 @@ import { mediaWorks, photoSpots } from '../data/media';
   }
 
   .tip-d {
-    font-size: 0.8rem;
-    color: #475569;
-    line-height: 1.5;
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
+    line-height: var(--lh-ui);
   }
 
   /* 표지판 그리드 */
@@ -590,15 +590,15 @@ import { mediaWorks, photoSpots } from '../data/media';
   }
 
   .sign-kanji {
-    font-family: var(--font-serif);
-    font-size: 1.4rem;
-    font-weight: 700;
+    font-family: var(--font-sans);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
     color: #000000;
   }
 
   .sign-kana {
-    font-size: 0.78rem;
-    color: #64748B;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
   }
 
   .sign-meaning {
@@ -608,20 +608,20 @@ import { mediaWorks, photoSpots } from '../data/media';
   }
 
   .meaning-text {
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
     color: #1E293B;
   }
 
   .pronounce-text {
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
     color: #2563EB;
   }
 
   .sign-usage {
-    font-size: 0.8rem;
-    color: #475569;
-    line-height: 1.45;
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
+    line-height: var(--lh-ui);
   }
 
   /* 식당 예절 그리드 */
@@ -655,14 +655,14 @@ import { mediaWorks, photoSpots } from '../data/media';
   }
 
   .eti-icon {
-    font-size: 1.6rem;
-    line-height: 1;
+    font-size: var(--fs-xl);
+    line-height: var(--lh-none);
   }
 
   .eti-num {
-    font-family: var(--font-serif);
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-family: var(--font-sans);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
     color: var(--color-vermilion-text);
   }
 
@@ -673,26 +673,26 @@ import { mediaWorks, photoSpots } from '../data/media';
   }
 
   .eti-title {
-    font-size: 0.98rem;
-    font-weight: 600;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
     color: #0F172A;
   }
 
   .eti-ja {
-    font-size: 0.78rem;
-    color: #64748B;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
   }
 
   .eti-summary {
-    font-size: 0.82rem;
-    font-weight: 500;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
     color: var(--color-vermilion-text);
   }
 
   .eti-detail {
-    font-size: 0.8rem;
-    color: #475569;
-    line-height: 1.55;
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
+    line-height: var(--lh-ui);
   }
 
   /* 사투리 10선 그리드 */
@@ -726,9 +726,9 @@ import { mediaWorks, photoSpots } from '../data/media';
   }
 
   .dia-tag {
-    font-size: 0.72rem;
-    font-weight: 500;
-    color: #475569;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
+    color: var(--text-sub);
     background: #F1F5F9;
     padding: 2px 8px;
     border-radius: 4px;
@@ -738,8 +738,8 @@ import { mediaWorks, photoSpots } from '../data/media';
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-size: 0.78rem;
-    font-weight: 500;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
     color: #FFFFFF;
     background: #1E293B;
     padding: 4px 10px;
@@ -759,15 +759,15 @@ import { mediaWorks, photoSpots } from '../data/media';
 
   .dia-ja {
     font-family: var(--font-serif);
-    font-size: 1.55rem;
-    font-weight: 700;
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
     color: #0F172A;
-    letter-spacing: -0.02em;
+    letter-spacing: var(--ls-heading);
   }
 
   .dia-pronounce {
-    font-size: 0.95rem;
-    font-weight: 500;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-regular);
     color: var(--color-vermilion-text);
   }
 
@@ -779,14 +779,14 @@ import { mediaWorks, photoSpots } from '../data/media';
   }
 
   .dia-meaning {
-    font-size: 0.95rem;
+    font-size: var(--fs-base);
     color: #991B1B;
   }
 
   .dia-origin {
-    font-size: 0.8rem;
-    color: #475569;
-    line-height: 1.5;
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
+    line-height: var(--lh-ui);
   }
 
   .dia-example-box {
@@ -794,7 +794,7 @@ import { mediaWorks, photoSpots } from '../data/media';
     border: 1px dashed #CBD5E1;
     border-radius: 8px;
     padding: 8px 10px;
-    font-size: 0.78rem;
+    font-size: var(--fs-xs);
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -802,19 +802,19 @@ import { mediaWorks, photoSpots } from '../data/media';
   }
 
   .ex-label {
-    font-weight: 500;
-    color: #64748B;
-    font-size: 0.7rem;
+    font-weight: var(--fw-regular);
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
   }
 
   .ex-ja {
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     color: #0F172A;
-    font-weight: 500;
+    font-weight: var(--fw-regular);
   }
 
   .ex-ko {
-    color: #475569;
+    color: var(--text-sub);
   }
 
   /* 미디어 4선 */
@@ -883,8 +883,8 @@ import { mediaWorks, photoSpots } from '../data/media';
     position: absolute;
     top: 10px;
     left: 10px;
-    font-size: 0.72rem;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     color: #FFFFFF;
     background: rgba(30, 41, 59, 0.88);
     padding: 3px 8px;
@@ -893,36 +893,36 @@ import { mediaWorks, photoSpots } from '../data/media';
   }
 
   .media-title {
-    font-family: var(--font-serif);
-    font-size: 1.15rem;
-    font-weight: 600;
+    font-family: var(--font-sans);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
     color: #0F172A;
   }
 
   .media-orig {
-    font-size: 0.78rem;
-    color: #64748B;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
   }
 
   .media-author, .media-loc {
-    font-size: 0.8rem;
-    color: #475569;
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
   }
 
   .media-desc {
-    font-size: 0.84rem;
+    font-size: var(--fs-sm);
     color: #334155;
-    line-height: 1.6;
+    line-height: var(--lh-ui);
   }
 
   .media-quote {
     background: #FFFDF9;
     border-left: 3px solid var(--color-wood-dark);
     padding: 8px 12px;
-    font-family: var(--font-serif);
-    font-size: 0.84rem;
+    font-family: var(--font-sans);
+    font-size: var(--fs-sm);
     color: #78350F;
-    line-height: 1.5;
+    line-height: var(--lh-ui);
     margin-top: auto;
   }
 
@@ -959,8 +959,8 @@ import { mediaWorks, photoSpots } from '../data/media';
     position: absolute;
     top: 10px;
     left: 10px;
-    font-size: 0.74rem;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
     color: #FFFFFF;
     background: var(--color-vermilion);
     padding: 3px 9px;
@@ -969,9 +969,9 @@ import { mediaWorks, photoSpots } from '../data/media';
   }
 
   .photo-title {
-    font-family: var(--font-serif);
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-family: var(--font-sans);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
     color: #0F172A;
   }
 
@@ -979,14 +979,14 @@ import { mediaWorks, photoSpots } from '../data/media';
     display: flex;
     flex-direction: column;
     gap: 2px;
-    font-size: 0.78rem;
-    color: #64748B;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
   }
 
   .photo-scene {
-    font-size: 0.82rem;
+    font-size: var(--fs-sm);
     color: #334155;
-    line-height: 1.5;
+    line-height: var(--lh-ui);
   }
 
   .photo-tip-box {
@@ -994,14 +994,14 @@ import { mediaWorks, photoSpots } from '../data/media';
     border: 1px solid #BBF7D0;
     border-radius: 6px;
     padding: 8px 10px;
-    font-size: 0.78rem;
+    font-size: var(--fs-xs);
     color: #166534;
-    line-height: 1.45;
+    line-height: var(--lh-ui);
     margin-top: auto;
   }
 
   .ptip-label {
-    font-weight: 600;
+    font-weight: var(--fw-bold);
     display: inline-block;
     margin-right: 4px;
   }
