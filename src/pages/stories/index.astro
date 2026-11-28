@@ -1,8 +1,202 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import StoriesTab from '../../components/StoriesTab.astro';
+import { stories } from '../../data/stories';
+import { chapterMeta } from '../../data/storiesMeta';
 ---
 
 <Layout title="오사카 400년 미식·역사 이야기 — 알면 맛있는 오사카">
-  <StoriesTab />
+  <div class="stories-index-view">
+    <section class="stories-intro-bar">
+      <div class="intro-left">
+        <span class="stamp-badge">大阪物語 · 스토리 매거진</span>
+        <h2 class="intro-title">스토리를 먼저 읽고 찾아가는 오사카 400년 미식·역사·문화·발명 이야기</h2>
+        <p class="intro-desc">
+          단순한 맛집 나열을 넘어, 오사카의 음식과 길거리 동상·인스턴트 라면 발명·다도와 건축·인형극이 어떻게 탄생했는지 이야기와 사진으로 먼저 만나보세요.
+        </p>
+      </div>
+      <a href="/december/" class="dec-shortcut-banner">
+        <span>🎄 12월·연말연시 풍습 · 마쿠도 ‘그라코로’ 특집 보기 →</span>
+      </a>
+    </section>
+
+    <div class="chapters-index-grid">
+      {stories.map((ch, idx) => {
+        const meta = chapterMeta[ch.id];
+        return (
+          <a href={`/stories/${ch.id}/`} class="chapter-index-card">
+            <div class="ci-media">
+              <img src={meta?.heroImg || '/images/city/hero-osaka.jpg'} alt={ch.title} loading="lazy" class="ci-img" />
+              <span class="ci-num-pill">{idx === 0 ? '序 프롤로그' : ch.number}</span>
+            </div>
+            <div class="ci-body">
+              <span class="ci-period">{ch.period}</span>
+              <h3 class="ci-title">{ch.title}</h3>
+              <p class="ci-subtitle">{ch.subtitle}</p>
+              <span class="ci-cta">이야기 읽기 →</span>
+            </div>
+          </a>
+        );
+      })}
+
+      <a href="/stories/special-appendix/" class="chapter-index-card appendix-card">
+        <div class="ci-media">
+          <img src="/images/places/soraniwa-onsen.jpg" alt="별책부록 오사카 6대 비화" loading="lazy" class="ci-img" />
+          <span class="ci-num-pill">別冊 별책부록</span>
+        </div>
+        <div class="ci-body">
+          <span class="ci-period">알면 아는 척하기 딱 좋은 비하인드</span>
+          <h3 class="ci-title">놓치면 아쉬운 오사카 6대 알짜 미식·문화·거리 비화</h3>
+          <p class="ci-subtitle">회전초밥 발상지 · 제빵의 수도 간사이 · 동서 국물 전쟁 · 커널 샌더스의 저주</p>
+          <span class="ci-cta">별책부록 읽기 →</span>
+        </div>
+      </a>
+    </div>
+  </div>
 </Layout>
+
+<style>
+  .stories-index-view {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-bottom: 32px;
+  }
+
+  .stories-intro-bar {
+    background: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--color-vermilion);
+    border-radius: 16px;
+    padding: clamp(18px, 2.5vw, 26px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .intro-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .intro-title {
+    font-family: var(--font-serif);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-heading);
+    color: #0F172A;
+    line-height: var(--lh-tight);
+  }
+
+  .intro-desc {
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
+    line-height: var(--lh-ui);
+  }
+
+  .dec-shortcut-banner {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: #FFF5F5;
+    border: 1px solid #FECACA;
+    color: var(--color-vermilion-text);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    align-self: flex-start;
+  }
+
+  .chapters-index-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--card-gap);
+  }
+
+  @media (min-width: 640px) {
+    .chapters-index-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .chapters-index-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .chapter-index-card {
+    background: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+  }
+
+  .ci-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 800 / 520;
+    background: #E2E8F0;
+    overflow: hidden;
+  }
+
+  .ci-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .ci-num-pill {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--color-vermilion);
+    color: #FFFFFF;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  .ci-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .ci-period {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+  }
+
+  .ci-title {
+    font-family: var(--font-serif);
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-heading);
+    color: #0F172A;
+    line-height: var(--lh-tight);
+  }
+
+  .ci-subtitle {
+    font-size: var(--fs-sm);
+    color: #334155;
+    line-height: var(--lh-ui);
+  }
+
+  .ci-cta {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: var(--color-vermilion-text);
+  }
+</style>

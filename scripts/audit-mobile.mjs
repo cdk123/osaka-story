@@ -13,8 +13,10 @@ const WIDTHS = [360, 375];
 const ROUTES = [
   '/',
   '/stories/',
+  '/stories/prologue/',
   '/december/',
   '/places/',
+  '/places/harijyu/',
   '/survival/',
   '/picks/'
 ];

@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import PlaceCard from '../../components/PlaceCard.astro';
 import { places } from '../../data/places';
+import { stories } from '../../data/stories';
 
 export function getStaticPaths() {
   return places.map((place) => ({
@@ -11,29 +11,1167 @@ export function getStaticPaths() {
 }
 
 const { place } = Astro.props;
+
+const fullNameJa = [place.nameJa, place.branchJa].filter(Boolean).join(' ');
+const branchLabel = place.branchKo || place.areaLabel;
+const fullNameKo = /[()]/.test(branchLabel)
+  ? `${place.nameKo} — ${branchLabel}`
+  : `${place.nameKo} (${branchLabel})`;
+
+const googleLocalInfoUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.googleQuery || `${place.nameJa} ${place.branchJa} ${place.addressJa}`)}`;
+
+const digits = (place.phone || '').replace(/\D/g, '');
+const telHref = digits && place.phone !== '-' ? `tel:+81${digits.replace(/^0/, '')}` : null;
+
+const fingerItems = place.fingerOrderItems && place.fingerOrderItems.length > 0
+  ? place.fingerOrderItems
+  : [{ nameJa: place.signatureMenu, nameKo: place.signatureMenu }];
+
+const relatedStories = stories.filter((s) => s.featuredPlaceIds.includes(place.id));
+const copyPayload = telHref
+  ? `${fullNameJa}\n${place.addressJa}\nTEL: ${place.phone}`
+  : `${fullNameJa}\n${place.addressJa}`;
 ---
 
 <Layout title={`${place.nameKo} — 알면 맛있는 오사카`}>
-  <div class="place-detail-stage2">
-    <a href="/places/" class="back-link">← 도감 전체 보기</a>
-    <PlaceCard place={place} />
+  <div class="place-detail-page">
+    <div class="detail-top-bar">
+      <a href="/places/" class="back-link">← 도감 전체 보기</a>
+      <button
+        type="button"
+        class="detail-pick-btn"
+        data-pick-toggle={place.id}
+        aria-pressed="false"
+        aria-label={`${place.nameKo} 찜하기`}
+      >
+        <span>♥</span>
+        <span class="pick-txt">찜하기</span>
+      </button>
+    </div>
+
+    <article class="detail-card">
+      <div class="detail-media">
+        <img
+          src={place.image}
+          alt={`${place.nameKo} (${place.nameJa}) 공식·현지 대표 사진`}
+          class="detail-img"
+        />
+        <div class="media-overlay">
+          <span class="area-badge">{place.areaLabel}</span>
+          <div class="stamp-group">
+            {place.badges.map((badge) => (
+              <span class="stamp-badge">{badge}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <header class="detail-header">
+          <div class="title-row">
+            <span class="cat-badge">{place.categoryLabel}</span>
+            <span class="rating-badge">★ {place.rating.toFixed(1)}</span>
+          </div>
+          <h2 class="place-title-ko">
+            {place.nameKo}
+            {place.branchKo && (
+              <span class="branch-ko">
+                {/[()]/.test(place.branchKo) ? ` — ${place.branchKo}` : ` (${place.branchKo})`}
+              </span>
+            )}
+          </h2>
+          <div class="ja-row">
+            <span class="place-title-ja" lang="ja">{fullNameJa}</span>
+            <span class="place-kana" lang="ja">[{place.nameKana}]</span>
+          </div>
+        </header>
+
+        <!-- 기사님·직원 보여주기 최상단 핵심 CTA -->
+        <button type="button" id="open-show-dialog" class="btn-show-driver-primary">
+          🚕 기사님·직원 보여주기 (큰 글씨 일본어·손가락 주문)
+        </button>
+
+        <!-- 주요 액션 버튼 -->
+        <div class="detail-actions-grid">
+          <a href={googleLocalInfoUrl} target="_blank" rel="noopener noreferrer" class="detail-action-btn">
+            🏪 구글 지도·로컬 정보 ↗
+          </a>
+          {telHref && (
+            <a href={telHref} class="detail-action-btn">
+              📞 전화 걸기 ({place.phone})
+            </a>
+          )}
+          {place.officialUrl && (
+            <a href={place.officialUrl} target="_blank" rel="noopener noreferrer" class="detail-action-btn">
+              🌐 공식 홈페이지 ↗
+            </a>
+          )}
+          <button
+            type="button"
+            id="btn-share-place"
+            class="detail-action-btn"
+            data-place-title={place.nameKo}
+          >
+            🔗 이 장소 카톡 공유
+          </button>
+        </div>
+
+        <!-- 기본 정보 -->
+        <section class="info-list">
+          <div class="info-item">
+            <span class="info-label">🚇 역·도보</span>
+            <span class="info-val">{place.station}</span>
+          </div>
+          {place.openHours && (
+            <div class="info-item">
+              <span class="info-label">🕒 영업시간</span>
+              <span class="info-val">{place.openHours}</span>
+            </div>
+          )}
+          <div class="info-item">
+            <span class="info-label">📍 주소</span>
+            <div class="info-addr-col">
+              <span class="info-val-ja" lang="ja">{place.addressJa}</span>
+              <span class="info-val-sub">{place.addressKo}</span>
+            </div>
+          </div>
+          {place.priceRange && (
+            <div class="info-item">
+              <span class="info-label">💰 가격대</span>
+              <span class="info-val">{place.priceRange}</span>
+            </div>
+          )}
+        </section>
+
+        <!-- 현장 생존 배지 -->
+        <div class="survival-badges-list">
+          {place.survivalBadges.map((badge) => (
+            <span class={`survival-chip chip-${badge.type}`} title={badge.tooltip || badge.label}>
+              {badge.label}
+            </span>
+          ))}
+        </div>
+
+        <!-- 대표 메뉴 -->
+        <div class="menu-highlight">
+          <strong class="menu-title">대표 메뉴 · 품목</strong>
+          <p class="menu-desc">{place.signatureMenu}</p>
+        </div>
+
+        <!-- 스토리 & 꿀팁 -->
+        <section class="story-box">
+          <h3 class="section-subhead">역사와 이야기</h3>
+          <p class="story-desc">{place.story}</p>
+          {place.tip && (
+            <div class="tip-box">
+              <strong class="tip-label">💡 현장 꿀팁</strong>
+              <span class="tip-content">{place.tip}</span>
+            </div>
+          )}
+        </section>
+
+        <!-- 관련 이야기 -->
+        {relatedStories.length > 0 && (
+          <section class="related-stories">
+            <h3 class="section-subhead">📖 이 장소가 등장하는 오사카 이야기</h3>
+            <div class="related-list">
+              {relatedStories.map((st) => (
+                <a href={`/stories/${st.id}/`} class="related-story-link">
+                  <span class="rel-num">{st.number}</span>
+                  <span class="rel-title">{st.title} →</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </article>
   </div>
+
+  <!-- HTML 표준 <dialog>: 기사님·직원 보여주기 풀스크린 -->
+  <dialog id="show-driver-dialog" class="show-dialog" aria-labelledby="dialog-place-name-ko">
+    <div class="dialog-shell">
+      <header class="modal-header">
+        <div class="modal-tabs" role="tablist">
+          <button type="button" class="m-tab-btn active" role="tab" aria-selected="true" data-modal-tab="taxi">
+            🚕 택시 기사님
+          </button>
+          <button type="button" class="m-tab-btn" role="tab" aria-selected="false" data-modal-tab="entrance">
+            🚪 식당 입구·좌석
+          </button>
+          <button type="button" class="m-tab-btn" role="tab" aria-selected="false" data-modal-tab="order">
+            👉 손가락 주문
+          </button>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="btn-close-modal" aria-label="닫기">✕</button>
+        </form>
+      </header>
+
+      <div class="modal-content" id="dialog-scroll-area">
+        <!-- 1. 택시 탭 -->
+        <section id="modal-tab-taxi" class="modal-tab-pane active" role="tabpanel">
+          <div class="lead-phrase-box">
+            <p class="japanese-lead" lang="ja">運転手さん、ここまでお願いします。</p>
+            <span class="korean-lead">기사님, 여기로 가주세요.</span>
+          </div>
+
+          <div class="giant-destination-box">
+            <div class="giant-name-ja" lang="ja">{fullNameJa}</div>
+            <div class="giant-name-ko" id="dialog-place-name-ko">{fullNameKo}</div>
+          </div>
+
+          <div class="address-card">
+            <div class="addr-row">
+              <span class="addr-label">住所 (주소)</span>
+              <span class="addr-value" lang="ja">{place.addressJa || '大阪府大阪市中央区'}</span>
+              <span class="addr-sub-ko">{place.addressKo}</span>
+            </div>
+            {telHref && (
+              <div class="addr-row">
+                <span class="addr-label">電話 (전화)</span>
+                <a href={telHref} class="addr-value phone">{place.phone}</a>
+              </div>
+            )}
+            <div class="addr-row">
+              <span class="addr-label">営業時間 (영업시간)</span>
+              <span class="addr-sub-ko">{place.openHours || '-'}</span>
+            </div>
+            <button type="button" id="btn-copy-address" class="btn-copy-addr" data-copy={copyPayload}>
+              📋 일본어 주소 & 상호 복사
+            </button>
+          </div>
+
+          <div class="driver-note-box">
+            <span class="driver-note-icon">💡</span>
+            <p class="driver-note-text" lang="ja">
+              {place.taxiNote || '近くの大きな通りでおろしていただいても大丈夫です。'}
+              <br />
+              <span class="korean-sub">골목 진입이 어려우면 근처 큰길가에서 내려주셔도 됩니다.</span>
+            </p>
+          </div>
+
+          <div class="taxi-family-warning">
+            <strong class="warn-title">⚠️ 일본 택시 탑승 인원 안내</strong>
+            <p class="warn-desc">
+              일본 일반 택시(도요타 재팬택시/크라운)는 <strong>최대 4인까지만 탑승 가능</strong>합니다. 5인 이상 일행은 <strong>택시 2대로 나누어 탑승</strong>하시거나, Uber 앱에서 <strong>Uber XL(대형 밴)</strong>을 호출하세요.
+            </p>
+          </div>
+        </section>
+
+        <!-- 2. 식당 입구 탭 -->
+        <section id="modal-tab-entrance" class="modal-tab-pane" role="tabpanel">
+          <div class="phrase-card">
+            <span class="badge-role">예약 없이 현장 입장 문의</span>
+            <p class="phrase-ja-giant" lang="ja">予約していないのですが、今入れますか？</p>
+            <p class="phrase-pronounce">요야쿠 시테이나이노데스가, 이마 하이레마스카?</p>
+            <p class="phrase-meaning">예약하지 않았는데, 지금 들어갈 수 있나요? (손가락으로 인원수 표시)</p>
+          </div>
+
+          <div class="phrase-card highlight-card">
+            <span class="badge-role golden">★ 초강력 웨이팅 단축 치트키</span>
+            <p class="phrase-ja-giant" lang="ja">席が分かれても大丈夫です。</p>
+            <p class="phrase-pronounce">세키가 와카레테모 다이죠-부데스.</p>
+            <p class="phrase-meaning">자리가 서로 나뉘어 앉아도 괜찮습니다!</p>
+            <div class="cheat-explain">
+              💡 다인원 한 테이블은 대기가 길지만, 따로 앉아도 괜찮다고 보여주면 5분 만에 입장하는 경우가 많습니다!
+            </div>
+          </div>
+
+          <div class="phrase-card">
+            <span class="badge-role">입식 테이블석 요청</span>
+            <p class="phrase-ja-giant" lang="ja">できればテーブル席（または掘りごたつ）でお願いします。</p>
+            <p class="phrase-pronounce">데키레바 테-부루세키(마타와 호리고타츠)데 오네가이시마스.</p>
+            <p class="phrase-meaning">가능하면 좌식 방바닥 대신 입식 테이블석(또는 다리를 내리는 좌석)으로 부탁드립니다.</p>
+          </div>
+
+          <div class="phrase-card">
+            <span class="badge-role">예약 확인</span>
+            <p class="phrase-ja-giant" lang="ja">予約した者です。予約画面を見せます。</p>
+            <p class="phrase-pronounce">요야쿠시타 모노데스. 요야쿠 가멘오 미세마스.</p>
+            <p class="phrase-meaning">예약한 사람입니다. 예약 확인 화면을 보여드리겠습니다.</p>
+          </div>
+        </section>
+
+        <!-- 3. 손가락 주문 탭 -->
+        <section id="modal-tab-order" class="modal-tab-pane" role="tabpanel">
+          <div class="order-lead-box">
+            <p class="phrase-ja-giant" lang="ja">これをお願いします。</p>
+            <span class="korean-lead">손가락으로 메뉴를 가리키며: “이걸로 주세요.”</span>
+          </div>
+
+          <div class="signature-order-list">
+            {fingerItems.map((item) => (
+              <div class="signature-item">
+                <div class="sig-text-wrap">
+                  <div class="sig-ja" lang="ja">{item.nameJa}</div>
+                  <div class="sig-ko">{item.nameKo}</div>
+                </div>
+                <span class="sig-hand">👉</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="order-options-group">
+            <h4 class="options-title">자주 쓰는 실전 요청 카드 (손가락으로 콕 짚기)</h4>
+            <div class="option-item-card">
+              <div class="opt-ja" lang="ja">生卵は別皿でお願いします。</div>
+              <div class="opt-ko">날계란은 다른 접시에 따로 담아주세요. (카레/우동 등)</div>
+            </div>
+            <div class="option-item-card">
+              <div class="opt-ja" lang="ja">わさび抜きでお願いします。</div>
+              <div class="opt-ko">와사비(고추냉이)는 빼고 만들어 주세요.</div>
+            </div>
+            <div class="option-item-card">
+              <div class="opt-ja" lang="ja">わさびは別添えでお願いします。</div>
+              <div class="opt-ko">와사비는 접시 옆에 따로 담아주세요.</div>
+            </div>
+            <div class="option-item-card">
+              <div class="opt-ja" lang="ja">味を少し薄めにしていただけますか？</div>
+              <div class="opt-ko">음식 간을 조금 덜 짜게(싱겁게) 해주실 수 있나요?</div>
+            </div>
+            <div class="option-item-card">
+              <div class="opt-ja" lang="ja">お冷（お水）をいただけますか？</div>
+              <div class="opt-ko">시원한 물 좀 더 주시겠어요?</div>
+            </div>
+            <div class="option-item-card">
+              <div class="opt-ja" lang="ja">お会計をお願いします。（別々で）</div>
+              <div class="opt-ko">계산 부탁드립니다. (영수증 따로)</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="modal-footer">
+        <form method="dialog">
+          <button type="submit" class="btn-close-bottom">화면 닫기</button>
+        </form>
+      </footer>
+    </div>
+  </dialog>
 </Layout>
 
 <style>
-  .place-detail-stage2 {
+  .place-detail-page {
+    max-width: 780px;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
     gap: 16px;
-    max-width: 720px;
-    margin: 0 auto;
+    padding-bottom: 32px;
   }
+
+  .detail-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
   .back-link {
     display: inline-flex;
     align-items: center;
     min-height: var(--tap-min);
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid var(--color-border);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: #0F172A;
+  }
+
+  .detail-pick-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--tap-min);
+    padding: 8px 16px;
+    border-radius: 22px;
+    background: #FFFFFF;
+    border: 1.5px solid #CBD5E1;
+    color: var(--text-sub);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+  }
+
+  .detail-pick-btn.picked {
+    background: #FFF5F5;
+    border-color: var(--color-vermilion);
+    color: var(--color-vermilion-text);
+  }
+
+  .detail-card {
+    background: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  }
+
+  .detail-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 800 / 520;
+    background: #E2E8F0;
+    overflow: hidden;
+  }
+
+  .detail-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .media-overlay {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .area-badge {
+    background: rgba(15, 23, 42, 0.88);
+    color: #FFFFFF;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  .stamp-group {
+    display: flex;
+    gap: 6px;
+  }
+
+  .detail-body {
+    padding: clamp(18px, 3vw, 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .detail-header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .cat-badge {
     font-size: var(--fs-sm);
     font-weight: var(--fw-bold);
     color: var(--color-vermilion-text);
   }
+
+  .rating-badge {
+    background: #FEF3C7;
+    color: #92400E;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+
+  .place-title-ko {
+    font-family: var(--font-serif);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-heading);
+    color: #0F172A;
+    line-height: var(--lh-tight);
+  }
+
+  .branch-ko {
+    font-family: var(--font-sans);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-regular);
+    color: var(--text-sub);
+  }
+
+  .ja-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .place-title-ja {
+    font-size: var(--fs-base);
+    color: #334155;
+  }
+
+  .place-kana {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+  }
+
+  .btn-show-driver-primary {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: var(--color-vermilion);
+    color: #FFFFFF;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(214, 59, 34, 0.28);
+  }
+
+  .detail-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .detail-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: var(--tap-min);
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    color: #0F172A;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    text-align: center;
+  }
+
+  .info-list {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .info-item {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px;
+    align-items: baseline;
+    font-size: var(--fs-sm);
+  }
+
+  .info-label {
+    font-weight: var(--fw-bold);
+    color: var(--text-sub);
+  }
+
+  .info-val {
+    color: #0F172A;
+  }
+
+  .info-addr-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .info-val-ja {
+    color: #0F172A;
+  }
+
+  .info-val-sub {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+  }
+
+  .survival-badges-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .survival-chip {
+    font-size: var(--fs-xs);
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #F1F5F9;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+  }
+  .survival-chip.chip-wait { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+  .survival-chip.chip-cash { background: #FFFBEB; border-color: #FDE68A; color: #92400E; }
+  .survival-chip.chip-seat { background: #ECFDF5; border-color: #A7F3D0; color: #166534; }
+  .survival-chip.chip-hack { background: #EFF6FF; border-color: #BFDBFE; color: #1E40AF; }
+
+  .menu-highlight {
+    background: #FFFBEB;
+    border-left: 4px solid #F59E0B;
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .menu-title {
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    color: #92400E;
+  }
+
+  .menu-desc {
+    font-size: var(--fs-base);
+    color: #0F172A;
+    line-height: var(--lh-ui);
+  }
+
+  .story-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .section-subhead {
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
+    color: #0F172A;
+  }
+
+  .story-desc {
+    font-size: var(--fs-base);
+    color: #1E293B;
+    line-height: var(--lh-body);
+  }
+
+  .tip-box {
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: var(--fs-sm);
+    color: #166534;
+    line-height: var(--lh-ui);
+  }
+
+  .tip-label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: var(--fw-bold);
+  }
+
+  .related-stories {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #E2E8F0;
+  }
+
+  .related-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .related-story-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: var(--tap-min);
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #FFFDF9;
+    border: 1px solid #EAD8C3;
+  }
+
+  .rel-num {
+    background: var(--color-vermilion);
+    color: #FFFFFF;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    padding: 2px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .rel-title {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: #0F172A;
+  }
+
+  /* HTML <dialog> 풀스크린 */
+  .show-dialog {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    background: #FFFFFF;
+    color: #000000;
+  }
+
+  .show-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.8);
+  }
+
+  .dialog-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    background: #FFFFFF;
+  }
+
+  .modal-header {
+    background: #1E293B;
+    color: #FFFFFF;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .modal-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    flex: 1;
+  }
+
+  .m-tab-btn {
+    min-height: var(--tap-min);
+    padding: 8px 6px;
+    border-radius: 8px;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    color: #E2E8F0;
+    background: rgba(255, 255, 255, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .m-tab-btn.active {
+    background: var(--color-vermilion);
+    color: #FFFFFF;
+  }
+
+  .btn-close-modal {
+    width: var(--tap-min);
+    height: var(--tap-min);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    font-size: var(--fs-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-tab-pane {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .modal-tab-pane.active {
+    display: flex;
+  }
+
+  .lead-phrase-box {
+    background: #F1F5F9;
+    border-left: 5px solid #1E293B;
+    padding: 12px 16px;
+    border-radius: 6px;
+  }
+
+  .japanese-lead {
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-bold);
+    color: #0F172A;
+  }
+
+  .korean-lead {
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
+  }
+
+  .giant-destination-box {
+    background: #FFFFFF;
+    border: 3px solid #1E293B;
+    border-radius: 12px;
+    padding: 20px 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .giant-name-ja {
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-heading);
+    color: #000000;
+    line-height: var(--lh-tight);
+    overflow-wrap: anywhere;
+  }
+
+  .giant-name-ko {
+    font-size: var(--fs-base);
+    color: var(--text-sub);
+  }
+
+  .address-card {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .addr-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .addr-label {
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    color: var(--text-muted);
+  }
+
+  .addr-value {
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
+    color: #0F172A;
+  }
+
+  .addr-value.phone {
+    font-family: var(--font-mono);
+    font-size: var(--fs-lg);
+    color: #B52812;
+    text-decoration: underline;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
+
+  .addr-sub-ko {
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
+  }
+
+  .btn-copy-addr {
+    min-height: var(--tap-min);
+    padding: 10px 14px;
+    background: #1E293B;
+    color: #FFFFFF;
+    border-radius: 8px;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+  }
+
+  .driver-note-box {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .driver-note-text {
+    font-size: var(--fs-base);
+    color: #0F172A;
+    line-height: var(--lh-ui);
+  }
+
+  .korean-sub {
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
+  }
+
+  .taxi-family-warning {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  .warn-title {
+    display: block;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: #991B1B;
+    margin-bottom: 4px;
+  }
+
+  .warn-desc {
+    font-size: var(--fs-sm);
+    color: #7F1D1D;
+    line-height: var(--lh-ui);
+  }
+
+  .phrase-card {
+    background: #FFFFFF;
+    border: 2px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .phrase-card.highlight-card {
+    border-color: var(--color-vermilion);
+    background: #FFFDF9;
+  }
+
+  .badge-role {
+    align-self: flex-start;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #E2E8F0;
+    color: #334155;
+  }
+
+  .badge-role.golden {
+    background: var(--color-vermilion);
+    color: #FFFFFF;
+  }
+
+  .phrase-ja-giant {
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    color: #000000;
+    line-height: var(--lh-tight);
+  }
+
+  .phrase-pronounce {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: var(--color-vermilion-text);
+  }
+
+  .phrase-meaning {
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
+  }
+
+  .cheat-explain {
+    margin-top: 4px;
+    background: #FEF3C7;
+    color: #92400E;
+    font-size: var(--fs-xs);
+    padding: 8px 10px;
+    border-radius: 6px;
+  }
+
+  .order-lead-box {
+    background: #1E293B;
+    color: #FFFFFF;
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .order-lead-box .phrase-ja-giant {
+    color: #FFFFFF;
+  }
+
+  .order-lead-box .korean-lead {
+    color: #E2E8F0;
+  }
+
+  .signature-order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .signature-item {
+    border: 2px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sig-text-wrap {
+    min-width: 0;
+  }
+
+  .sig-ja {
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-bold);
+    color: #000000;
+  }
+
+  .sig-ko {
+    font-size: var(--fs-sm);
+    color: var(--text-sub);
+  }
+
+  .sig-hand {
+    font-size: var(--fs-xl);
+    flex-shrink: 0;
+  }
+
+  .order-options-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .options-title {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: var(--text-sub);
+  }
+
+  .option-item-card {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  .opt-ja {
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
+    color: #0F172A;
+  }
+
+  .opt-ko {
+    font-size: var(--fs-xs);
+    color: var(--text-sub);
+  }
+
+  .modal-footer {
+    padding: 12px 16px;
+    border-top: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    flex-shrink: 0;
+  }
+
+  .btn-close-bottom {
+    width: 100%;
+    min-height: var(--tap-min);
+    padding: 12px;
+    background: #1E293B;
+    color: #FFFFFF;
+    border-radius: 10px;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
+  }
 </style>
+
+<script>
+  import { toast } from '../../scripts/toast';
+
+  const dialog = document.getElementById('show-driver-dialog') as HTMLDialogElement | null;
+  const openBtn = document.getElementById('open-show-dialog');
+  const scrollArea = document.getElementById('dialog-scroll-area');
+
+  if (dialog && openBtn) {
+    const tabBtns = dialog.querySelectorAll<HTMLElement>('[data-modal-tab]');
+    const panes = {
+      taxi: document.getElementById('modal-tab-taxi'),
+      entrance: document.getElementById('modal-tab-entrance'),
+      order: document.getElementById('modal-tab-order')
+    };
+
+    function selectTab(name: 'taxi' | 'entrance' | 'order') {
+      tabBtns.forEach((btn) => {
+        const active = btn.getAttribute('data-modal-tab') === name;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      (Object.keys(panes) as ('taxi' | 'entrance' | 'order')[]).forEach((key) => {
+        panes[key]?.classList.toggle('active', key === name);
+      });
+      if (scrollArea) scrollArea.scrollTop = 0;
+    }
+
+    openBtn.addEventListener('click', () => {
+      selectTab('taxi');
+      dialog.showModal();
+    });
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const t = btn.getAttribute('data-modal-tab') as 'taxi' | 'entrance' | 'order' | null;
+        if (t) selectTab(t);
+      });
+    });
+  }
+
+  document.getElementById('btn-copy-address')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLElement;
+    const text = btn.getAttribute('data-copy') || '';
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('일본어 주소와 상호가 복사되었습니다!');
+    } catch {
+      toast('주소 복사에 실패했습니다.');
+    }
+  });
+
+  document.getElementById('btn-share-place')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLElement;
+    const title = btn.getAttribute('data-place-title') || '오사카 장소';
+    const shareData = {
+      title: `${title} — 알면 맛있는 오사카`,
+      text: `오사카 추천 장소 [${title}] 상세 정보입니다:`,
+      url: window.location.href
+    };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+      } catch {}
+    } else {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        toast('장소 링크가 복사되었습니다! 카톡에 붙여넣으세요.');
+      } catch {
+        toast('링크 복사에 실패했습니다.');
+      }
+    }
+  });
+</script>
