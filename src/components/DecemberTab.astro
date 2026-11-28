@@ -161,7 +161,7 @@ const decStories = [
         <span class="illum-badge">🏛️ 1918년 근대 건축과 물길의 빛 축제</span>
         <strong class="illum-title">오사카 빛의 르네상스 (나카노시마 수변 공원 & 중앙공회당)</strong>
         <p class="illum-desc">
-          물의 도시 오사카의 상징인 나카노시마 강변과 붉은 벽돌 중앙공회당에서 펼쳐지는 겨울 빛 축제입니다. 강물에 비치는 화려한 미디어 파사드와 수변 산책로를 따라 늘어선 초롱불 터널이 겨울밤 산책의 낭만을 더해줍니다. (👉 <button type="button" class="inline-place-jump" data-jump-place="nakanoshima-culture">나카노시마 중앙공회당 상세 보기 ↗</button>)
+          물의 도시 오사카의 상징인 나카노시마 강변과 붉은 벽돌 중앙공회당에서 펼쳐지는 겨울 빛 축제입니다. 강물에 비치는 화려한 미디어 파사드와 수변 산책로를 따라 늘어선 초롱불 터널이 겨울밤 산책의 낭만을 더해줍니다. (👉 <a href="/places/nakanoshima-culture/" class="inline-place-jump">나카노시마 중앙공회당 상세 보기 ↗</a>)
         </p>
       </div>
     </div>
@@ -210,10 +210,9 @@ const decStories = [
                 <div class="linked-chips-wrap">
                   {linkedPlaces.map((pl) => (
                     pl && (
-                      <button
-                        type="button"
+                      <a
+                        href={`/places/${pl.id}/`}
                         class="btn-jump-place-chip"
-                        data-jump-place={pl.id}
                       >
                         <span class="chip-thumb-mini">
                           <img src={pl.image} alt={pl.nameKo} loading="lazy" />
@@ -222,7 +221,7 @@ const decStories = [
                           <strong class="chip-ko">{pl.nameKo}</strong>
                           <span class="chip-sub">{pl.signatureMenu.split(',')[0].split('(')[0]} →</span>
                         </span>
-                      </button>
+                      </a>
                     )
                   ))}
                 </div>
@@ -294,9 +293,9 @@ const decStories = [
 
     <div class="mcd-bottom-link-bar">
       <span>📍 도톤보리 에비스바시점·난바·우메다 등 오사카 시내 맥도날드 매장 위치와 상세 정보가 궁금하다면?</span>
-      <button type="button" class="btn-mcd-jump" data-jump-place="mcdonalds-japan-gracoro">
+      <a href="/places/mcdonalds-japan-gracoro/" class="btn-mcd-jump">
         🏪 일본 맥도날드 매장 상세 카드로 이동 →
-      </button>
+      </a>
     </div>
   </section>
 </div>

@@ -3,6 +3,15 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
 ---
 
 <div class="overview-view">
+  <!-- 12월·연말연시 특집 안내 배너 -->
+  <a href="/december/" class="december-top-banner">
+    <div class="dec-banner-left">
+      <span class="stamp-badge dec-banner-badge">🎄 12월·연말연시 특집</span>
+      <strong class="dec-banner-title">12/31~1/4 오사카 연말연시 풍습 · 백화점 휴무 · 마쿠도 ‘그라코로’ 가이드</strong>
+      <span class="dec-banner-desc">코모다루 술통 · 해넘이 메밀소바 · 스미요시 하츠모데 · 일본 맥도날드 음성 주문판 →</span>
+    </div>
+  </a>
+
   <!-- 히어로 배너: 오사카 도시 비주얼 & 부산 비교 인포그래픽 -->
   <section class="city-hero-card">
     <div class="hero-visual-banner">
@@ -43,7 +52,7 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
     </div>
 
     <div class="portal-cards-grid">
-      <button type="button" class="portal-card highlight-story" data-tab="stories">
+      <a href="/stories/" class="portal-card highlight-story">
         <div class="portal-top">
           <span class="portal-icon">📖</span>
           <span class="portal-tag hot">STEP 1 · 프롤로그~8장 + 별책</span>
@@ -51,9 +60,9 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
         <h4 class="portal-title">오사카 역사·문화·발명·미식 스토리북</h4>
         <p class="portal-desc">천하의 부엌 400년 미식사부터 글리코상·빌리켄·초록 이끼 불상의 비밀, 인류 최초 인스턴트 라면·자동개찰구 발명, 센노 리큐 다도와 안도 다다오 건축까지</p>
         <span class="portal-cta">이야기 첫 장 펼치기 →</span>
-      </button>
+      </a>
 
-      <button type="button" class="portal-card highlight-dec" data-tab="december">
+      <a href="/december/" class="portal-card highlight-dec">
         <div class="portal-top">
           <span class="portal-icon">🎄</span>
           <span class="portal-tag hot">STEP 2 · 12월·연말연시 스토리</span>
@@ -61,9 +70,9 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
         <h4 class="portal-title">12월 & 연말연시 풍습 · 마쿠도</h4>
         <p class="portal-desc">짚 감은 술통 ‘코모다루’와 새해 약주 ‘오토소’, 12/31 해넘이 메밀국수 3대 유래, 스미요시 하츠모데, 맥도날드 ‘그라코로’ 한글 발음·음성 주문판</p>
         <span class="portal-cta">12월 연말연시 스토리 읽기 →</span>
-      </button>
+      </a>
 
-      <button type="button" class="portal-card" data-tab="explore">
+      <a href="/places/" class="portal-card">
         <div class="portal-top">
           <span class="portal-icon">🍽️</span>
           <span class="portal-tag">엄선 62곳 (중복 0)</span>
@@ -71,9 +80,9 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
         <h4 class="portal-title">오사카 맛집 · 다실 · 디저트 도감</h4>
         <p class="portal-desc">스토리 속 원조 노포와 현역 맛집 총집결! 마츠사카규·스키야키, 오므라이스·카레, 판초밥·키츠네·카스 우동, 180년 오뎅·모던야키, 340년 양갱·차</p>
         <span class="portal-cta">5대 미식 도감 열기 →</span>
-      </button>
+      </a>
 
-      <button type="button" class="portal-card" data-tab="spots">
+      <a href="/places/?cat=spot" class="portal-card">
         <div class="portal-top">
           <span class="portal-icon">🛍️</span>
           <span class="portal-tag">엄선 27곳 (중복 0)</span>
@@ -81,9 +90,9 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
         <h4 class="portal-title">명소 · 문화/발명 · 캐릭터/명품 도감</h4>
         <p class="portal-desc">미노오 폭포·초록 이끼 불상·분라쿠 인형극·츠텐카쿠 빌리켄·컵누들 발명 박물관, 지브리·2,400대 가챠·140년 문구, 오사카 가방·수제 지갑·사카이 식도</p>
         <span class="portal-cta">4대 명소·명품 도감 열기 →</span>
-      </button>
+      </a>
 
-      <button type="button" class="portal-card" data-tab="survival">
+      <a href="/survival/" class="portal-card">
         <div class="portal-top">
           <span class="portal-icon">🚇</span>
           <span class="portal-tag">초보 필수</span>
@@ -91,9 +100,9 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
         <h4 class="portal-title">공항·교통 생존팁 & 오사카 사투리</h4>
         <p class="portal-desc">간사이공항→시내 이동, 지하철 컨택리스·택시 요령, 노렌·한자 간판 해독, 식당 예절 6계명, 원어민 음성 사투리 10선 & 인생샷 포토존</p>
         <span class="portal-cta">생존 가이드 보기 →</span>
-      </button>
+      </a>
 
-      <button type="button" class="portal-card" data-tab="picks">
+      <a href="/picks/" class="portal-card">
         <div class="portal-top">
           <span class="portal-icon">♥</span>
           <span class="portal-tag">동선 자동정리</span>
@@ -101,7 +110,7 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
         <h4 class="portal-title">내 찜 바구니 & 카톡 공유</h4>
         <p class="portal-desc">마음에 드는 가게의 하트(♥)를 누르면 난바·신사이바시·우메다 권역별로 동선이 자동 정리되며 단톡방으로 1초 만에 공유됩니다.</p>
         <span class="portal-cta">내 찜 바구니 열기 →</span>
-      </button>
+      </a>
     </div>
   </section>
 
@@ -127,8 +136,8 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
             1945년 대공습 불바다 속에서 홀로 살아남은 부동명왕에게 한 여인이 국자로 물을 끼얹으며 소원을 빈 것이 80년 초록 이끼 갑옷이 되었고, 1912년 미국에서 건너온 빌리켄은 발바닥을 간지럽히면 복을 준다는 전설로 오사카의 수호신이 되었습니다.
           </p>
           <div class="teaser-actions">
-            <button type="button" class="btn-teaser-story" data-jump-story="chapter-7">📖 제7장 거리 전설 읽기</button>
-            <button type="button" class="btn-teaser-place" data-jump-place="hozenji-bunraku">⛩️ 호젠지·분라쿠 보기 →</button>
+            <a href="/stories/chapter-7/" class="btn-teaser-story">📖 제7장 거리 전설 읽기</a>
+            <a href="/places/hozenji-bunraku/" class="btn-teaser-place">⛩️ 호젠지·분라쿠 보기 →</a>
           </div>
         </div>
       </article>
@@ -144,8 +153,8 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
             1958년 오사카 이케다시의 뒷마당 오두막에서 안도 모모후쿠가 아내가 튀기던 채소 덴푸라를 보고 발명한 ‘치킨라멘’, 1967년 세계 최초 철도 자동개찰구, 1979년 세계 최초 캡슐호텔까지 실용 발명품의 수도 오사카를 만나보세요.
           </p>
           <div class="teaser-actions">
-            <button type="button" class="btn-teaser-story" data-jump-story="chapter-7">📖 제7장 발명 이야기 읽기</button>
-            <button type="button" class="btn-teaser-place" data-jump-place="cupnoodles-museum-ikeda">🍜 컵누들 발명관 보기 →</button>
+            <a href="/stories/chapter-7/" class="btn-teaser-story">📖 제7장 발명 이야기 읽기</a>
+            <a href="/places/cupnoodles-museum-ikeda/" class="btn-teaser-place">🍜 컵누들 발명관 보기 →</a>
           </div>
         </div>
       </article>
@@ -161,8 +170,8 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
             무사도 칼을 풀고 기어들어오게 만든 사카이 상인 센노 리큐의 약 한 평(다다미 2장)짜리 다실 혁명, 전 재산 100만 엔을 시민에게 기부해 세운 나카노시마 중앙공회당, 그리고 복서에서 세계 건축 거장이 된 안도 다다오의 발자취입니다.
           </p>
           <div class="teaser-actions">
-            <button type="button" class="btn-teaser-story" data-jump-story="chapter-8">📖 제8장 문화·건축 읽기</button>
-            <button type="button" class="btn-teaser-place" data-jump-place="nakanoshima-culture">🏛️ 나카노시마 상세 보기 →</button>
+            <a href="/stories/chapter-8/" class="btn-teaser-story">📖 제8장 문화·건축 읽기</a>
+            <a href="/places/nakanoshima-culture/" class="btn-teaser-place">🏛️ 나카노시마 상세 보기 →</a>
           </div>
         </div>
       </article>
@@ -178,8 +187,8 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
             에도 시대 오사카 이타미·나다의 명주를 배에 실어 도쿄로 보낼 때 삼나무 통이 깨지지 않도록 짚(코모)으로 감싼 데서 유래했습니다. 12월 31일 자정엔 나무망치로 술뚜껑을 깨는 ‘카가미비라키’를 열고 새해 아침엔 약초주 ‘오토소’를 나눕니다.
           </p>
           <div class="teaser-actions">
-            <button type="button" class="btn-teaser-story" data-tab="december">🎄 12월 연말연시 스토리 읽기</button>
-            <button type="button" class="btn-teaser-place" data-jump-place="osaka-sake-jizake">🍶 오사카 명주 도감 보기 →</button>
+            <a href="/december/" class="btn-teaser-story">🎄 12월 연말연시 스토리 읽기</a>
+            <a href="/places/osaka-sake-jizake/" class="btn-teaser-place">🍶 오사카 명주 도감 보기 →</a>
           </div>
         </div>
       </article>
@@ -195,8 +204,8 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
             냉장고가 없던 에도 시대, 상인들이 연극을 보거나 귀한 손님에게 선물하기 위해 나무틀(하코)에 초밥과 찐 도미·새우·붕장어를 겹겹이 눌러 담아 보석처럼 썰어낸 예술 초밥입니다.
           </p>
           <div class="teaser-actions">
-            <button type="button" class="btn-teaser-story" data-jump-story="chapter-1">📖 제1장 스토리 전문 읽기</button>
-            <button type="button" class="btn-teaser-place" data-jump-place="sushiman">🍣 1653년 창업 스시만 보기 →</button>
+            <a href="/stories/chapter-1/" class="btn-teaser-story">📖 제1장 스토리 전문 읽기</a>
+            <a href="/places/sushiman/" class="btn-teaser-place">🍣 1653년 창업 스시만 보기 →</a>
           </div>
         </div>
       </article>
@@ -212,8 +221,8 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
             소화불량으로 매일 오믈렛과 흰 밥만 시키던 단골손님을 안타깝게 여긴 주방장이 케첩 볶음밥을 얇은 달걀지단으로 감싸 내어준 배려가 인류 최초의 ‘오므라이스(Omu + Rice)’가 되었습니다.
           </p>
           <div class="teaser-actions">
-            <button type="button" class="btn-teaser-story" data-jump-story="chapter-2">📖 제2장 스토리 전문 읽기</button>
-            <button type="button" class="btn-teaser-place" data-jump-place="hokkyokusei">🍳 원조 호쿄쿠세이 보기 →</button>
+            <a href="/stories/chapter-2/" class="btn-teaser-story">📖 제2장 스토리 전문 읽기</a>
+            <a href="/places/hokkyokusei/" class="btn-teaser-place">🍳 원조 호쿄쿠세이 보기 →</a>
           </div>
         </div>
       </article>
@@ -271,14 +280,14 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
                   <span class="station-icon">🚇</span>
                   <span class="stations-text">{d.subwayStations.join(' · ')}</span>
                 </div>
-                <button
-                  type="button"
+                <a
+                  href={d.jumpTab === 'spots'
+                    ? (d.jumpFilter === 'all' ? '/places/?cat=spot' : `/places/?cat=${d.jumpFilter}`)
+                    : (d.jumpFilter === 'all' ? '/places/' : `/places/?area=${d.jumpFilter}`)}
                   class="btn-district-explore"
-                  data-jump-district-tab={d.jumpTab}
-                  data-jump-district-filter={d.jumpFilter}
                 >
                   {d.jumpLabel}
-                </button>
+                </a>
               </div>
             </div>
           </article>
@@ -331,9 +340,9 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
                 <span>{m.access}</span>
               </div>
               {m.placeId && (
-                <button type="button" class="btn-teaser-place" data-jump-place={m.placeId}>
+                <a href={`/places/${m.placeId}/`} class="btn-teaser-place">
                   🏪 {m.placeLabel || '관련 매장 상세 보기 →'}
-                </button>
+                </a>
               )}
             </div>
           </article>
@@ -373,9 +382,9 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
               <span>{item.tip}</span>
             </div>
             {item.placeId && (
-              <button type="button" class="btn-teaser-place" data-jump-place={item.placeId}>
+              <a href={`/places/${item.placeId}/`} class="btn-teaser-place">
                 🏪 {item.placeLabel || '관련 노포·명점 보기 →'}
-              </button>
+              </a>
             )}
           </div>
         </article>
@@ -384,37 +393,48 @@ import { busanComparison, districts, markets, specialties } from '../data/city';
   </section>
 </div>
 
-<script is:inline>
-  // 구역 카드에서 [이 구역 맛집/명소 보기] 클릭 시 해당 탭으로 이동 후 권역·테마 자동 필터링
-  document.addEventListener('click', (e) => {
-    const jumpBtn = e.target.closest('[data-jump-district-tab]');
-    if (!jumpBtn) return;
-    const targetTab = jumpBtn.getAttribute('data-jump-district-tab') || 'explore';
-    const filterVal = jumpBtn.getAttribute('data-jump-district-filter') || 'all';
-    if (window.osakaSwitchTab) {
-      window.osakaSwitchTab(targetTab);
-    }
-    setTimeout(() => {
-      if (targetTab === 'spots') {
-        if (window.osakaSetSpotsFilter) {
-          window.osakaSetSpotsFilter(filterVal);
-        }
-      } else {
-        if (window.osakaResetExploreFilters) {
-          window.osakaResetExploreFilters();
-        }
-        const areaSelect = document.getElementById('filter-area');
-        if (areaSelect && filterVal) {
-          areaSelect.value = filterVal;
-          areaSelect.dispatchEvent(new Event('change'));
-        }
-      }
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    }, 60);
-  });
-</script>
-
 <style>
+  .december-top-banner {
+    display: flex;
+    background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+    border: 1.5px solid #D63B22;
+    border-radius: 14px;
+    padding: 16px 18px;
+    color: #FFFFFF;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    transition: transform 0.2s ease;
+  }
+
+  .december-top-banner:hover {
+    transform: translateY(-2px);
+  }
+
+  .dec-banner-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .dec-banner-badge {
+    background: #D63B22;
+    color: #FFFFFF;
+    border-color: #FFFFFF;
+  }
+
+  .dec-banner-title {
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-tight);
+    color: #FFFFFF;
+  }
+
+  .dec-banner-desc {
+    font-size: var(--fs-sm);
+    color: #E2E8F0;
+    line-height: var(--lh-ui);
+  }
+
   .overview-view {
     display: flex;
     flex-direction: column;

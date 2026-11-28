@@ -13,9 +13,9 @@ import { mediaWorks, photoSpots } from '../data/media';
         <strong>12월 31일~1월 3일 오사카 여행자라면?</strong> 짚 감은 술통(코모다루)·해넘이 소바·스미요시 신년 축제·백화점 휴무 생존법과 일본 맥도날드 ‘그라코로’ 주문 가이드는 전용 탭에서 사진과 함께 보실 수 있습니다.
       </p>
     </div>
-    <button type="button" class="btn-nys-go" data-tab="december">
+    <a href="/december/" class="btn-nys-go">
       🎄 12월·연말연시 특집 보러가기 →
-    </button>
+    </a>
   </section>
 
   <!-- 1. 간사이 공항 → 시내 이동 3대장 -->
@@ -214,9 +214,9 @@ import { mediaWorks, photoSpots } from '../data/media';
               <p>{work.quoteOrScene}</p>
             </blockquote>
             {work.placeId && (
-              <button type="button" class="btn-survival-place-jump" data-jump-place={work.placeId}>
+              <a href={`/places/${work.placeId}/`} class="btn-survival-place-jump">
                 🏪 {work.placeLabel || '배경 명소·가게 상세 보기 →'}
-              </button>
+              </a>
             )}
           </div>
         </div>
@@ -253,9 +253,9 @@ import { mediaWorks, photoSpots } from '../data/media';
               <span class="ptip-text">{spot.tip}</span>
             </div>
             {spot.placeId && (
-              <button type="button" class="btn-survival-place-jump" data-jump-place={spot.placeId}>
+              <a href={`/places/${spot.placeId}/`} class="btn-survival-place-jump">
                 📍 {spot.placeLabel || '이 명소 상세 카드 보기 →'}
-              </button>
+              </a>
             )}
           </div>
         </div>
@@ -1006,44 +1006,3 @@ import { mediaWorks, photoSpots } from '../data/media';
     margin-right: 4px;
   }
 </style>
-
-<script is:inline>
-  // Web Speech API (ja-JP) 발음 듣기 스크립트 (전역 [data-speak] 통합 처리)
-  document.addEventListener('click', (e) => {
-    const speakBtn = e.target.closest('[data-speak]');
-    if (speakBtn) {
-      e.preventDefault();
-      const text = speakBtn.getAttribute('data-speak');
-      if (!text) return;
-
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel(); // 이전 재생 취소
-        // 이전에 재생 중이던 다른 버튼들 원래 텍스트로 복원
-        document.querySelectorAll('[data-speak][data-orig-html]').forEach((btn) => {
-          btn.innerHTML = btn.getAttribute('data-orig-html');
-        });
-
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'ja-JP';
-        utterance.rate = 0.9; // 약간 또박또박한 속도
-
-        if (!speakBtn.hasAttribute('data-orig-html')) {
-          speakBtn.setAttribute('data-orig-html', speakBtn.innerHTML);
-        }
-        const origHtml = speakBtn.getAttribute('data-orig-html');
-        speakBtn.textContent = '🔊 재생 중...';
-
-        utterance.onend = () => {
-          if (origHtml) speakBtn.innerHTML = origHtml;
-        };
-        utterance.onerror = () => {
-          if (origHtml) speakBtn.innerHTML = origHtml;
-        };
-
-        window.speechSynthesis.speak(utterance);
-      } else {
-        alert('이 브라우저는 음성 재생을 지원하지 않습니다.');
-      }
-    }
-  });
-</script>

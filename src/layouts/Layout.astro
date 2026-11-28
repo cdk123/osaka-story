@@ -1,5 +1,8 @@
 ---
 import { Font } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Navigation from '../components/Navigation.astro';
+import ShowDriverModal from '../components/ShowDriverModal.astro';
 
 interface Props {
   title?: string;
@@ -12,6 +15,7 @@ const {
 } = Astro.props;
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-story.sonagicreative.workers.dev';
+const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
 ---
 
 <!doctype html>
@@ -24,34 +28,26 @@ const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-s
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#1E293B" />
     <meta name="generator" content={Astro.generator} />
-    
+
     <!-- Open Graph / Meta -->
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={`${siteOrigin}/`} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={`${siteOrigin}/images/city/hero-osaka.jpg`} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- FOUC 방지: 큰 글씨 모드 초기 즉시 적용 -->
-    <script is:inline>
-      try {
-        if (localStorage.getItem('osaka_large_text') === 'true') {
-          document.documentElement.classList.add('large-text');
-        }
-      } catch (e) {}
-    </script>
-    
+    <slot name="head" />
+
     <!-- 서체: 본문·일본어는 OS 내장, 한국어 제목 명조만 셀프호스팅(astro.config.mjs fonts) -->
     <Font cssVariable="--font-noto-serif-kr" />
-    
+
     <style is:global>
       /* ================================================================
-         타이포그래피 토큰 SSOT — 컴포넌트는 아래 var()만 사용한다.
-         (stylelint가 font-size·font-family·font-weight·line-height·
-          letter-spacing 리터럴을 차단)
+         타이포그래피·플랫폼 표준 토큰 SSOT — 컴포넌트는 아래 var()만 사용한다.
          ================================================================ */
       :root {
         --color-bg: #FBF8F3;
@@ -76,16 +72,17 @@ const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-s
         --font-ja-serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif CJK JP", "Noto Serif JP", serif;
         --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-        /* 크기 8단계 (+장식 아이콘 1) — rem 기준이라 브라우저 확대·큰 글씨 모드에 비례 */
-        --fs-2xs: 0.75rem;    /* 12px 하단 탭 라벨 전용 */
-        --fs-xs: 0.8125rem;   /* 13px 배지·메타·캡션 */
-        --fs-sm: 0.875rem;    /* 14px 보조 설명·버튼 */
-        --fs-base: 1rem;      /* 16px 본문 */
-        --fs-md: 1.125rem;    /* 18px 카드 제목·리드 */
-        --fs-lg: 1.25rem;     /* 20px 소제목 */
-        --fs-xl: clamp(1.5rem, 1.25rem + 0.8vw, 1.75rem);   /* 24→28px 섹션 제목 */
-        --fs-2xl: clamp(1.75rem, 1.3rem + 1.6vw, 2.25rem);  /* 28→36px 히어로·페이지 제목 */
-        --fs-icon: 3rem;      /* 장식 이모지·인용부호 (글자 아님) */
+        /* 크기 8단계 (+입력창·장식 아이콘) */
+        --fs-2xs: 0.75rem;
+        --fs-xs: 0.8125rem;
+        --fs-sm: 0.875rem;
+        --fs-base: 1rem;
+        --fs-input: max(16px, 1rem);
+        --fs-md: 1.125rem;
+        --fs-lg: 1.25rem;
+        --fs-xl: clamp(1.5rem, 1.25rem + 0.8vw, 1.75rem);
+        --fs-2xl: clamp(1.75rem, 1.3rem + 1.6vw, 2.25rem);
+        --fs-icon: 3rem;
 
         /* 행간 4단계 */
         --lh-none: 1;
@@ -96,18 +93,18 @@ const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-s
         /* 자간: 20px 이상 제목에만 */
         --ls-heading: -0.02em;
 
-        /* 굵기 2단계 (맑은 고딕 등 2굵기 OS에서도 동일하게 보이도록) */
+        /* 굵기 2단계 */
         --fw-regular: 400;
         --fw-bold: 600;
 
-        --font-scale: 100%;
+        /* 터치·모바일 내비게이션 기준 */
+        --tap-min: 44px;
+        --nav-h: 60px;
+        --nav-space: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+
         --container-max: 1280px;
         --container-pad: clamp(16px, 4vw, 44px);
         --card-gap: clamp(16px, 2.2vw, 24px);
-      }
-
-      html.large-text {
-        --font-scale: 112.5%;
       }
 
       /* 일본어: lang="ja" 요소는 서체·줄바꿈을 일본어 규칙으로 자동 전환 */
@@ -129,7 +126,6 @@ const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-s
       }
 
       html {
-        font-size: var(--font-scale);
         -webkit-text-size-adjust: 100%;
       }
 
@@ -144,8 +140,13 @@ const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-s
         -moz-osx-font-smoothing: grayscale;
         word-break: keep-all;
         overflow-wrap: break-word;
-        overflow-x: clip;
-        min-height: 100vh;
+        min-height: 100dvh;
+      }
+
+      @media (max-width: 767px) {
+        body {
+          padding-bottom: var(--nav-space);
+        }
       }
 
       h1, h2, h3, h4 {
@@ -180,6 +181,11 @@ const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-s
       button, input, select, textarea {
         font: inherit;
         color: inherit;
+      }
+
+      input, select, textarea {
+        font-size: var(--fs-input);
+        max-width: 100%;
       }
 
       button {
@@ -223,67 +229,211 @@ const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-s
         margin: clamp(20px, 3vw, 36px) 0;
       }
 
-      /* 큰 글씨 토글 */
-      .large-text-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        font-size: var(--fs-xs);
-        padding: 5px 9px;
-        border-radius: 20px;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        color: #FFFFFF;
-        background: rgba(255, 255, 255, 0.12);
-        white-space: nowrap;
-        transition: all 0.2s ease;
-      }
-      @media (min-width: 640px) {
-        .large-text-btn {
-          font-size: var(--fs-sm);
-          padding: 5px 12px;
-        }
-      }
-      .large-text-btn.active {
-        background: var(--color-vermilion);
-        border-color: var(--color-vermilion);
-        font-weight: var(--fw-bold);
-      }
-
       /* 모달 열렸을 때 스크롤 잠금 */
       body.modal-open {
         overflow: hidden;
       }
 
-      /* 스토리 페이지에서 점프 이동 시 가게 카드 강조 하이라이트 */
-      .place-card.jump-highlight {
-        outline: 3.5px solid #D63B22 !important;
-        box-shadow: 0 0 0 8px rgba(214, 59, 34, 0.22), 0 12px 32px rgba(214, 59, 34, 0.28) !important;
-        transform: translateY(-4px);
-        transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      /* 공통 메인 래퍼·푸터·맨위로·토스트 */
+      .main-content-wrap {
+        min-height: calc(100dvh - 180px);
+        padding: 20px 0 36px 0;
+      }
+
+      @media (min-width: 768px) {
+        .main-content-wrap {
+          padding: 28px 0 56px 0;
+        }
+      }
+
+      .main-container {
+        position: relative;
+      }
+
+      .scroll-top-fab {
+        position: fixed;
+        right: 16px;
+        bottom: calc(var(--nav-space) + 14px);
+        z-index: 45;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: var(--tap-min);
+        background: rgba(30, 41, 59, 0.92);
+        color: #FFFFFF;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 10px 16px;
+        border-radius: 24px;
+        font-size: var(--fs-xs);
+        font-weight: var(--fw-bold);
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+        backdrop-filter: blur(6px);
+        transition: all 0.2s ease;
+      }
+
+      .scroll-top-fab[hidden] {
+        display: none !important;
+      }
+
+      @media (hover: hover) {
+        .scroll-top-fab:hover {
+          background: var(--color-vermilion);
+          transform: translateY(-2px);
+        }
+      }
+
+      @media (min-width: 768px) {
+        .scroll-top-fab {
+          right: 28px;
+          bottom: 28px;
+          font-size: var(--fs-sm);
+        }
+      }
+
+      .site-footer {
+        background: #1E293B;
+        color: #94A3B8;
+        padding: 36px 0;
+        border-top: 4px solid var(--color-vermilion);
+      }
+
+      @media (min-width: 768px) {
+        .site-footer {
+          padding: 48px 0 40px 0;
+        }
+      }
+
+      .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+      }
+
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .footer-lantern {
+        font-size: var(--fs-xl);
+      }
+
+      .footer-title {
+        font-family: var(--font-sans);
+        font-size: var(--fs-md);
+        font-weight: var(--fw-bold);
+        color: #FFFFFF;
+      }
+
+      .footer-desc {
+        font-size: var(--fs-sm);
+        max-width: 500px;
+        line-height: var(--lh-ui);
+        color: #CBD5E1;
+      }
+
+      .footer-badges {
+        display: flex;
+        gap: 6px;
+        margin: 4px 0;
+      }
+
+      .footer-copy {
+        font-size: var(--fs-xs);
+        color: var(--text-muted);
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(var(--nav-space) + 16px);
+        transform: translateX(-50%);
+        z-index: 900;
+        background: #0F172A;
+        color: #FFFFFF;
+        padding: 10px 18px;
+        border-radius: 24px;
+        font-size: var(--fs-sm);
+        font-weight: var(--fw-bold);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+        max-width: calc(100vw - 32px);
+        text-align: center;
+      }
+
+      .toast[hidden] {
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        .toast {
+          bottom: 28px;
+        }
       }
     </style>
   </head>
   <body>
-    <slot />
+    <Header />
+    <Navigation />
 
-    <!-- PWA Service Worker Registration & Legacy Cache Cleanup Script -->
-    <script is:inline>
-      if ('caches' in window) {
-        caches.keys().then((keys) => {
-          keys.forEach((key) => {
-            if (key !== 'osaka-story-v9') {
-              caches.delete(key);
-            }
-          });
+    <main class="main-content-wrap">
+      <div class="container main-container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <div class="footer-brand">
+          <span class="footer-lantern">🏮</span>
+          <strong class="footer-title">알면 맛있는 오사카 (osaka-story)</strong>
+        </div>
+        <p class="footer-desc">
+          친구처럼 들려주는 오사카 음식·역사·골목 이야기 및 범용 웹 가이드북 · 순정 Astro 정적 웹사이트
+        </p>
+        <div class="footer-badges">
+          <span class="stamp-badge">浪華現代</span>
+          <span class="stamp-badge">天下の台所</span>
+        </div>
+        <small class="footer-copy">© 2026 <strong>cdk123</strong> · 알면 맛있는 오사카 (osaka-story). All Rights Reserved.</small>
+      </div>
+    </footer>
+
+    <ShowDriverModal />
+
+    <button type="button" id="btn-scroll-top" class="scroll-top-fab" aria-label="맨 위로 이동" hidden>
+      <span class="fab-arrow">↑</span>
+      <span class="fab-text">맨 위로</span>
+    </button>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script>
+      import '../scripts/picks';
+      import '../scripts/speak';
+
+      const fab = document.getElementById('btn-scroll-top');
+      if (fab) {
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 360) fab.removeAttribute('hidden');
+          else fab.setAttribute('hidden', 'true');
+        }, { passive: true });
+
+        fab.addEventListener('click', () => {
+          window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
         });
       }
+    </script>
+
+    <!-- PWA Service Worker 등록 -->
+    <script is:inline>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('/sw.js').then((reg) => {
             reg.update();
-          }).catch((err) => {
-            console.log('SW registration failed: ', err);
-          });
+          }).catch(() => {});
         });
       }
     </script>

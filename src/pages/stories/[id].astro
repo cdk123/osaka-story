@@ -1,0 +1,47 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { stories } from '../../data/stories';
+
+export function getStaticPaths() {
+  return [
+    ...stories.map((ch) => ({ params: { id: ch.id }, props: { chapter: ch } })),
+    { params: { id: 'special-appendix' }, props: { chapter: null } }
+  ];
+}
+
+const { chapter } = Astro.props;
+---
+
+<Layout title={chapter ? `${chapter.number}: ${chapter.title} — 알면 맛있는 오사카` : '별책부록 — 알면 맛있는 오사카'}>
+  <section class="story-placeholder">
+    <a href="/stories/" class="back-link">← 이야기 목록으로</a>
+    {chapter ? (
+      <article>
+        <h2>{chapter.number}: {chapter.title}</h2>
+        <p>{chapter.subtitle}</p>
+        {chapter.content.map((p) => <p>{p}</p>)}
+      </article>
+    ) : (
+      <article>
+        <h2>별책부록: 놓치면 아쉬운 오사카 6대 알짜 미식·문화·거리 비화</h2>
+        <p><a href="/stories/">전체 이야기 보기 →</a></p>
+      </article>
+    )}
+  </section>
+</Layout>
+
+<style>
+  .story-placeholder {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: var(--color-vermilion-text);
+  }
+</style>

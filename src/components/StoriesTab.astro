@@ -302,10 +302,9 @@ const chapterMeta: Record<string, {
                   {featuredPlaces.map((place) => {
                     if (!place) return null;
                     return (
-                      <button
-                        type="button"
+                      <a
+                        href={`/places/${place.id}/`}
                         class="jump-place-card"
-                        data-jump-place={place.id}
                       >
                         <div class="jp-thumb">
                           <img src={place.image} alt={place.nameKo} loading="lazy" />
@@ -319,7 +318,7 @@ const chapterMeta: Record<string, {
                           <span class="jp-menu">{place.signatureMenu}</span>
                         </div>
                         <span class="jp-arrow">상세 →</span>
-                      </button>
+                      </a>
                     );
                   })}
                 </div>
@@ -399,9 +398,9 @@ const chapterMeta: Record<string, {
               <p class="theme-sub">{t.subtitle}</p>
               <p class="theme-body">{t.content}</p>
               {t.placeId && (
-                <button type="button" class="btn-theme-jump" data-jump-place={t.placeId}>
+                <a href={`/places/${t.placeId}/`} class="btn-theme-jump">
                   🏪 {t.placeLabel || '관련 매장 상세 보기 →'}
-                </button>
+                </a>
               )}
             </div>
           ))}
@@ -416,14 +415,13 @@ const chapterMeta: Record<string, {
             <span class="pager-dir">← 이전 이야기</span>
             <strong class="pager-title">제8장: 권력에 맞선 다도 혁명, 안도 다다오, 그리고 분라쿠·센토 문화</strong>
           </button>
-          <button
-            type="button"
+          <a
+            href="/december/"
             class="pager-btn pager-next"
-            data-tab="december"
           >
             <span class="pager-dir">12월 특별 이야기 보러가기 →</span>
             <strong class="pager-title">🎄 12월 31일 연말연시 & 맥도날드 그라코로 이야기</strong>
-          </button>
+          </a>
         </footer>
       </div>
     </article>
@@ -503,7 +501,6 @@ const chapterMeta: Record<string, {
       });
     }
 
-    window.osakaSelectStoryChapter = selectChapter;
   })();
 </script>
 

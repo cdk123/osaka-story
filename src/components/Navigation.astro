@@ -1,60 +1,66 @@
 ---
 const tabs = [
-  { id: 'overview', label: '첫화면·도시', shortLabel: '첫화면', icon: '🏠', sub: '스토리포털·부산비교·6대구역' },
-  { id: 'stories', label: '오사카 이야기', shortLabel: '역사이야기', icon: '📖', sub: '프롤로그~8장·미식·문화·발명' },
-  { id: 'december', label: '12월·연말연시', shortLabel: '12월특집', icon: '🎄', sub: '코모다루술통·그라코로·해넘이' },
-  { id: 'explore', label: '맛집·찻집 도감', shortLabel: '맛집·찻집', icon: '🍽️', sub: '62곳·원조노포·5대미식' },
-  { id: 'spots', label: '명소·문화·명품', shortLabel: '명소·명품', icon: '🛍️', sub: '27곳·문화·발명·가챠·장인' },
-  { id: 'survival', label: '초보 생존·사투리', shortLabel: '생존·사투리', icon: '🚇', sub: '공항·교통·예절·음성방언' }
+  { href: '/', label: '홈·도시', shortLabel: '홈', icon: '🏠', sub: '스토리포털·부산비교·6대구역' },
+  { href: '/stories/', label: '오사카 이야기', shortLabel: '이야기', icon: '📖', sub: '프롤로그~8장·별책' },
+  { href: '/places/', label: '맛집·명소 도감', shortLabel: '도감', icon: '🍽️', sub: '89곳·맛집·명소·장인' },
+  { href: '/picks/', label: '내 찜 바구니', shortLabel: '찜', icon: '♥', sub: '권역별 동선', isPicks: true },
+  { href: '/survival/', label: '초보 생존·사투리', shortLabel: '생존', icon: '🚇', sub: '공항·교통·예절·음성방언' }
 ];
+
+const pathname = Astro.url.pathname;
+const isTabActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 ---
 
-<!-- 태블릿 & 데스크톱 상단 나무 명패(木札) 6대 탭바 -->
+<!-- 태블릿 & 데스크톱 상단 나무 명패(木札) 5대 탭바 -->
 <nav class="desktop-nav" aria-label="메인 네비게이션">
   <div class="container">
-    <div class="kifuda-tab-bar" role="tablist">
-      {tabs.map((tab) => (
-        <button
-          type="button"
-          id={`tab-${tab.id}`}
-          role="tab"
-          data-tab={tab.id}
-          class={`kifuda-tab ${tab.id === 'overview' ? 'active' : ''}`}
-          aria-selected={tab.id === 'overview'}
-          aria-controls={`panel-${tab.id}`}
-        >
-          <span class="tab-icon">{tab.icon}</span>
-          <div class="tab-label-group">
-            <strong class="tab-title">{tab.label}</strong>
-            <span class="tab-sub">{tab.sub}</span>
-          </div>
-        </button>
-      ))}
+    <div class="kifuda-tab-bar">
+      {tabs.map((tab) => {
+        const active = isTabActive(tab.href);
+        return (
+          <a
+            href={tab.href}
+            class={`kifuda-tab ${active ? 'active' : ''}`}
+            aria-current={active ? 'page' : undefined}
+          >
+            <span class="tab-icon">{tab.icon}</span>
+            <div class="tab-label-group">
+              <strong class="tab-title">
+                {tab.label}
+                {tab.isPicks && <span class="desktop-picks-count" data-picks-count>0</span>}
+              </strong>
+              <span class="tab-sub">{tab.sub}</span>
+            </div>
+          </a>
+        );
+      })}
     </div>
   </div>
 </nav>
 
-<!-- 모바일 하단 고정 6대 탭바 -->
+<!-- 모바일 하단 고정 5대 탭바 -->
 <nav class="mobile-bottom-nav" aria-label="모바일 하단 네비게이션">
-  <div class="mobile-tabs-wrap" role="tablist">
-    {tabs.map((tab) => (
-      <button
-        type="button"
-        role="tab"
-        data-tab={tab.id}
-        class={`mobile-tab-btn ${tab.id === 'overview' ? 'active' : ''}`}
-        aria-selected={tab.id === 'overview'}
-        aria-controls={`panel-${tab.id}`}
-      >
-        <span class="m-icon">{tab.icon}</span>
-        <span class="m-label">{tab.shortLabel}</span>
-      </button>
-    ))}
+  <div class="mobile-tabs-wrap">
+    {tabs.map((tab) => {
+      const active = isTabActive(tab.href);
+      return (
+        <a
+          href={tab.href}
+          class={`mobile-tab-btn ${active ? 'active' : ''}`}
+          aria-current={active ? 'page' : undefined}
+        >
+          <span class="m-icon-wrap">
+            <span class="m-icon">{tab.icon}</span>
+            {tab.isPicks && <span class="m-picks-badge" data-picks-count>0</span>}
+          </span>
+          <span class="m-label">{tab.shortLabel}</span>
+        </a>
+      );
+    })}
   </div>
 </nav>
 
 <style>
-  /* 태블릿 & 데스크톱 나무 명패 (키후다) 탭바 — 스크롤 시 화면 최상단(top: 0)에 오차 없이 밀착 */
   .desktop-nav {
     display: none;
     background: rgba(239, 232, 218, 0.97);
@@ -76,8 +82,8 @@ const tabs = [
 
   .kifuda-tab-bar {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 6px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
   }
 
   @media (min-width: 1150px) {
@@ -93,7 +99,8 @@ const tabs = [
     align-items: center;
     justify-content: center;
     gap: 4px;
-    padding: 8px 4px;
+    min-height: var(--tap-min);
+    padding: 8px 6px;
     background: #F7EFE3;
     border: 1.5px solid #C8B297;
     border-radius: 8px;
@@ -103,12 +110,12 @@ const tabs = [
     text-align: center;
   }
 
-  @media (min-width: 1180px) {
+  @media (min-width: 1024px) {
     .kifuda-tab {
       flex-direction: row;
       justify-content: flex-start;
       gap: 8px;
-      padding: 9px 11px;
+      padding: 9px 12px;
       text-align: left;
     }
   }
@@ -132,7 +139,7 @@ const tabs = [
     flex-shrink: 0;
   }
 
-  @media (min-width: 1180px) {
+  @media (min-width: 1024px) {
     .tab-icon {
       font-size: var(--fs-lg);
     }
@@ -145,6 +152,9 @@ const tabs = [
   }
 
   .tab-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     font-size: var(--fs-sm);
     font-weight: var(--fw-regular);
     line-height: var(--lh-tight);
@@ -155,10 +165,19 @@ const tabs = [
     font-weight: var(--fw-bold);
   }
 
-  @media (min-width: 1180px) {
-    .tab-title {
-      font-size: var(--fs-sm);
-    }
+  .desktop-picks-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 10px;
+    background: var(--color-vermilion);
+    color: #FFFFFF;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-none);
   }
 
   .tab-sub {
@@ -171,7 +190,7 @@ const tabs = [
     text-overflow: ellipsis;
   }
 
-  @media (min-width: 1180px) {
+  @media (min-width: 1024px) {
     .tab-sub {
       display: block;
     }
@@ -179,10 +198,9 @@ const tabs = [
 
   .kifuda-tab.active .tab-sub {
     color: #B52812;
-    opacity: 0.85;
   }
 
-  /* 모바일 하단 고정 6대 탭바 */
+  /* 모바일 하단 고정 5대 탭바 */
   .mobile-bottom-nav {
     display: block;
     position: fixed;
@@ -205,8 +223,8 @@ const tabs = [
 
   .mobile-tabs-wrap {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    height: 60px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: var(--nav-h);
   }
 
   .mobile-tab-btn {
@@ -216,13 +234,21 @@ const tabs = [
     align-items: center;
     justify-content: center;
     gap: 3px;
+    min-height: var(--tap-min);
     color: var(--text-muted);
-    transition: all 0.15s ease;
+    transition: color 0.15s ease;
   }
 
   .mobile-tab-btn.active {
-    color: var(--color-vermilion);
+    color: var(--color-vermilion-text);
     font-weight: var(--fw-bold);
+  }
+
+  .m-icon-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .m-icon {
@@ -230,145 +256,26 @@ const tabs = [
     line-height: var(--lh-none);
   }
 
+  .m-picks-badge {
+    position: absolute;
+    top: -6px;
+    right: -14px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: var(--color-vermilion);
+    color: #FFFFFF;
+    font-size: var(--fs-2xs);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-none);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .m-label {
     font-size: var(--fs-2xs);
     white-space: nowrap;
   }
 </style>
-
-<script is:inline>
-  // 6대 메인 탭 + 내 찜 바구니 전환 및 최상단 즉시 이동 제어
-  (function() {
-    let currentTab = 'overview';
-    const validTabs = ['overview', 'december', 'stories', 'explore', 'spots', 'survival', 'picks'];
-
-    function initTabFromUrl() {
-      const urlParams = new URLSearchParams(window.location.search);
-      const tabParam = urlParams.get('tab');
-      if (tabParam && validTabs.includes(tabParam)) {
-        return tabParam;
-      }
-      if (urlParams.get('picks')) {
-        return 'picks';
-      }
-      return 'overview';
-    }
-
-    function switchTab(targetTabId, updateHistory = true) {
-      if (!targetTabId || !validTabs.includes(targetTabId)) return;
-
-      // 1. 탭 패널 표시/숨김 토글
-      const panels = document.querySelectorAll('.tab-panel');
-      panels.forEach(panel => {
-        if (panel.id === `panel-${targetTabId}`) {
-          panel.classList.remove('hidden-panel');
-          panel.removeAttribute('hidden');
-        } else {
-          panel.classList.add('hidden-panel');
-          panel.setAttribute('hidden', 'true');
-        }
-      });
-
-      // 2. 네비게이션 버튼 활성화 클래스 토글 (ARIA 규칙 준수)
-      const navButtons = document.querySelectorAll('[data-tab]');
-      navButtons.forEach(btn => {
-        const matches = btn.getAttribute('data-tab') === targetTabId;
-        if (btn.getAttribute('role') === 'tab') {
-          btn.classList.toggle('active', matches);
-          btn.setAttribute('aria-selected', matches ? 'true' : 'false');
-        } else if (btn.id === 'tab-picks') {
-          btn.classList.toggle('active', matches);
-          btn.setAttribute('aria-pressed', matches ? 'true' : 'false');
-        }
-      });
-
-      currentTab = targetTabId;
-
-      // 3. URL 업데이트 (?tab=)
-      if (updateHistory) {
-        const url = new URL(window.location.href);
-        url.searchParams.set('tab', targetTabId);
-        window.history.pushState({ tab: targetTabId }, '', url.toString());
-      }
-
-      // 4. 새 탭 이동 시 항상 페이지 최상단(0px)으로 즉시 이동
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: 'instant'
-      });
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-
-      // 탭 변경 이벤트 디스패치
-      window.dispatchEvent(new CustomEvent('osaka_tab_change', { detail: { tab: targetTabId } }));
-    }
-
-    document.addEventListener('click', (e) => {
-      // 1) 스토리 페이지에서 특정 가게 카드로 점프 (explore 또는 spots 탭의 #card-{id})
-      const jumpPlaceBtn = e.target.closest('[data-jump-place]');
-      if (jumpPlaceBtn) {
-        e.preventDefault();
-        const placeId = jumpPlaceBtn.getAttribute('data-jump-place');
-        if (!placeId) return;
-        const targetCard = document.getElementById('card-' + placeId);
-        if (!targetCard) return;
-
-        const isSpot = targetCard.closest('#panel-spots') !== null;
-        switchTab(isSpot ? 'spots' : 'explore');
-
-        if (isSpot && window.osakaResetSpotsFilters) {
-          window.osakaResetSpotsFilters();
-        } else if (!isSpot && window.osakaResetExploreFilters) {
-          window.osakaResetExploreFilters();
-        }
-
-        setTimeout(() => {
-          document.querySelectorAll('.place-card.jump-highlight').forEach(el => el.classList.remove('jump-highlight'));
-          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          targetCard.classList.add('jump-highlight');
-          setTimeout(() => {
-            targetCard.classList.remove('jump-highlight');
-          }, 3200);
-        }, 80);
-        return;
-      }
-
-      // 2) 도감·첫화면에서 특정 스토리 챕터로 점프 (stories 탭의 해당 챕터)
-      const jumpStoryBtn = e.target.closest('[data-jump-story]');
-      if (jumpStoryBtn) {
-        e.preventDefault();
-        const storyId = jumpStoryBtn.getAttribute('data-jump-story');
-        switchTab('stories');
-        if (storyId && window.osakaSelectStoryChapter) {
-          setTimeout(() => {
-            window.osakaSelectStoryChapter(storyId, true);
-          }, 50);
-        }
-        return;
-      }
-
-      // 3) 일반 탭 버튼 전환
-      const tabBtn = e.target.closest('[data-tab]');
-      if (tabBtn) {
-        e.preventDefault();
-        const targetTab = tabBtn.getAttribute('data-tab');
-        if (targetTab) {
-          switchTab(targetTab);
-        }
-      }
-    });
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const initialTab = initTabFromUrl();
-      switchTab(initialTab, false);
-    });
-
-    window.addEventListener('popstate', (e) => {
-      const stateTab = e.state?.tab || initTabFromUrl();
-      switchTab(stateTab, false);
-    });
-
-    window.osakaSwitchTab = switchTab;
-  })();
-</script>

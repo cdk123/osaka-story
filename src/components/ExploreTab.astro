@@ -212,9 +212,9 @@ const categorySections = [
                   <span>{sec.tip}</span>
                 </div>
                 <div class="cat-story-action">
-                  <button type="button" class="btn-open-story-chapter" data-jump-story={sec.storyChapterId}>
+                  <a href={`/stories/${sec.storyChapterId}/`} class="btn-open-story-chapter">
                     📖 이 음식의 깊은 역사·유래 스토리북에서 읽기 →
-                  </button>
+                  </a>
                 </div>
               </div>
 
@@ -873,6 +873,5 @@ const categorySections = [
     if (companionSelect) companionSelect.addEventListener('change', () => { applyFilters(); window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); });
     if (resetBtn) resetBtn.addEventListener('click', () => { resetAll(); window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); });
     if (resetEmptyBtn) resetEmptyBtn.addEventListener('click', () => { resetAll(); window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); });
-    window.osakaResetExploreFilters = resetAll;
   })();
 </script>

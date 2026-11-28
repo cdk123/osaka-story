@@ -5,7 +5,7 @@
   <div class="noren-curtain">
     <div class="container header-container">
       <div class="header-brand">
-        <a href="?tab=overview" class="logo-link" data-tab="overview">
+        <a href="/" class="logo-link">
           <span class="lantern-icon">🏮</span>
           <div class="brand-text">
             <span class="sub-title">친구처럼 들려주는 오사카 음식·역사·골목</span>
@@ -15,18 +15,7 @@
       </div>
 
       <div class="header-actions">
-        <button type="button" id="tab-picks" data-tab="picks" class="header-picks-btn" aria-label="내 찜 바구니 열기" aria-pressed="false">
-          <span class="picks-heart">♥</span>
-          <span class="picks-label"><span class="hide-xs">내 </span>찜</span>
-          <span class="picks-badge-num" id="header-picks-counter">0</span>
-        </button>
-
-        <button type="button" id="toggle-large-text" class="large-text-btn" aria-label="큰 글씨 토글" aria-pressed="false">
-          <span class="btn-icon">가+</span>
-          <span class="btn-label">큰 글씨</span>
-        </button>
-
-        <button id="btn-share-app" class="share-btn" aria-label="링크 공유">
+        <button type="button" id="btn-share-app" class="share-btn" aria-label="링크 공유">
           <span>공유</span>
         </button>
       </div>
@@ -45,20 +34,8 @@
 
 <style>
   .noren-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
+    position: static;
     background-color: var(--color-noren);
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.15);
-  }
-
-  /* 태블릿·데스크톱에서는 스크롤 시 로고 헤더가 자연스럽게 올라가고 5대 명패 탭바만 상단(top: 0)에 깔끔하게 고정되도록 설정 */
-  @media (min-width: 768px) {
-    .noren-header {
-      position: relative;
-      z-index: 45;
-      box-shadow: none;
-    }
   }
 
   .noren-curtain {
@@ -82,6 +59,7 @@
     display: flex;
     align-items: center;
     gap: 7px;
+    min-height: var(--tap-min);
     text-decoration: none;
   }
 
@@ -129,9 +107,6 @@
     .main-title {
       font-size: var(--fs-lg);
     }
-    .sub-title {
-      font-size: var(--fs-xs);
-    }
   }
 
   @media (min-width: 768px) {
@@ -149,101 +124,35 @@
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     flex-shrink: 0;
-  }
-
-  .hide-xs {
-    display: none;
-  }
-
-  .header-actions :global(.btn-label) {
-    display: none;
-  }
-
-  @media (min-width: 640px) {
-    .header-actions {
-      gap: 6px;
-    }
-    .hide-xs {
-      display: inline;
-    }
-    .header-actions :global(.btn-label) {
-      display: inline;
-    }
-  }
-
-  .header-picks-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-bold);
-    padding: 5px 8px;
-    border-radius: 20px;
-    background: var(--color-vermilion);
-    color: #FFFFFF;
-    white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(214, 59, 34, 0.35);
-    transition: all 0.15s ease;
-  }
-
-  @media (min-width: 640px) {
-    .header-picks-btn {
-      gap: 5px;
-      font-size: var(--fs-sm);
-      padding: 5px 11px;
-    }
-  }
-
-  .header-picks-btn:hover {
-    background: #B52812;
-    transform: translateY(-1px);
-  }
-
-  .header-picks-btn.active {
-    background: #8F1D0A;
-    box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #B52812;
-    transform: translateY(-1px);
-  }
-
-  .picks-badge-num {
-    background: #FFFFFF;
-    color: #D63B22;
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-bold);
-    min-width: 18px;
-    height: 18px;
-    border-radius: 9px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 5px;
   }
 
   .share-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-width: var(--tap-min);
+    min-height: var(--tap-min);
     font-size: var(--fs-xs);
-    padding: 5px 9px;
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 8px 14px;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
     color: #F8FAFC;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.1);
     white-space: nowrap;
-    transition: all 0.2s ease;
+    transition: background 0.2s ease;
   }
 
   @media (min-width: 640px) {
     .share-btn {
       font-size: var(--fs-sm);
-      padding: 4px 12px;
+      padding: 8px 16px;
     }
   }
 
   .share-btn:hover {
-    background: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.2);
   }
 
   /* 노렌 하단 슬릿 (천 조각 분할) */
@@ -263,25 +172,9 @@
   }
 </style>
 
-<script is:inline>
-  // 큰 글씨 토글 로직
-  const toggleBtn = document.getElementById('toggle-large-text');
-  if (toggleBtn) {
-    const isLarge = document.documentElement.classList.contains('large-text');
-    toggleBtn.classList.toggle('active', isLarge);
-    toggleBtn.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
+<script>
+  import { toast } from '../scripts/toast';
 
-    toggleBtn.addEventListener('click', () => {
-      const currentlyLarge = document.documentElement.classList.toggle('large-text');
-      toggleBtn.classList.toggle('active', currentlyLarge);
-      toggleBtn.setAttribute('aria-pressed', currentlyLarge ? 'true' : 'false');
-      try {
-        localStorage.setItem('osaka_large_text', currentlyLarge ? 'true' : 'false');
-      } catch (e) {}
-    });
-  }
-
-  // 앱 공유 버튼 로직
   const shareBtn = document.getElementById('btn-share-app');
   if (shareBtn) {
     shareBtn.addEventListener('click', async () => {
@@ -293,15 +186,15 @@
       if (navigator.share) {
         try {
           await navigator.share(shareData);
-        } catch (e) {
+        } catch {
           // 취소 무시
         }
       } else {
         try {
           await navigator.clipboard.writeText(window.location.href);
-          alert('주소가 클립보드에 복사되었습니다! 카톡이나 메모장에 붙여넣으세요.');
-        } catch (e) {
-          prompt('주소를 복사하세요:', window.location.href);
+          toast('주소가 복사되었습니다! 카톡이나 메모장에 붙여넣으세요.');
+        } catch {
+          toast('주소 복사에 실패했습니다. 주소창에서 직접 복사해 주세요.');
         }
       }
     });

@@ -11,13 +11,12 @@ const CHROME_PATH = process.env.CHROME_PATH || '/Applications/Google Chrome.app/
 const WIDTHS = [360, 375];
 
 const ROUTES = [
-  '/?tab=overview',
-  '/?tab=stories',
-  '/?tab=december',
-  '/?tab=explore',
-  '/?tab=spots',
-  '/?tab=survival',
-  '/?tab=picks'
+  '/',
+  '/stories/',
+  '/december/',
+  '/places/',
+  '/survival/',
+  '/picks/'
 ];
 
 const MIME = {

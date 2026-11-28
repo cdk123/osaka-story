@@ -1,4 +1,15 @@
 ---
+import { places } from '../data/places';
+
+const placesLite = places.map((p) => ({
+  id: p.id,
+  nameKo: p.nameKo,
+  nameJa: p.nameJa,
+  area: p.area,
+  areaLabel: p.areaLabel,
+  categoryLabel: p.categoryLabel,
+  image: p.image
+}));
 ---
 
 <div class="picks-view">
@@ -27,9 +38,9 @@
   <!-- 찜 바구니 상단 요약 바 -->
   <header class="picks-top-bar">
     <div class="picks-heading-group">
-      <h3 class="picks-main-title">
+      <h2 class="picks-main-title">
         내가 찜한 오사카 장소 (<span id="picks-total-num">0</span>)
-      </h3>
+      </h2>
       <p class="picks-sub">권역별로 자동 분류되어 하루 여행 동선 짜기가 훨씬 수월해집니다.</p>
     </div>
 
@@ -48,57 +59,55 @@
   <!-- 찜한 장소가 없을 때 (Empty State) -->
   <div id="picks-empty-state" class="picks-empty-state">
     <span class="empty-icon">🏮</span>
-    <h4 class="empty-title">아직 찜한 장소가 없습니다.</h4>
+    <h3 class="empty-title">아직 찜한 장소가 없습니다.</h3>
     <p class="empty-desc">
-      [맛집·찻집 도감]이나 [명소·문화·명품]에서 마음에 드는 가게 카드의 하트(♥)를 눌러보세요!
+      [도감]에서 마음에 드는 가게 카드의 하트(♥)를 눌러보세요!
     </p>
-    <button type="button" id="btn-go-explore" class="btn-primary-action">
+    <a href="/places/" class="btn-primary-action">
       🔍 맛집·명소 둘러보러 가기
-    </button>
+    </a>
   </div>
 
   <!-- 권역별 그룹핑 렌더링 컨테이너 -->
   <div id="picks-grouped-container" class="picks-grouped-container">
-    <!-- 1. 난바·도톤보리 권역 그룹 -->
     <section class="picks-area-section" id="area-group-namba" hidden>
       <div class="area-group-header">
         <span class="area-dot red"></span>
-        <h4 class="area-group-title">난바 · 도톤보리 권역</h4>
+        <h3 class="area-group-title">난바 · 도톤보리 권역</h3>
         <span class="area-count" id="count-namba">0</span>
       </div>
       <div class="area-cards-grid" id="grid-namba"></div>
     </section>
 
-    <!-- 2. 신사이바시 권역 그룹 -->
     <section class="picks-area-section" id="area-group-shinsaibashi" hidden>
       <div class="area-group-header">
         <span class="area-dot orange"></span>
-        <h4 class="area-group-title">신사이바시 권역</h4>
+        <h3 class="area-group-title">신사이바시 권역</h3>
         <span class="area-count" id="count-shinsaibashi">0</span>
       </div>
       <div class="area-cards-grid" id="grid-shinsaibashi"></div>
     </section>
 
-    <!-- 3. 우메다 권역 그룹 -->
     <section class="picks-area-section" id="area-group-umeda" hidden>
       <div class="area-group-header">
         <span class="area-dot blue"></span>
-        <h4 class="area-group-title">우메다 (키타) 권역</h4>
+        <h3 class="area-group-title">우메다 (키타) 권역</h3>
         <span class="area-count" id="count-umeda">0</span>
       </div>
       <div class="area-cards-grid" id="grid-umeda"></div>
     </section>
 
-    <!-- 4. 기타 권역 그룹 -->
     <section class="picks-area-section" id="area-group-other" hidden>
       <div class="area-group-header">
         <span class="area-dot gray"></span>
-        <h4 class="area-group-title">기타 (중앙구·혼마치·센슈·외곽) 권역</h4>
+        <h3 class="area-group-title">기타 (중앙구·혼마치·센슈·외곽) 권역</h3>
         <span class="area-count" id="count-other">0</span>
       </div>
       <div class="area-cards-grid" id="grid-other"></div>
     </section>
   </div>
+
+  <script type="application/json" id="places-lite" set:html={JSON.stringify(placesLite)}></script>
 </div>
 
 <style>
@@ -106,7 +115,7 @@
     display: flex;
     flex-direction: column;
     gap: 24px;
-    padding-bottom: 50px;
+    padding-bottom: 32px;
   }
 
   /* 공유 링크 수신 알림 배너 */
@@ -154,6 +163,7 @@
   }
 
   .banner-btn {
+    min-height: var(--tap-min);
     padding: 8px 14px;
     border-radius: 6px;
     font-size: var(--fs-sm);
@@ -217,6 +227,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    min-height: var(--tap-min);
     background: var(--color-vermilion);
     color: #FFFFFF;
     padding: 8px 14px;
@@ -232,7 +243,8 @@
   }
 
   .action-clear-all {
-    padding: 8px 12px;
+    min-height: var(--tap-min);
+    padding: 8px 14px;
     background: #F1F5F9;
     color: var(--text-muted);
     border: 1px solid #CBD5E1;
@@ -279,6 +291,10 @@
 
   .btn-primary-action {
     margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap-min);
     background: #1E293B;
     color: #FFFFFF;
     padding: 10px 20px;
@@ -336,45 +352,124 @@
 
   .area-cards-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
 
   @media (min-width: 640px) {
     .area-cards-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 1024px) {
     .area-cards-grid {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+  }
+
+  /* 동적 찜 카드 */
+  .area-cards-grid :global(.picked-lite-card) {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+  }
+
+  .area-cards-grid :global(.picked-lite-link) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 56px 12px 12px;
+    min-height: 88px;
+  }
+
+  .area-cards-grid :global(.picked-lite-thumb) {
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #E2E8F0;
+  }
+
+  .area-cards-grid :global(.picked-lite-info) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .area-cards-grid :global(.picked-lite-cat) {
+    font-size: var(--fs-xs);
+    color: var(--color-vermilion-text);
+    font-weight: var(--fw-bold);
+  }
+
+  .area-cards-grid :global(.picked-lite-ko) {
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
+    color: #0F172A;
+    line-height: var(--lh-tight);
+  }
+
+  .area-cards-grid :global(.picked-lite-ja) {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+  }
+
+  .area-cards-grid :global(.picked-lite-remove) {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-md);
+    color: var(--color-vermilion);
+    background: #FFF5F5;
+    border: 1px solid #FECACA;
   }
 </style>
 
-<script is:inline>
-  (function() {
-    const STORAGE_KEY = 'osaka_my_picks';
-    let myPicks = [];
-    let pendingSharedPicks = [];
+<script>
+  import { getPicks, setPicks } from '../scripts/picks';
+  import { toast } from '../scripts/toast';
 
-    function getValidIdSet() {
-      const list = window.__OSAKA_PLACES_DATA__ || [];
-      return new Set(list.map(p => p.id));
-    }
+  interface LitePlace {
+    id: string;
+    nameKo: string;
+    nameJa: string;
+    area: string;
+    areaLabel: string;
+    categoryLabel: string;
+    image: string;
+  }
 
-    function sanitizePicks(ids) {
-      const validIds = getValidIdSet();
-      const seen = new Set();
-      const result = [];
-      ids.forEach(id => {
-        if (id && (validIds.size === 0 || validIds.has(id)) && !seen.has(id)) {
+  const liteEl = document.getElementById('places-lite');
+  if (liteEl) {
+    const placesList: LitePlace[] = JSON.parse(liteEl.textContent || '[]');
+    const placesMap = new Map(placesList.map((p) => [p.id, p]));
+    const validIds = new Set(placesList.map((p) => p.id));
+
+    let pendingSharedPicks: string[] = [];
+
+    function sanitize(ids: string[]): string[] {
+      const seen = new Set<string>();
+      const out: string[] = [];
+      for (const id of ids) {
+        if (id && validIds.has(id) && !seen.has(id)) {
           seen.add(id);
-          result.push(id);
+          out.push(id);
         }
-      });
-      return result;
+      }
+      return out;
     }
 
     function cleanPicksParamFromUrl() {
@@ -384,143 +479,112 @@
           url.searchParams.delete('picks');
           window.history.replaceState(window.history.state, '', url.toString());
         }
-      } catch(e) {}
+      } catch {}
     }
 
-    // 로컬 스토리지에서 찜 목록 로드
-    function loadPicks() {
-      try {
-        const stored = localStorage.getItem(STORAGE_KEY);
-        const parsed = stored ? JSON.parse(stored) : [];
-        myPicks = Array.isArray(parsed) ? sanitizePicks(parsed) : [];
-      } catch(e) {
-        myPicks = [];
-      }
-    }
-
-    function savePicks() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(myPicks));
-      } catch(e) {}
-      updateCounters();
-      renderPicksView();
-      syncHeartButtons();
-    }
-
-    // 카운터 뱃지 갱신
-    function updateCounters() {
-      const headerCounter = document.getElementById('header-picks-counter');
-      const totalNum = document.getElementById('picks-total-num');
-
-      const count = myPicks.length;
-      if (headerCounter) headerCounter.textContent = count;
-      if (totalNum) totalNum.textContent = count;
-    }
-
-    // 모든 카드의 하트 버튼 상태 동기화
-    function syncHeartButtons() {
-      const buttons = document.querySelectorAll('[data-pick-toggle]');
-      buttons.forEach(btn => {
-        const placeId = btn.getAttribute('data-pick-toggle');
-        const isPicked = myPicks.includes(placeId);
-        btn.classList.toggle('picked', isPicked);
-        btn.setAttribute('aria-pressed', isPicked ? 'true' : 'false');
-      });
-    }
-
-    // 찜 바구니 탭 뷰 렌더링 (권역별 자동 그룹핑)
     function renderPicksView() {
-      const emptyState = document.getElementById('picks-empty-state');
-      const placesList = window.__OSAKA_PLACES_DATA__ || [];
-      const placesMap = new Map(placesList.map(p => [p.id, p]));
+      const myPicks = sanitize(getPicks());
+      const totalNum = document.getElementById('picks-total-num');
+      if (totalNum) totalNum.textContent = String(myPicks.length);
 
+      const emptyState = document.getElementById('picks-empty-state');
       if (myPicks.length === 0) {
         if (emptyState) emptyState.style.display = 'flex';
-        const sections = document.querySelectorAll('.picks-area-section');
-        sections.forEach(s => s.setAttribute('hidden', 'true'));
+        document.querySelectorAll('.picks-area-section').forEach((s) => s.setAttribute('hidden', 'true'));
         return;
       }
 
       if (emptyState) emptyState.style.display = 'none';
 
-      // 4개 권역으로 분류
-      const groups = {
+      const groups: Record<string, LitePlace[]> = {
         namba: [],
         shinsaibashi: [],
         umeda: [],
         other: []
       };
 
-      myPicks.forEach(id => {
+      for (const id of myPicks) {
         const place = placesMap.get(id);
         if (place) {
           const areaKey = groups[place.area] ? place.area : 'other';
           groups[areaKey].push(place);
         }
-      });
+      }
 
-      // 각 권역별 렌더링
-      Object.keys(groups).forEach(area => {
+      for (const area of Object.keys(groups)) {
         const sec = document.getElementById(`area-group-${area}`);
         const grid = document.getElementById(`grid-${area}`);
         const countEl = document.getElementById(`count-${area}`);
         const items = groups[area];
+        if (!sec || !grid) continue;
 
-        if (!sec || !grid) return;
-
-        if (items.length > 0) {
-          sec.removeAttribute('hidden');
-          if (countEl) countEl.textContent = items.length;
-          grid.innerHTML = '';
-          items.forEach(place => {
-            const originalCard = document.getElementById(`card-${place.id}`);
-            if (originalCard) {
-              const clone = originalCard.cloneNode(true);
-              clone.id = `picked-card-${place.id}`;
-              clone.style.display = '';
-              clone.classList.remove('jump-highlight');
-              grid.appendChild(clone);
-            }
-          });
-        } else {
+        if (items.length === 0) {
           sec.setAttribute('hidden', 'true');
           grid.innerHTML = '';
+          continue;
         }
-      });
 
-      syncHeartButtons();
+        sec.removeAttribute('hidden');
+        if (countEl) countEl.textContent = String(items.length);
+        grid.innerHTML = '';
+
+        for (const place of items) {
+          const card = document.createElement('article');
+          card.className = 'picked-lite-card';
+
+          const link = document.createElement('a');
+          link.className = 'picked-lite-link';
+          link.href = `/places/${place.id}/`;
+
+          const img = document.createElement('img');
+          img.className = 'picked-lite-thumb';
+          img.src = place.image;
+          img.alt = place.nameKo;
+          img.loading = 'lazy';
+
+          const info = document.createElement('div');
+          info.className = 'picked-lite-info';
+
+          const cat = document.createElement('span');
+          cat.className = 'picked-lite-cat';
+          cat.textContent = place.categoryLabel;
+
+          const ko = document.createElement('strong');
+          ko.className = 'picked-lite-ko';
+          ko.textContent = place.nameKo;
+
+          const ja = document.createElement('span');
+          ja.className = 'picked-lite-ja';
+          ja.lang = 'ja';
+          ja.textContent = place.nameJa;
+
+          info.append(cat, ko, ja);
+          link.append(img, info);
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'picked-lite-remove picked';
+          removeBtn.setAttribute('data-pick-toggle', place.id);
+          removeBtn.setAttribute('aria-pressed', 'true');
+          removeBtn.setAttribute('aria-label', `${place.nameKo} 찜 해제`);
+          removeBtn.textContent = '♥';
+
+          card.append(link, removeBtn);
+          grid.appendChild(card);
+        }
+      }
     }
 
-    // 하트 토글 클릭 처리
-    document.addEventListener('click', (e) => {
-      const toggleBtn = e.target.closest('[data-pick-toggle]');
-      if (toggleBtn) {
-        e.preventDefault();
-        const placeId = toggleBtn.getAttribute('data-pick-toggle');
-        if (!placeId) return;
-
-        const idx = myPicks.indexOf(placeId);
-        if (idx >= 0) {
-          myPicks.splice(idx, 1);
-        } else {
-          myPicks.push(placeId);
-        }
-        savePicks();
-      }
-    });
-
-    // 찜 목록 공유 링크 복사 (카톡 연동)
     const sharePicksBtn = document.getElementById('btn-share-picks-link');
     if (sharePicksBtn) {
       sharePicksBtn.addEventListener('click', async () => {
+        const myPicks = sanitize(getPicks());
         if (myPicks.length === 0) {
-          alert('아직 찜한 장소가 없습니다! 먼저 마음에 드는 장소를 하트로 찜해보세요.');
+          toast('아직 찜한 장소가 없습니다! 먼저 하트로 찜해보세요.');
           return;
         }
-        const encodedPicks = myPicks.join(',');
-        const shareUrl = new URL(window.location.href);
-        shareUrl.searchParams.set('tab', 'picks');
-        shareUrl.searchParams.set('picks', encodedPicks);
+        const shareUrl = new URL('/picks/', window.location.origin);
+        shareUrl.searchParams.set('picks', myPicks.join(','));
 
         const shareData = {
           title: '내가 찜한 오사카 미식·명소 코스',
@@ -531,119 +595,86 @@
         if (navigator.share) {
           try {
             await navigator.share(shareData);
-          } catch(e) {}
+          } catch {}
         } else {
           try {
             await navigator.clipboard.writeText(shareUrl.toString());
-            alert('공유 링크가 클립보드에 복사되었습니다! 단톡방이나 메모장에 붙여넣으세요.');
-          } catch(e) {
-            prompt('공유 링크를 복사하세요:', shareUrl.toString());
+            toast('공유 링크가 복사되었습니다! 단톡방이나 메모장에 붙여넣으세요.');
+          } catch {
+            toast('링크 복사에 실패했습니다. 주소창에서 직접 복사해 주세요.');
           }
         }
       });
     }
 
-    // 전체 삭제 버튼
     const clearAllBtn = document.getElementById('btn-clear-all-picks');
     if (clearAllBtn) {
       clearAllBtn.addEventListener('click', () => {
+        const myPicks = sanitize(getPicks());
         if (myPicks.length === 0) return;
         if (confirm('찜한 모든 장소를 삭제하시겠습니까?')) {
-          myPicks = [];
-          savePicks();
+          setPicks([]);
+          toast('찜 목록을 비웠습니다.');
         }
       });
     }
 
-    // 둘러보기 버튼
-    const goExploreBtn = document.getElementById('btn-go-explore');
-    if (goExploreBtn) {
-      goExploreBtn.addEventListener('click', () => {
-        if (window.osakaSwitchTab) window.osakaSwitchTab('explore');
-      });
-    }
-
-    // 공유 링크 URL 파라미터(?picks=id1,id2) 감지 및 충돌 방지 배너 처리
     function checkIncomingSharedPicks() {
       const urlParams = new URLSearchParams(window.location.search);
-      const incomingPicks = urlParams.get('picks');
-      if (!incomingPicks) return;
+      const incoming = urlParams.get('picks');
+      if (!incoming) return;
 
-      const rawItems = incomingPicks.split(',').filter(Boolean);
-      const items = sanitizePicks(rawItems);
+      const items = sanitize(incoming.split(',').filter(Boolean));
       if (items.length === 0) {
         cleanPicksParamFromUrl();
         return;
       }
 
       pendingSharedPicks = items;
+      const myPicks = sanitize(getPicks());
 
-      // 만약 내 기존 찜 목록이 비어있다면 바로 수용
       if (myPicks.length === 0) {
-        myPicks = [...pendingSharedPicks];
-        savePicks();
+        setPicks(pendingSharedPicks);
         cleanPicksParamFromUrl();
+        toast(`공유받은 ${pendingSharedPicks.length}곳을 내 찜에 담았습니다.`);
         return;
       }
 
-      // 내 기존 찜이 이미 있다면 안내 배너 노출
       const banner = document.getElementById('shared-picks-banner');
       const countText = document.getElementById('shared-banner-count-text');
       if (banner) {
         banner.removeAttribute('hidden');
-        if (countText) countText.textContent = `친구의 추천 ${pendingSharedPicks.length}곳 / 현재 내 찜 ${myPicks.length}곳`;
-      }
-    }
-
-    // 배너 3대 액션 바인딩
-    const mergeBtn = document.getElementById('btn-merge-picks');
-    const replaceBtn = document.getElementById('btn-replace-picks');
-    const ignoreBtn = document.getElementById('btn-ignore-picks');
-    const banner = document.getElementById('shared-picks-banner');
-
-    if (mergeBtn) {
-      mergeBtn.addEventListener('click', () => {
-        myPicks = sanitizePicks([...myPicks, ...pendingSharedPicks]);
-        savePicks();
-        if (banner) banner.setAttribute('hidden', 'true');
-        cleanPicksParamFromUrl();
-        alert('친구의 찜 목록이 내 찜에 안전하게 합쳐졌습니다!');
-      });
-    }
-
-    if (replaceBtn) {
-      replaceBtn.addEventListener('click', () => {
-        if (confirm('기존 내 찜 목록을 지우고 친구의 찜 목록으로 완전히 교체하시겠습니까?')) {
-          myPicks = [...pendingSharedPicks];
-          savePicks();
-          if (banner) banner.setAttribute('hidden', 'true');
-          cleanPicksParamFromUrl();
-          alert('친구의 찜 목록으로 교체되었습니다!');
+        if (countText) {
+          countText.textContent = `친구의 추천 ${pendingSharedPicks.length}곳 / 현재 내 찜 ${myPicks.length}곳`;
         }
-      });
+      }
     }
 
-    if (ignoreBtn) {
-      ignoreBtn.addEventListener('click', () => {
-        if (banner) banner.setAttribute('hidden', 'true');
+    const banner = document.getElementById('shared-picks-banner');
+    document.getElementById('btn-merge-picks')?.addEventListener('click', () => {
+      const merged = sanitize([...getPicks(), ...pendingSharedPicks]);
+      setPicks(merged);
+      banner?.setAttribute('hidden', 'true');
+      cleanPicksParamFromUrl();
+      toast('친구의 찜 목록이 내 찜에 안전하게 합쳐졌습니다!');
+    });
+
+    document.getElementById('btn-replace-picks')?.addEventListener('click', () => {
+      if (confirm('기존 내 찜 목록을 지우고 친구의 찜 목록으로 완전히 교체하시겠습니까?')) {
+        setPicks(pendingSharedPicks);
+        banner?.setAttribute('hidden', 'true');
         cleanPicksParamFromUrl();
-      });
-    }
-
-    // 탭 변경 이벤트 시 렌더링
-    window.addEventListener('osaka_tab_change', (e) => {
-      if (e.detail?.tab === 'picks') {
-        renderPicksView();
+        toast('친구의 찜 목록으로 교체되었습니다!');
       }
     });
 
-    // 초기화
-    document.addEventListener('DOMContentLoaded', () => {
-      loadPicks();
-      updateCounters();
-      syncHeartButtons();
-      checkIncomingSharedPicks();
-      renderPicksView();
+    document.getElementById('btn-ignore-picks')?.addEventListener('click', () => {
+      banner?.setAttribute('hidden', 'true');
+      cleanPicksParamFromUrl();
     });
-  })();
+
+    window.addEventListener('osaka_picks_change', renderPicksView);
+    checkIncomingSharedPicks();
+    renderPicksView();
+  }
 </script>

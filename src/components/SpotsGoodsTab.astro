@@ -118,9 +118,9 @@ const placesMap = new Map(spotsAndGoods.map(p => [p.id, p]));
                 <p class="sg-desc">{sec.description}</p>
                 <div class="sg-tip-bar">{sec.tip}</div>
                 <div class="sg-story-action">
-                  <button type="button" class="btn-open-story-chapter" data-jump-story={sec.storyChapterId}>
+                  <a href={`/stories/${sec.storyChapterId}/`} class="btn-open-story-chapter">
                     📖 이 명소·장인 공예의 역사 스토리북에서 읽기 →
-                  </button>
+                  </a>
                 </div>
               </div>
 
@@ -166,9 +166,6 @@ const placesMap = new Map(spotsAndGoods.map(p => [p.id, p]));
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       });
     });
-
-    window.osakaSetSpotsFilter = setSpotsFilter;
-    window.osakaResetSpotsFilters = () => setSpotsFilter('all');
   })();
 </script>
 

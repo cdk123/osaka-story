@@ -2,7 +2,7 @@
   "customSyntax": "postcss-html",
   "rules": {
     "declaration-property-value-allowed-list": {
-      "font-size": ["/^var\\(--(fs-[a-z0-9]+|font-scale)\\)$/"],
+      "font-size": ["/^var\\(--fs-[a-z0-9]+\\)$/"],
       "font-family": ["/^var\\(--font-[a-z-]+\\)$/"],
       "font-weight": ["/^var\\(--fw-(regular|bold)\\)$/"],
       "line-height": ["/^var\\(--lh-(none|tight|ui|body)\\)$/"],

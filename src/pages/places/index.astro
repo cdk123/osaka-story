@@ -1,0 +1,21 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ExploreTab from '../../components/ExploreTab.astro';
+import SpotsGoodsTab from '../../components/SpotsGoodsTab.astro';
+---
+
+<Layout title="오사카 맛집·명소 도감 — 알면 맛있는 오사카">
+  <div class="places-stage2-wrap">
+    <ExploreTab />
+    <div class="seigaiha-divider"></div>
+    <SpotsGoodsTab />
+  </div>
+</Layout>
+
+<style>
+  .places-stage2-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+</style>

@@ -4,6 +4,11 @@ import { defineConfig, fontProviders } from 'astro/config';
 export default defineConfig({
   output: 'static',
   site: 'https://osaka-story.sonagicreative.workers.dev',
+  trailingSlash: 'always',
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'tap'
+  },
   build: {
     inlineStylesheets: 'always'
   },
