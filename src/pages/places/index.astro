@@ -1,8 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PlacesCatalog from '../../components/PlacesCatalog.astro';
+import { places } from '../../data/places';
 ---
 
-<Layout title="오사카 맛집·명소 통합 도감 — 알면 맛있는 오사카">
+<Layout
+  title="오사카 맛집·명소 통합 도감 — 알면 맛있는 오사카"
+  description={`원조 노포 맛집·찻집부터 랜드마크·로컬 골목·캐릭터·장인 명품까지 엄선 ${places.length}곳을 권역·분류·동행자별로 검색하는 오사카 통합 도감`}
+>
   <PlacesCatalog />
 </Layout>

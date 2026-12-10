@@ -111,17 +111,17 @@ const spotSections = [
     id: 'local-nature',
     group: 'spot',
     num: '06',
-    icon: '🍁',
-    shortChip: '로컬 골목·발명',
+    icon: '🏯',
+    shortChip: '랜드마크·골목·발명',
     storyChapterId: 'chapter-7',
     storyImage: '/images/places/minoh-waterfall.jpg',
-    storyCaption: '1,300년 단풍잎 튀김 계곡 〈미노오 폭포〉부터 초록 이끼 불상 〈호젠지〉, 행운의 신 〈빌리켄〉, 인류 최초 라면 발상지 〈컵누들 뮤지엄〉까지',
-    titleKo: '숨은 로컬 골목 · 단풍 폭포 · 수변 건축 · 전통극 · 발명 박물관',
-    titleJa: 'ローカル路地・箕面大滝・中之島・法善寺文楽・カップヌードル発明館',
-    subtitle: '관광객 인파를 벗어나 만나는 1,300년 단풍잎 튀김 계곡, 초록 이끼 불상과 분라쿠 인형극, 츠텐카쿠 빌리켄, 인류 최초 컵누들 박물관과 천공 온천',
-    description: '번잡한 도톤보리에서 한 걸음만 벗어나면 오사카의 깊은 역사·문화·발명 유산이 펼쳐집니다. 1년간 소금에 절인 진짜 단풍잎을 튀겨 파는 미노오 폭포 산책길, 전쟁을 피한 1920년대 목조 주택 골목 나카자키초, 1918년 중앙공회당과 안도 다다오 건축이 빛나는 나카노시마, 폭격 속에서 살아남은 호젠지 초록 이끼 불상과 유네스코 무형유산 분라쿠 인형극장, 발바닥을 간지럽히며 소원을 비는 츠텐카쿠 빌리켄, 1958년 세계 최초 인스턴트 라면이 탄생한 컵누들 뮤지엄 오사카 이케다, 그리고 소라니와 온천과 스미요시 타이샤입니다.',
+    storyCaption: '오사카성·아베노 하루카스·가이유칸·우메다 스카이빌딩 4대 랜드마크부터 1,300년 〈미노오 폭포〉·〈호젠지〉·〈컵누들 뮤지엄〉까지',
+    titleKo: '4대 랜드마크 · 로컬 골목 · 단풍 폭포 · 전통극 · 발명 박물관',
+    titleJa: '大阪城・展望台・海遊館・ローカル路地・箕面大滝・法善寺文楽・発明館',
+    subtitle: '오사카성·아베노 하루카스 300·가이유칸·우메다 스카이빌딩과 2.6km 덴진바시스지 상점가, 미노오 폭포·초록 이끼 불상·빌리켄·컵누들 발명관과 천공 온천',
+    description: '오사카를 대표하는 4대 핵심 랜드마크(오사카성·아베노 하루카스 300·가이유칸·우메다 스카이빌딩)와 2.6km 일본 최장 덴진바시스지 상점가부터, 한 걸음만 벗어나면 만나는 깊은 로컬 유산까지 모았습니다. 1년간 소금에 절인 단풍잎을 튀기는 미노오 폭포, 1920년대 목조 주택 골목 나카자키초, 1918년 중앙공회당과 안도 다다오 건축의 나카노시마, 호젠지 초록 이끼 불상과 분라쿠 인형극장, 츠텐카쿠 빌리켄, 1958년 세계 최초 인스턴트 라면 발상지 컵누들 뮤지엄, 소라니와 온천과 스미요시 타이샤입니다.',
     tip: '💡 우메다에서 한큐전철을 타면 〈컵누들 뮤지엄 오사카 이케다(입장 무료·나만의 컵누들 만들기)〉와 〈미노오 폭포 산책길〉이 같은 노선에 있어 반나절 힐링 코스로 묶기에 완벽합니다!',
-    items: pickIds(['minoh-waterfall', 'nakazakicho', 'nakanoshima-culture', 'karahori-len', 'hozenji-bunraku', 'tsutenkaku-billiken', 'cupnoodles-museum-ikeda', 'soraniwa-onsen', 'sumiyoshi-taisha-hatsumode'])
+    items: pickIds(['osaka-castle', 'abeno-harukas', 'kaiyukan', 'umeda-sky-building', 'tenjinbashisuji-street', 'minoh-waterfall', 'nakazakicho', 'nakanoshima-culture', 'karahori-len', 'hozenji-bunraku', 'tsutenkaku-billiken', 'cupnoodles-museum-ikeda', 'soraniwa-onsen', 'sumiyoshi-taisha-hatsumode'])
   },
   {
     id: 'subculture-stationery',
@@ -176,6 +176,16 @@ const spotSections = [
 const allSections = [...foodSections, ...spotSections];
 const foodCount = foodSections.reduce((s, sec) => s + sec.items.length, 0);
 const spotCount = spotSections.reduce((s, sec) => s + sec.items.length, 0);
+
+// 빌드 시점 불변식: places.ts 정본의 모든 장소가 중복·누락 없이 정확히 1개 섹션에 매핑되어야 한다.
+const assignedIds = allSections.flatMap((sec) => sec.items.map((p) => p.id));
+const uniqueAssigned = new Set(assignedIds);
+const missingIds = places.filter((p) => !uniqueAssigned.has(p.id)).map((p) => p.id);
+if (missingIds.length > 0 || assignedIds.length !== uniqueAssigned.size) {
+  throw new Error(
+    `[PlacesCatalog] 도감 매핑 불일치: 누락=${missingIds.join(', ') || '없음'}, 중복=${assignedIds.length - uniqueAssigned.size}`
+  );
+}
 ---
 
 <div class="catalog-view">
@@ -185,7 +195,7 @@ const spotCount = spotSections.reduce((s, sec) => s + sec.items.length, 0);
       <span class="stamp-badge">大阪百選 · 엄선 {places.length}선</span>
       <span class="intro-sub-pill">미식·다실 {foodCount}곳 + 명소·쇼핑·장인 {spotCount}곳</span>
     </div>
-    <h2 class="catalog-title">오사카 맛집·명소 통합 도감</h2>
+    <h1 class="catalog-title">오사카 맛집·명소 통합 도감</h1>
     <p class="catalog-desc">
       원조 노포 맛집·찻집부터 로컬 골목·발명 박물관·캐릭터 성지·장인 명품까지 {places.length}곳을 한곳에 모았습니다. 카드를 누르면 사진·영업시간·지도·전화·기사님 보여주기 화면으로 바로 열립니다.
     </p>
@@ -268,10 +278,10 @@ const spotCount = spotSections.reduce((s, sec) => s + sec.items.length, 0);
               <div class="cat-header-top">
                 <div class="cat-title-wrap">
                   <span class="cat-num-badge">CURATION {sec.num}</span>
-                  <h3 class="cat-main-title">
+                  <h2 class="cat-main-title">
                     <span>{sec.icon}</span>
                     <span>{sec.titleKo}</span>
-                  </h3>
+                  </h2>
                   <span class="cat-title-ja" lang="ja">{sec.titleJa}</span>
                 </div>
                 <span class="cat-count-pill">엄선 <strong data-sec-count={sec.id}>{sec.items.length}</strong>곳</span>
@@ -304,7 +314,7 @@ const spotCount = spotSections.reduce((s, sec) => s + sec.items.length, 0);
 
     <div id="no-results-box" class="no-results-box" hidden>
       <span class="no-res-icon">🏮</span>
-      <h4 class="no-res-title">조건에 맞는 장소를 찾지 못했습니다.</h4>
+      <h2 class="no-res-title">조건에 맞는 장소를 찾지 못했습니다.</h2>
       <p class="no-res-desc">검색어를 지우거나 권역·분류 필터를 ‘전체’로 초기화해 보세요.</p>
       <button type="button" id="btn-reset-filters-empty" class="btn btn--ghost btn-reset-filters large">
         🔄 모든 필터 초기화하고 전체 보기
@@ -620,7 +630,7 @@ const spotCount = spotSections.reduce((s, sec) => s + sec.items.length, 0);
   }
 
   .cat-desc {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: #334155;
     line-height: var(--lh-body);
   }
@@ -630,9 +640,9 @@ const spotCount = spotSections.reduce((s, sec) => s + sec.items.length, 0);
     border: 1px dashed #FCD34D;
     border-radius: 8px;
     padding: 10px 12px;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: #78350F;
-    line-height: var(--lh-ui);
+    line-height: var(--lh-body);
   }
 
   .cat-story-action {
@@ -669,7 +679,7 @@ const spotCount = spotSections.reduce((s, sec) => s + sec.items.length, 0);
 
   .cat-story-caption {
     padding: 9px 12px;
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     color: var(--text-sub);
     line-height: var(--lh-ui);
   }
@@ -715,7 +725,7 @@ const spotCount = spotSections.reduce((s, sec) => s + sec.items.length, 0);
   }
 
   .no-res-desc {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: var(--text-muted);
   }
 </style>

@@ -45,9 +45,9 @@ const placesLite = await Promise.all(
   <!-- 찜 바구니 상단 요약 바 -->
   <header class="picks-top-bar">
     <div class="picks-heading-group">
-      <h2 class="picks-main-title">
+      <h1 class="picks-main-title">
         내가 찜한 오사카 장소 (<span id="picks-total-num">0</span>)
-      </h2>
+      </h1>
       <p class="picks-sub">권역별로 자동 분류되어 하루 여행 동선 짜기가 훨씬 수월해집니다.</p>
     </div>
 
@@ -66,7 +66,7 @@ const placesLite = await Promise.all(
   <!-- 찜한 장소가 없을 때 (Empty State) -->
   <div id="picks-empty-state" class="picks-empty-state">
     <span class="empty-icon">🏮</span>
-    <h3 class="empty-title">아직 찜한 장소가 없습니다.</h3>
+    <h2 class="empty-title">아직 찜한 장소가 없습니다.</h2>
     <p class="empty-desc">
       [도감]에서 마음에 드는 가게 카드의 하트(♥)를 눌러보세요!
     </p>
@@ -80,7 +80,7 @@ const placesLite = await Promise.all(
     <section class="picks-area-section" id="area-group-namba" hidden>
       <div class="area-group-header">
         <span class="area-dot red"></span>
-        <h3 class="area-group-title">난바 · 도톤보리 권역</h3>
+        <h2 class="area-group-title">난바 · 도톤보리 권역</h2>
         <span class="area-count" id="count-namba">0</span>
       </div>
       <div class="area-cards-grid" id="grid-namba"></div>
@@ -89,7 +89,7 @@ const placesLite = await Promise.all(
     <section class="picks-area-section" id="area-group-shinsaibashi" hidden>
       <div class="area-group-header">
         <span class="area-dot orange"></span>
-        <h3 class="area-group-title">신사이바시 권역</h3>
+        <h2 class="area-group-title">신사이바시 권역</h2>
         <span class="area-count" id="count-shinsaibashi">0</span>
       </div>
       <div class="area-cards-grid" id="grid-shinsaibashi"></div>
@@ -98,7 +98,7 @@ const placesLite = await Promise.all(
     <section class="picks-area-section" id="area-group-umeda" hidden>
       <div class="area-group-header">
         <span class="area-dot blue"></span>
-        <h3 class="area-group-title">우메다 (키타) 권역</h3>
+        <h2 class="area-group-title">우메다 (키타) 권역</h2>
         <span class="area-count" id="count-umeda">0</span>
       </div>
       <div class="area-cards-grid" id="grid-umeda"></div>
@@ -107,7 +107,7 @@ const placesLite = await Promise.all(
     <section class="picks-area-section" id="area-group-other" hidden>
       <div class="area-group-header">
         <span class="area-dot gray"></span>
-        <h3 class="area-group-title">기타 (중앙구·혼마치·센슈·외곽) 권역</h3>
+        <h2 class="area-group-title">기타 (중앙구·혼마치·센슈·외곽) 권역</h2>
         <span class="area-count" id="count-other">0</span>
       </div>
       <div class="area-cards-grid" id="grid-other"></div>
@@ -118,7 +118,7 @@ const placesLite = await Promise.all(
 
   <dialog id="picks-confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-dialog-title">
     <form method="dialog" class="confirm-shell">
-      <h3 id="confirm-dialog-title" class="confirm-title">확인</h3>
+      <h2 id="confirm-dialog-title" class="confirm-title">확인</h2>
       <p id="confirm-dialog-msg" class="confirm-msg"></p>
       <div class="confirm-actions">
         <button type="submit" value="cancel" class="btn btn-cancel">취소</button>
@@ -165,9 +165,10 @@ const placesLite = await Promise.all(
   }
 
   .banner-desc {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: #92400E;
     margin-top: 2px;
+    line-height: var(--lh-ui);
   }
 
   .banner-actions {
@@ -226,7 +227,7 @@ const placesLite = await Promise.all(
   }
 
   .picks-sub {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: var(--text-muted);
   }
 
@@ -290,7 +291,7 @@ const placesLite = await Promise.all(
   }
 
   .confirm-msg {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: var(--text-sub);
     line-height: var(--lh-ui);
   }
@@ -333,7 +334,7 @@ const placesLite = await Promise.all(
   }
 
   .empty-desc {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: var(--text-muted);
     max-width: 380px;
     line-height: var(--lh-ui);

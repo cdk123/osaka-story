@@ -33,9 +33,10 @@ const relatedStories = stories.filter((s) => s.featuredPlaceIds.includes(place.i
 const copyPayload = telHref
   ? `${fullNameJa}\n${place.addressJa}\nTEL: ${place.phone}`
   : `${fullNameJa}\n${place.addressJa}`;
+const pageDescription = `${place.nameKo} (${place.areaLabel}) — 대표 메뉴: ${place.signatureMenu}. ${place.story.slice(0, 110)}`;
 ---
 
-<Layout title={`${place.nameKo} — 알면 맛있는 오사카`}>
+<Layout title={`${place.nameKo} — 알면 맛있는 오사카`} description={pageDescription}>
   <div class="place-detail-page">
     <div class="detail-top-bar">
       <a href="/places/" class="back-link">← 도감 전체 보기</a>
@@ -79,17 +80,17 @@ const copyPayload = telHref
             <span class="cat-badge">{place.categoryLabel}</span>
             <span class="rating-badge">★ {place.rating.toFixed(1)}</span>
           </div>
-          <h2 class="place-title-ko">
+          <h1 class="place-title-ko">
             {place.nameKo}
             {place.branchKo && (
               <span class="branch-ko">
                 {/[()]/.test(place.branchKo) ? ` — ${place.branchKo}` : ` (${place.branchKo})`}
               </span>
             )}
-          </h2>
+          </h1>
           <div class="ja-row">
             <span class="place-title-ja" lang="ja">{fullNameJa}</span>
-            <span class="place-kana" lang="ja">[{place.nameKana}]</span>
+            <span class="place-kana">[{place.nameKana}]</span>
           </div>
         </header>
 
@@ -167,7 +168,7 @@ const copyPayload = telHref
 
         <!-- 스토리 & 꿀팁 -->
         <section class="story-box">
-          <h3 class="section-subhead">역사와 이야기</h3>
+          <h2 class="section-subhead">역사와 이야기</h2>
           <p class="story-desc">{place.story}</p>
           {place.tip && (
             <div class="tip-box">
@@ -180,7 +181,7 @@ const copyPayload = telHref
         <!-- 관련 이야기 -->
         {relatedStories.length > 0 && (
           <section class="related-stories">
-            <h3 class="section-subhead">📖 이 장소가 등장하는 오사카 이야기</h3>
+            <h2 class="section-subhead">📖 이 장소가 등장하는 오사카 이야기</h2>
             <div class="related-list">
               {relatedStories.map((st) => (
                 <a href={`/stories/${st.id}/`} class="related-story-link">
@@ -320,7 +321,7 @@ const copyPayload = telHref
           </div>
 
           <div class="order-options-group">
-            <h4 class="options-title">자주 쓰는 실전 요청 카드 (손가락으로 콕 짚기)</h4>
+            <h2 class="options-title">자주 쓰는 실전 요청 카드 (손가락으로 콕 짚기)</h2>
             <div class="option-item-card">
               <div class="opt-ja" lang="ja">生卵は別皿でお願いします。</div>
               <div class="opt-ko">날계란은 다른 접시에 따로 담아주세요. (카레/우동 등)</div>
@@ -579,10 +580,10 @@ const copyPayload = telHref
 
   .info-item {
     display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-columns: 100px minmax(0, 1fr);
     gap: 10px;
     align-items: baseline;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
   }
 
   .info-label {
@@ -605,7 +606,7 @@ const copyPayload = telHref
   }
 
   .info-val-sub {
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     color: var(--text-muted);
   }
 
@@ -673,9 +674,9 @@ const copyPayload = telHref
     border: 1px solid #BBF7D0;
     border-radius: 10px;
     padding: 12px 14px;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: #166534;
-    line-height: var(--lh-ui);
+    line-height: var(--lh-body);
   }
 
   .tip-label {
@@ -831,7 +832,7 @@ const copyPayload = telHref
   }
 
   .korean-lead {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: var(--text-sub);
   }
 
@@ -929,7 +930,7 @@ const copyPayload = telHref
   }
 
   .korean-sub {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: var(--text-sub);
   }
 
@@ -942,16 +943,16 @@ const copyPayload = telHref
 
   .warn-title {
     display: block;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     font-weight: var(--fw-bold);
     color: #991B1B;
     margin-bottom: 4px;
   }
 
   .warn-desc {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: #7F1D1D;
-    line-height: var(--lh-ui);
+    line-height: var(--lh-body);
   }
 
   .phrase-card {
@@ -998,7 +999,7 @@ const copyPayload = telHref
   }
 
   .phrase-meaning {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: var(--text-sub);
   }
 
@@ -1006,7 +1007,7 @@ const copyPayload = telHref
     margin-top: 4px;
     background: #FEF3C7;
     color: #92400E;
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     padding: 8px 10px;
     border-radius: 6px;
   }
@@ -1089,7 +1090,7 @@ const copyPayload = telHref
   }
 
   .opt-ko {
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     color: var(--text-sub);
   }
 

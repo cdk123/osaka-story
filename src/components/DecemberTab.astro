@@ -147,7 +147,7 @@ const decStories = [
           <span class="stamp-badge dec-stamp">十二月・年末年始 物語</span>
           <span class="dec-sub-pill">스토리를 알고 즐기는 12월 말 오사카</span>
         </div>
-        <h2 class="dec-hero-title">12월 31일, 오사카의 가장 특별한 밤과 새해 이야기</h2>
+        <h1 class="dec-hero-title">12월 31일, 오사카의 가장 특별한 밤과 새해 이야기</h1>
         <p class="dec-hero-lead">
           1년 중 오직 이 시기에만 만날 수 있는 일본의 해넘이 풍습과 새해 축제, 겨울 한정 먹거리의 유래를 이야기와 사진으로 먼저 만나보세요. 이야기를 읽은 뒤 아래 연결 버튼을 누르면 해당 가게의 상세 정보로 바로 이동합니다.
         </p>
@@ -195,7 +195,7 @@ const decStories = [
                 <span class="ds-num-badge">{st.num}</span>
                 <span class="ds-kicker">{st.kicker}</span>
               </div>
-              <h3 class="ds-title">{st.title}</h3>
+              <h2 class="ds-title">{st.title}</h2>
               <p class="ds-subtitle">{st.subtitle}</p>
             </div>
 
@@ -248,7 +248,7 @@ const decStories = [
         <span class="stamp-badge">冬季限定 マクド物語</span>
         <span class="sec-kicker-text">한국에는 없는 일본 맥도날드 12월의 풍물시</span>
       </div>
-      <h3 class="sec-main-heading">🍔 왜 일본인들은 12월이 되면 ‘마쿠도’로 달려갈까? — 겨울 한정판 4선 & 실전 주문판</h3>
+      <h2 class="sec-main-heading">🍔 왜 일본인들은 12월이 되면 ‘마쿠도’로 달려갈까? — 겨울 한정판 4선 & 실전 주문판</h2>
       <p class="sec-main-sub">
         도쿄에서는 맥도날드를 ‘마쿠(マック)’라 부르지만, 오사카 사람들은 억양을 살려 <strong>‘마쿠도(マクド)’</strong>라고 부릅니다. 매년 12월에만 맛볼 수 있는 겨울 한정 메뉴 4가지의 탄생 이야기와, <strong>일본어를 몰라도 그대로 읽거나 들려주면 바로 주문되는 [한국어 뜻 + 한글 발음 + 음성 재생] 카드</strong>입니다.
       </p>
@@ -263,7 +263,7 @@ const decStories = [
           </div>
           <div class="mcd-body">
             <div class="mcd-titles">
-              <h4 class="mcd-ko">{item.nameKo}</h4>
+              <h3 class="mcd-ko">{item.nameKo}</h3>
               <div class="mcd-ja-row">
                 <span class="mcd-ja" lang="ja">{item.nameJa}</span>
                 <span class="mcd-pronounce">[{item.pronounce}]</span>
@@ -431,7 +431,7 @@ const decStories = [
   }
 
   .illum-desc {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: #334155;
     line-height: var(--lh-body);
   }
@@ -440,7 +440,7 @@ const decStories = [
     color: var(--color-vermilion-text);
     font-weight: var(--fw-bold);
     text-decoration: underline;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
   }
 
   /* 2. 연말연시 4대 테마 스토리 아티클 */
@@ -510,7 +510,7 @@ const decStories = [
 
   .ds-caption {
     padding: 10px 14px;
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     font-weight: var(--fw-regular);
     color: var(--text-sub);
     background: #FFFFFF;
@@ -590,7 +590,7 @@ const decStories = [
     border-left: 4px solid #D63B22;
     border-radius: 8px;
     padding: 12px 14px;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: #78350F;
     font-weight: var(--fw-regular);
     line-height: var(--lh-body);
@@ -809,7 +809,7 @@ const decStories = [
   }
 
   .mcd-desc {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: #334155;
     line-height: var(--lh-body);
   }
@@ -840,7 +840,7 @@ const decStories = [
     color: var(--text-sub);
   }
 
-  .btn-mcd-speak { font-size: var(--fs-xs); padding: 8px 14px; border-radius: 22px; }
+  .btn-mcd-speak { font-size: var(--fs-sm); padding: 8px 14px; border-radius: 22px; }
 
   .order-ko-meaning {
     font-size: var(--fs-sm);
@@ -875,7 +875,7 @@ const decStories = [
     gap: 10px;
     align-items: flex-start;
     justify-content: space-between;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     font-weight: var(--fw-regular);
     color: #334155;
   }

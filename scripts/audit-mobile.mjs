@@ -372,6 +372,7 @@ const AUDIT_PAGE_FN = `async () => {
   // 5. Visible text < 12px
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const checkedFontEls = new Set();
+  const visibleTextEls = [];
   let node;
   while ((node = walker.nextNode())) {
     if (!node.nodeValue || !node.nodeValue.trim()) continue;
@@ -380,12 +381,119 @@ const AUDIT_PAGE_FN = `async () => {
     checkedFontEls.add(el);
     if (el.closest('script, style, noscript, svg, [hidden], .sr-only')) continue;
     if (!isVisible(el)) continue;
+    visibleTextEls.push(el);
     const fs = parseFloat(getComputedStyle(el).fontSize);
     if (fs < 11.9) {
       issues.push({
         type: 'small-text',
         detail: describeEl(el) + ' fontSize=' + fs + 'px',
       });
+    }
+  }
+
+  // 5b. Long prose paragraphs in <main> must be >= 16px (prevents 13~14px mobile body regression)
+  for (const el of document.querySelectorAll('main p, main li, main blockquote')) {
+    if (!isVisible(el)) continue;
+    if (el.closest('figcaption, dialog, .dia-example-box, .d-pill-list')) continue;
+    if (el.classList.contains('card-menu') || el.classList.contains('stat-note')) continue;
+    const text = (el.textContent || '').trim().replace(/\\s+/g, ' ');
+    if (text.length < 60) continue;
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    if (fs < 15.9) {
+      issues.push({
+        type: 'small-body-prose',
+        detail: describeEl(el) + ' (' + text.length + '자) fontSize=' + fs + 'px < 16px',
+      });
+    }
+  }
+
+  // 5c. Heading hierarchy: exactly 1 visible <h1> and no skipped heading levels
+  const visibleHeadings = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')]
+    .filter((h) => isVisible(h) && !h.closest('dialog'))
+    .map((h) => parseInt(h.tagName[1], 10));
+  const h1Count = visibleHeadings.filter((lvl) => lvl === 1).length;
+  if (h1Count !== 1) {
+    issues.push({
+      type: 'invalid-h1-count',
+      detail: 'visible h1 count=' + h1Count + ' (expected 1)',
+    });
+  }
+  for (let i = 1; i < visibleHeadings.length; i++) {
+    if (visibleHeadings[i] - visibleHeadings[i - 1] > 1) {
+      issues.push({
+        type: 'heading-level-skip',
+        detail: 'h' + visibleHeadings[i - 1] + ' -> h' + visibleHeadings[i],
+      });
+      break;
+    }
+  }
+
+  // 5d. WCAG AA contrast check on solid backgrounds (skips gradient/photo overlays & aria-hidden)
+  const parseRGBA = (str) => {
+    const m = str && str.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?\\)/);
+    if (!m) return [0, 0, 0, 0];
+    return [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]];
+  };
+  const blend = (fg, bg) => {
+    const a = fg[3];
+    return [fg[0] * a + bg[0] * (1 - a), fg[1] * a + bg[1] * (1 - a), fg[2] * a + bg[2] * (1 - a), 1];
+  };
+  const getBg = (el) => {
+    const stack = [];
+    let cur = el;
+    while (cur && cur.nodeType === 1) {
+      const bg = parseRGBA(getComputedStyle(cur).backgroundColor);
+      if (bg[3] > 0) stack.push(bg);
+      if (bg[3] >= 1) break;
+      cur = cur.parentElement;
+    }
+    let out = [251, 248, 243, 1];
+    for (let i = stack.length - 1; i >= 0; i--) out = blend(stack[i], out);
+    return out;
+  };
+  const lum = (c) =>
+    [c[0], c[1], c[2]]
+      .map((v) => {
+        const s = v / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      })
+      .reduce((acc, v, i) => acc + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const contrastRatio = (c1, c2) => {
+    const l1 = lum(c1);
+    const l2 = lum(c2);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  };
+  const contrastReported = new Set();
+  for (const el of visibleTextEls) {
+    if (el.closest('[aria-hidden="true"]')) continue;
+    const rawText = (el.textContent || '').trim();
+    if (!/[A-Za-z0-9\\uAC00-\\uD7A3\\u3040-\\u30FF\\u4E00-\\u9FFF]/.test(rawText)) continue;
+    let overBgImage = false;
+    let cur = el;
+    while (cur && cur !== document.body) {
+      if (getComputedStyle(cur).backgroundImage !== 'none') {
+        overBgImage = true;
+        break;
+      }
+      cur = cur.parentElement;
+    }
+    if (overBgImage) continue;
+    const cs = getComputedStyle(el);
+    const fg = parseRGBA(cs.color);
+    const bg = getBg(el);
+    const ratio = contrastRatio(blend(fg, bg), bg);
+    const fs = parseFloat(cs.fontSize);
+    const fw = parseInt(cs.fontWeight, 10) || 400;
+    const min = fs >= 24 || (fs >= 18.66 && fw >= 700) ? 3.0 : 4.5;
+    if (ratio < min - 0.05) {
+      const key = describeEl(el);
+      if (!contrastReported.has(key)) {
+        contrastReported.add(key);
+        issues.push({
+          type: 'low-contrast',
+          detail: key + ' ratio=' + ratio.toFixed(2) + ' < ' + min,
+        });
+      }
     }
   }
 

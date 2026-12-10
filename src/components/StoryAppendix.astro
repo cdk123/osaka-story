@@ -15,7 +15,7 @@ const lastChapter = stories[stories.length - 1];
         <span class="ch-num-pill">별책부록</span>
         <span class="ch-period-pill">알면 아는 척하기 딱 좋은 비하인드</span>
       </div>
-      <h2 class="ch-title">놓치면 아쉬운 오사카 6대 알짜 미식·문화·거리 비화</h2>
+      <h1 class="ch-title">놓치면 아쉬운 오사카 6대 알짜 미식·문화·거리 비화</h1>
       <p class="ch-subtitle">회전초밥 발상지 · 제빵의 수도 간사이 · 에도 거리 온천 · 동서 국물 전쟁 · 도톤보리 커널 샌더스의 저주 · 상인 인사법</p>
     </div>
   </div>
@@ -30,7 +30,7 @@ const lastChapter = stories[stories.length - 1];
             </div>
           )}
           <span class="theme-num">STORY THEME 0{tIdx + 1}</span>
-          <h3 class="theme-title">{t.titleKo}</h3>
+          <h2 class="theme-title">{t.titleKo}</h2>
           <p class="theme-sub">{t.subtitle}</p>
           <p class="theme-body">{t.content}</p>
           {t.placeId && (
@@ -192,12 +192,13 @@ const lastChapter = stories[stories.length - 1];
   }
 
   .theme-sub {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: #785204;
+    line-height: var(--lh-ui);
   }
 
   .theme-body {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: #334155;
     line-height: var(--lh-body);
   }
@@ -213,7 +214,7 @@ const lastChapter = stories[stories.length - 1];
     background: #FFF5F5;
     border: 1px solid #FECACA;
     color: #B52812;
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     font-weight: var(--fw-bold);
   }
 

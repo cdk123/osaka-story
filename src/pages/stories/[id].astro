@@ -30,9 +30,15 @@ const featuredPlaces = chapter
 const prevCh = index > 0 ? stories[index - 1] : null;
 const nextCh = chapter && index < stories.length - 1 ? stories[index + 1] : null;
 const currentId = chapter ? chapter.id : 'special-appendix';
+const pageDescription = chapter
+  ? `${chapter.number}: ${chapter.title} — ${chapter.lead.slice(0, 130)}`
+  : '회전초밥 발상지·제빵의 수도 간사이·동서 국물 전쟁·도톤보리 커널 샌더스의 저주 등 오사카 6대 비화 별책부록';
 ---
 
-<Layout title={chapter ? `${chapter.number}: ${chapter.title} — 알면 맛있는 오사카` : '별책부록: 오사카 6대 비화 — 알면 맛있는 오사카'}>
+<Layout
+  title={chapter ? `${chapter.number}: ${chapter.title} — 알면 맛있는 오사카` : '별책부록: 오사카 6대 비화 — 알면 맛있는 오사카'}
+  description={pageDescription}
+>
   <div class="story-detail-view">
     <div class="story-top-nav">
       <a href="/stories/" class="back-stories-link">← 이야기 목록으로</a>
@@ -84,7 +90,7 @@ const currentId = chapter ? chapter.id : 'special-appendix';
               <span class="ch-num-pill">{chapter.number}</span>
               <span class="ch-period-pill">{chapter.period}</span>
             </div>
-            <h2 class="ch-title">{chapter.title}</h2>
+            <h1 class="ch-title">{chapter.title}</h1>
             <p class="ch-subtitle">{chapter.subtitle}</p>
           </div>
         </div>
@@ -103,10 +109,10 @@ const currentId = chapter ? chapter.id : 'special-appendix';
                 <div class="story-block">
                   <div class="story-text-col">
                     {subhead && (
-                      <h3 class="story-subhead">
+                      <h2 class="story-subhead">
                         <span class="subhead-num">0{pIdx + 1}</span>
                         <span>{subhead}</span>
-                      </h3>
+                      </h2>
                     )}
                     <p class="story-para">{p}</p>
                   </div>
@@ -126,7 +132,7 @@ const currentId = chapter ? chapter.id : 'special-appendix';
 
           {chapter.quote && (
             <blockquote class="ch-quote-box">
-              <span class="quote-mark">“</span>
+              <span class="quote-mark" aria-hidden="true">“</span>
               <p class="quote-text">{chapter.quote.text}</p>
               <cite class="quote-author">— {chapter.quote.author}</cite>
             </blockquote>
@@ -137,7 +143,7 @@ const currentId = chapter ? chapter.id : 'special-appendix';
               <div class="deck-header">
                 <div class="deck-title-group">
                   <span class="deck-badge">이야기 속 명소 {featuredPlaces.length}곳</span>
-                  <h4 class="deck-title">이 이야기의 주인공들을 실제로 만나러 가볼까요?</h4>
+                  <h2 class="deck-title">이 이야기의 주인공들을 실제로 만나러 가볼까요?</h2>
                 </div>
                 <span class="deck-hint">누르면 해당 가게 상세 페이지로 이동합니다</span>
               </div>
@@ -477,7 +483,7 @@ const currentId = chapter ? chapter.id : 'special-appendix';
 
   .figure-caption {
     padding: 9px 12px;
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     color: var(--text-sub);
     background: #FFFFFF;
     line-height: var(--lh-ui);
@@ -557,7 +563,7 @@ const currentId = chapter ? chapter.id : 'special-appendix';
   }
 
   .deck-hint {
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     color: var(--text-muted);
   }
 
@@ -648,7 +654,7 @@ const currentId = chapter ? chapter.id : 'special-appendix';
   }
 
   .jp-menu {
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     color: #334155;
     white-space: nowrap;
     overflow: hidden;

@@ -130,7 +130,7 @@ export const districts: CityDistrict[] = [
     highlights: ['츠텐카쿠 전망대 & 빌리켄 신상', '원조 쿠시카츠 거리', '아베노 하루카스 300 전망대', '시텐노지 1400년 사찰'],
     subwayStations: ['텐노지역', '에비스초역', '도부츠엔마에역'],
     description: '1912년 파리의 에펠탑을 모티브로 세워진 츠텐카쿠 탑과 서민들의 꼬치튀김(쿠시카츠)이 탄생한 레트로의 성지 신세카이, 그리고 건너편에 서일본 최고층(높이 300m · 일본 2위) 초현대 빌딩 아베노 하루카스가 극적인 시간 여행을 선사합니다.',
-    color: '#B8860B',
+    color: '#854D0E',
     image: '/images/city/district-tennoji.jpg',
     googleQuery: '新世界 通天閣 天王寺',
     jumpTab: 'spots',

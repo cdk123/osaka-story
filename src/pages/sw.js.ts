@@ -1,10 +1,9 @@
 import type { APIRoute } from 'astro';
-import { places } from '../data/places';
-import { stories } from '../data/stories';
 
 export const prerender = true;
 
 export const GET: APIRoute = () => {
+  const buildVersion = new Date().toISOString().replace(/[-:TZ.]/g, '').slice(0, 14);
   const precacheUrls = [
     '/manifest.webmanifest',
     '/favicon.svg',
@@ -14,22 +13,20 @@ export const GET: APIRoute = () => {
     '/',
     '/december/',
     '/stories/',
-    '/stories/special-appendix/',
-    ...stories.map((s) => `/stories/${s.id}/`),
     '/places/',
-    ...places.map((p) => `/places/${p.id}/`),
     '/survival/',
     '/picks/'
   ];
 
-  const swCode = `// PWA Service Worker for Osaka Story (Network-First for HTML, Stale-While-Revalidate for Assets)
-const CACHE_NAME = 'osaka-story-v11';
-const ASSETS_TO_CACHE = ${JSON.stringify(precacheUrls, null, 2)};
+  const swCode = `// PWA Service Worker for Osaka Story
+// - 핵심 셸(메인 탭·아이콘)만 경량 프리캐시하고, 상세 페이지는 방문 시 런타임 캐시
+const CACHE_NAME = 'osaka-story-${buildVersion}';
+const CORE_SHELL_URLS = ${JSON.stringify(precacheUrls, null, 2)};
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_SHELL_URLS))
   );
 });
 

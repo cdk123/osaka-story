@@ -7,6 +7,12 @@ import { img } from '../lib/images';
 ---
 
 <div class="survival-view">
+  <header class="survival-intro">
+    <span class="stamp-badge">大阪生存 · 초보 생존 가이드</span>
+    <h1 class="survival-main-title">오사카 공항·교통·예절 & 실전 사투리</h1>
+    <p class="survival-main-desc">처음 가는 오사카에서도 당황하지 않도록 입국 동선, 교통 카드, 노렌 해독, 식당 매너와 원어민 발음 사투리 10선을 한곳에 모았습니다.</p>
+  </header>
+
   <!-- 0. 12월·연말연시 여행자를 위한 전용 탭 안내 바로가기 바 (중복 제거) -->
   <section class="newyear-shortcut-bar">
     <div class="nys-left">
@@ -24,7 +30,7 @@ import { img } from '../lib/images';
   <section class="survival-section">
     <div class="sec-title-wrap">
       <span class="stamp-badge">공항 입국</span>
-      <h3 class="sec-title">간사이 공항에서 시내 들어가는 3대 방법</h3>
+      <h2 class="sec-title">간사이 공항에서 시내 들어가는 3대 방법</h2>
       <p class="sec-sub">숙소 위치와 일행 인원수에 맞춰 가장 편한 이동 수단을 선택하세요.</p>
     </div>
 
@@ -32,7 +38,7 @@ import { img } from '../lib/images';
       {airportRoutes.map((route) => (
         <div class="airport-card">
           <header class="air-header">
-            <h4 class="air-name">{route.nameKo}</h4>
+            <h3 class="air-name">{route.nameKo}</h3>
             <span class="air-dest">목적지: {route.targetDestination}</span>
           </header>
           <div class="air-meta">
@@ -59,14 +65,14 @@ import { img } from '../lib/images';
   <section class="survival-section">
     <div class="sec-title-wrap">
       <span class="stamp-badge">교통 백과</span>
-      <h3 class="sec-title">지하철 · 버스 · 택시 이용 꿀팁</h3>
+      <h2 class="sec-title">지하철 · 버스 · 택시 이용 꿀팁</h2>
       <p class="sec-sub">신용카드 컨택리스 탑승부터 일본 택시 자동문과 승차 정원 규칙까지</p>
     </div>
 
     <div class="transit-grid">
       {transitTips.map((cat) => (
         <div class="transit-card">
-          <h4 class="trans-cat-title">{cat.titleKo}</h4>
+          <h3 class="trans-cat-title">{cat.titleKo}</h3>
           <div class="trans-tips-list">
             {cat.tips.map((t) => (
               <div class={`trans-tip-item ${t.warning ? 'warning-item' : ''}`}>
@@ -86,7 +92,7 @@ import { img } from '../lib/images';
   <section class="survival-section">
     <div class="sec-title-wrap">
       <span class="stamp-badge">간판 해독</span>
-      <h3 class="sec-title">거리 표지판 & 식당 앞 노렌(暖簾) 해독법</h3>
+      <h2 class="sec-title">거리 표지판 & 식당 앞 노렌(暖簾) 해독법</h2>
       <p class="sec-sub">가게 앞 천 커튼이 걸려 있으면 영업 중! 헷갈리는 한자 간판을 한눈에 정리했습니다.</p>
     </div>
 
@@ -113,7 +119,7 @@ import { img } from '../lib/images';
   <section class="survival-section">
     <div class="sec-title-wrap">
       <span class="stamp-badge">현지 문화</span>
-      <h3 class="sec-title">오사카 식당 & 거리 예절 6계명</h3>
+      <h2 class="sec-title">오사카 식당 & 거리 예절 6계명</h2>
       <p class="sec-sub">도쿄와 달리 에스컬레이터는 ‘오른쪽 서기’! 현지인들에게 환영받는 여행자 매너</p>
     </div>
 
@@ -125,7 +131,7 @@ import { img } from '../lib/images';
             <span class="eti-num">0{rule.num}</span>
           </div>
           <div class="eti-body">
-            <h4 class="eti-title">{rule.titleKo}</h4>
+            <h3 class="eti-title">{rule.titleKo}</h3>
             {rule.ruleJa && <span class="eti-ja" lang="ja">{rule.ruleJa}</span>}
             <p class="eti-summary">{rule.summary}</p>
             <p class="eti-detail">{rule.detailedGuide}</p>
@@ -141,7 +147,7 @@ import { img } from '../lib/images';
   <section class="survival-section" id="dialect-section">
     <div class="sec-title-wrap">
       <span class="stamp-badge">오사카벤</span>
-      <h3 class="sec-title">실전 오사카 사투리 10선 & 원어민 발음 듣기</h3>
+      <h2 class="sec-title">실전 오사카 사투리 10선 & 원어민 발음 듣기</h2>
       <p class="sec-sub">
         ‘오오키니~’ 한마디에 식당 주인의 얼굴에 환한 미소가 번집니다. [🔊 발음 듣기]를 눌러 억양을 들어보세요!
       </p>
@@ -189,7 +195,7 @@ import { img } from '../lib/images';
   <section class="survival-section">
     <div class="sec-title-wrap">
       <span class="stamp-badge">명작의 무대</span>
-      <h3 class="sec-title">오사카가 배경인 영화 · 애니메이션 · 소설 4선</h3>
+      <h2 class="sec-title">오사카가 배경인 영화 · 애니메이션 · 소설 4선</h2>
       <p class="sec-sub">호젠지 요코초의 단팥죽 소설부터 코난의 오사카 사건부까지</p>
     </div>
 
@@ -202,7 +208,7 @@ import { img } from '../lib/images';
           </div>
           <div class="media-body-inner">
             <header class="media-header">
-              <h4 class="media-title">{work.titleKo}</h4>
+              <h3 class="media-title">{work.titleKo}</h3>
               <span class="media-orig">{work.titleJa} ({work.releaseYear})</span>
             </header>
             <div class="media-author">
@@ -232,7 +238,7 @@ import { img } from '../lib/images';
   <section class="survival-section">
     <div class="sec-title-wrap">
       <span class="stamp-badge">인생 사진</span>
-      <h3 class="sec-title">흔하지 않은 오사카 인생샷 포토존 5선</h3>
+      <h2 class="sec-title">흔하지 않은 오사카 인생샷 포토존 5선</h2>
       <p class="sec-sub">관광객 인파 없이 일행과 고즈넉한 추억을 남기는 감성 촬영지</p>
     </div>
 
@@ -244,7 +250,7 @@ import { img } from '../lib/images';
             <div class="photo-num-badge">SPOT 0{idx + 1}</div>
           </div>
           <div class="photo-body-inner">
-            <h4 class="photo-title">{spot.titleKo}</h4>
+            <h3 class="photo-title">{spot.titleKo}</h3>
             <div class="photo-meta">
               <span>📍 {spot.locationKo}</span>
               <span>⏰ 추천 시간: {spot.bestTime}</span>
@@ -272,6 +278,33 @@ import { img } from '../lib/images';
     flex-direction: column;
     gap: 28px;
     padding-bottom: 50px;
+  }
+
+  .survival-intro {
+    background: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--color-vermilion);
+    border-radius: 16px;
+    padding: clamp(18px, 2.5vw, 26px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .survival-main-title {
+    font-family: var(--font-serif);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-heading);
+    color: #0F172A;
+    line-height: var(--lh-tight);
+  }
+
+  .survival-main-desc {
+    font-size: var(--fs-base);
+    color: var(--text-sub);
+    line-height: var(--lh-body);
   }
 
   /* 12월·연말연시 전용 탭 바로가기 바 */
@@ -309,9 +342,9 @@ import { img } from '../lib/images';
   }
 
   .nys-text {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: #E2E8F0;
-    line-height: var(--lh-ui);
+    line-height: var(--lh-body);
   }
 
   .btn-nys-go { align-self: flex-start; flex-shrink: 0; white-space: nowrap; }
@@ -322,7 +355,7 @@ import { img } from '../lib/images';
     }
   }
 
-  .btn-survival-place-jump { margin-top: auto; align-self: flex-start; font-size: var(--fs-xs); padding: 8px 14px; }
+  .btn-survival-place-jump { margin-top: auto; align-self: flex-start; font-size: var(--fs-sm); padding: 8px 14px; }
 
   .survival-section {
     display: flex;
@@ -346,16 +379,14 @@ import { img } from '../lib/images';
   }
 
   .sec-sub {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: var(--text-muted);
+    line-height: var(--lh-ui);
   }
 
   @media (min-width: 768px) {
     .sec-title {
       font-size: var(--fs-xl);
-    }
-    .sec-sub {
-      font-size: var(--fs-base);
     }
   }
 
@@ -420,7 +451,7 @@ import { img } from '../lib/images';
     display: flex;
     flex-direction: column;
     gap: 4px;
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     color: var(--text-sub);
     background: #F8FAFC;
     padding: 8px 10px;
@@ -429,20 +460,21 @@ import { img } from '../lib/images';
 
   .air-features {
     list-style: square inside;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: #334155;
-    line-height: var(--lh-ui);
+    line-height: var(--lh-body);
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
   }
 
   .air-recommend {
     background: #FFFBEB;
     border-left: 3px solid #F59E0B;
-    padding: 6px 10px;
-    font-size: var(--fs-sm);
+    padding: 8px 12px;
+    font-size: var(--fs-base);
     color: #78350F;
+    line-height: var(--lh-ui);
     margin-top: auto;
   }
 
@@ -505,7 +537,7 @@ import { img } from '../lib/images';
   }
 
   .tip-t {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: #0F172A;
   }
 
@@ -514,9 +546,9 @@ import { img } from '../lib/images';
   }
 
   .tip-d {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: var(--text-sub);
-    line-height: var(--lh-ui);
+    line-height: var(--lh-body);
   }
 
   /* 표지판 그리드 */
@@ -589,9 +621,9 @@ import { img } from '../lib/images';
   }
 
   .sign-usage {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: var(--text-sub);
-    line-height: var(--lh-ui);
+    line-height: var(--lh-body);
   }
 
   /* 식당 예절 그리드 */
@@ -654,15 +686,15 @@ import { img } from '../lib/images';
   }
 
   .eti-summary {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     font-weight: var(--fw-regular);
     color: var(--color-vermilion-text);
   }
 
   .eti-detail {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: var(--text-sub);
-    line-height: var(--lh-ui);
+    line-height: var(--lh-body);
   }
 
   /* 사투리 10선 그리드 */
@@ -704,7 +736,7 @@ import { img } from '../lib/images';
     border-radius: 4px;
   }
 
-  .btn-speak-dialect { font-size: var(--fs-xs); padding: 8px 14px; border-radius: 22px; }
+  .btn-speak-dialect { font-size: var(--fs-sm); padding: 8px 14px; border-radius: 22px; }
 
   .dia-phrase-group {
     display: flex;
@@ -739,9 +771,9 @@ import { img } from '../lib/images';
   }
 
   .dia-origin {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: var(--text-sub);
-    line-height: var(--lh-ui);
+    line-height: var(--lh-body);
   }
 
   .dia-example-box {
@@ -749,7 +781,7 @@ import { img } from '../lib/images';
     border: 1px dashed #CBD5E1;
     border-radius: 8px;
     padding: 8px 10px;
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -860,19 +892,19 @@ import { img } from '../lib/images';
   }
 
   .media-desc {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: #334155;
-    line-height: var(--lh-ui);
+    line-height: var(--lh-body);
   }
 
   .media-quote {
     background: #FFFDF9;
     border-left: 3px solid var(--color-wood-dark);
-    padding: 8px 12px;
+    padding: 10px 12px;
     font-family: var(--font-sans);
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: #78350F;
-    line-height: var(--lh-ui);
+    line-height: var(--lh-body);
     margin-top: auto;
   }
 
@@ -929,14 +961,14 @@ import { img } from '../lib/images';
     display: flex;
     flex-direction: column;
     gap: 2px;
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     color: var(--text-muted);
   }
 
   .photo-scene {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     color: #334155;
-    line-height: var(--lh-ui);
+    line-height: var(--lh-body);
   }
 
   .photo-tip-box {
@@ -944,7 +976,7 @@ import { img } from '../lib/images';
     border: 1px solid #BBF7D0;
     border-radius: 6px;
     padding: 8px 10px;
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     color: #166534;
     line-height: var(--lh-ui);
     margin-top: auto;
