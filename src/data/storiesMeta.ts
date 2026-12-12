@@ -123,7 +123,7 @@ export const chapterMeta: Record<string, StoryChapterMeta> = {
       '인스턴트 라면·자동개찰구·캡슐호텔·회전초밥 — 인류의 일상을 바꾼 오사카 발명품'
     ],
     paraPhotos: [
-      { img: '/images/city/hero-osaka.jpg', caption: '1612년 야스이 도톤이 사재로 개척한 인공 운하 도톤보리와 300m 트랙을 질주하는 글리코 러닝맨' },
+      { img: '/images/city/district-minami.jpg', caption: '1612년 야스이 도톤이 사재로 개척한 인공 운하 도톤보리와 300m 트랙을 질주하는 글리코 러닝맨' },
       { img: '/images/places/hozenji-bunraku.jpg', caption: '전전부터 이어진 물뿌리기 풍습과 1945년 대공습 생존 신화를 품고 초록 이끼 갑옷을 입은 미즈카케 후도손' },
       { img: '/images/places/tsutenkaku-billiken.jpg', caption: '1912년 1대 창건 후 1956년 시민 모금으로 부활한 2대 츠텐카쿠와 발바닥을 간지럽히면 소원을 들어주는 빌리켄' },
       { img: '/images/places/cupnoodles-museum-ikeda.jpg', caption: '1958년 오사카 이케다시의 작은 뒷마당 오두막에서 인류 최초의 인스턴트 라면을 발명한 컵누들 뮤지엄 오사카 이케다' }
@@ -139,7 +139,7 @@ export const chapterMeta: Record<string, StoryChapterMeta> = {
       '오사카 목욕탕(센토) 욕조의 비밀과 목욕 후 허리에 손을 얹고 마시는 병우유'
     ],
     paraPhotos: [
-      { img: '/images/places/wad-cafe.jpg', caption: '“다실 안에서는 장군도 상인도 평등하다” — 오사카 사카이 상인 센노 리큐가 완성한 와비사비 다도의 정신' },
+      { img: '/images/city/story-rikyu-tea.jpg', caption: '“다실 안에서는 장군도 상인도 평등하다” — 오사카 사카이 상인 센노 리큐가 완성한 와비사비 다도의 정신' },
       { img: '/images/places/nakanoshima-culture.jpg', caption: '주식 중개인 이와모토 에이노스케가 전 재산을 오사카 시민에게 기부해 세운 1918년 나카노시마 중앙공회당과 안도 다다오 건축' },
       { img: '/images/places/hozenji-bunraku.jpg', caption: '1684년 도톤보리에서 시작되어 유네스코 인류무형문화유산으로 등재된 3인 조종 인형극 분라쿠와 호젠지 골목' },
       { img: '/images/places/soraniwa-onsen.jpg', caption: '이웃과 걸터앉아 담소를 나누던 오사카 목욕탕 문화와 목욕 후 마시는 얼음장 같은 유리병 우유' }
