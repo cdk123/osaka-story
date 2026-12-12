@@ -2,8 +2,12 @@
 node_modules/
 dist/
 .astro/
+.wrangler/
 
 # Environment & Cache
+.env
+.env.*
+!.env.example
 .DS_Store
 *.log
 npm-debug.log*

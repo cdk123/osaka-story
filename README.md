@@ -14,6 +14,11 @@ updated: "2026-12-12"
 - **디자인 시스템**: [DESIGN.md](DESIGN.md) (`src/styles/app.css`)
 - **데이터 · Zod 스키마**: `src/data/` (`schemas.ts` 외 정본 데이터 모듈)
 - **초기 기획 원문**: [CHAT_HISTORY_FULL.md](CHAT_HISTORY_FULL.md)
+- **글로벌 확장 계획서 (보류)**: [docs/GLOBAL_EXPANSION_PLAN.md](docs/GLOBAL_EXPANSION_PLAN.md)
+
+## 사전 요구 환경
+- **Node.js**: `>= 24.0.0` (`package.json` `engines` 기준)
+- **Google Chrome**: `npm run audit:mobile` 실행 시 필요 (`CHROME_PATH`로 경로 지정 가능)
 
 ## 실행 및 검증
 
