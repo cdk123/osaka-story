@@ -23,14 +23,10 @@ export function getPicks(): string[] {
   }
 }
 
-export function syncPicksUI(picks = getPicks()) {
+function syncPicksUI(picks = getPicks()) {
   const count = String(picks.length);
   document.querySelectorAll('[data-picks-count]').forEach((el) => {
     el.textContent = count;
-    if (el.hasAttribute('data-hide-zero')) {
-      if (picks.length === 0) el.setAttribute('hidden', 'true');
-      else el.removeAttribute('hidden');
-    }
   });
 
   const set = new Set(picks);
@@ -39,6 +35,8 @@ export function syncPicksUI(picks = getPicks()) {
     const picked = set.has(id);
     btn.classList.toggle('picked', picked);
     btn.setAttribute('aria-pressed', picked ? 'true' : 'false');
+    const txt = btn.querySelector('.pick-txt');
+    if (txt) txt.textContent = picked ? '찜 완료' : '찜하기';
   });
 }
 
@@ -54,7 +52,7 @@ export function setPicks(ids: string[]): string[] {
   return clean;
 }
 
-export function togglePick(placeId: string): boolean {
+function togglePick(placeId: string): boolean {
   const current = getPicks();
   const idx = current.indexOf(placeId);
   let added = false;

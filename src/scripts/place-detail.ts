@@ -26,9 +26,43 @@ export function initPlaceDetail() {
       if (scrollArea) scrollArea.scrollTop = 0;
     }
 
+    const orderBtns = dialog.querySelectorAll<HTMLButtonElement>('[data-order-item]');
+
+    function resetOrderSelections() {
+      orderBtns.forEach((btn) => {
+        btn.classList.remove('selected');
+        btn.setAttribute('aria-pressed', 'false');
+        const badge = btn.querySelector('.sig-hand');
+        if (badge) badge.textContent = '선택';
+      });
+    }
+
     openBtn.addEventListener('click', () => {
       selectTab('taxi');
+      resetOrderSelections();
       dialog.showModal();
+    });
+
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) {
+        dialog.close();
+      }
+    });
+
+    dialog.addEventListener('close', () => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    });
+
+    orderBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = !btn.classList.contains('selected');
+        btn.classList.toggle('selected', next);
+        btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        const badge = btn.querySelector('.sig-hand');
+        if (badge) badge.textContent = next ? '✓ 선택됨' : '선택';
+      });
     });
 
     tabBtns.forEach((btn) => {
@@ -44,6 +78,9 @@ export function initPlaceDetail() {
     const text = btn.getAttribute('data-copy') || '';
     if (!text) return;
     try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard API unavailable');
+      }
       await navigator.clipboard.writeText(text);
       toast('일본어 주소와 상호가 복사되었습니다!');
     } catch (err) {

@@ -8,7 +8,7 @@ import { img } from '../lib/images';
 
 <div class="survival-view">
   <header class="survival-intro">
-    <span class="stamp-badge">大阪生存 · 초보 생존 가이드</span>
+    <span class="stamp-badge"><span><span lang="ja">大阪生存</span> · 초보 생존 가이드</span></span>
     <h1 class="survival-main-title">오사카 공항·교통·예절 & 실전 사투리</h1>
     <p class="survival-main-desc">처음 가는 오사카에서도 당황하지 않도록 입국 동선, 교통 카드, 2026.11 면세 리펀드·현금·라커·비상연락처, 노렌 해독, 식당 매너와 원어민 발음 사투리 10선을 한곳에 모았습니다.</p>
   </header>
@@ -22,7 +22,7 @@ import { img } from '../lib/images';
       </p>
     </div>
     <a href="/december/" class="btn btn--primary btn-nys-go">
-       12월·연말연시 특집 보러가기 →
+      12월·연말연시 특집 보러가기 →
     </a>
   </section>
 
@@ -154,16 +154,17 @@ import { img } from '../lib/images';
 
     <div class="dialects-grid">
       {dialects.map((d) => (
-        <div class="dialect-card" data-speech-text={d.phraseJa}>
+        <div class="dialect-card">
           <div class="dia-header">
             <span class="dia-tag">{d.tag}</span>
             <button
               type="button"
               class="btn btn--secondary btn-speak-dialect"
               data-speak={d.phraseJa}
+              aria-pressed="false"
               aria-label={`${d.phraseJa} 일본어 발음 듣기`}
             >
-               발음 듣기
+              발음 듣기
             </button>
           </div>
 
@@ -222,7 +223,7 @@ import { img } from '../lib/images';
             </blockquote>
             {work.placeId && (
               <a href={`/places/${work.placeId}/`} class="btn btn--ghost btn-survival-place-jump">
-                 {work.placeLabel || '배경 명소·가게 상세 보기 →'}
+                {work.placeLabel || '배경 명소·가게 상세 보기 →'}
               </a>
             )}
           </div>
@@ -261,7 +262,7 @@ import { img } from '../lib/images';
             </div>
             {spot.placeId && (
               <a href={`/places/${spot.placeId}/`} class="btn btn--ghost btn-survival-place-jump">
-                 {spot.placeLabel || '이 명소 상세 카드 보기 →'}
+                {spot.placeLabel || '이 명소 상세 카드 보기 →'}
               </a>
             )}
           </div>

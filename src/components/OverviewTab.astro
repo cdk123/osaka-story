@@ -33,7 +33,7 @@ const spotCount = places.length - foodCount;
         class="hero-banner-img"
       />
       <div class="hero-banner-overlay">
-        <span class="stamp-badge hero-stamp">浪華百科 · 오사카 도시 백과</span>
+        <span class="stamp-badge hero-stamp"><span><span lang="ja">浪華百科</span> · 오사카 도시 백과</span></span>
         <h1 class="hero-title">부산보다 1/3로 압축된 ‘천하의 부엌’</h1>
         <p class="hero-lead">
           산이 많은 부산과 달리 평지에 촘촘히 모여 있어, 지하철 10~20분이면 오사카의 핵심 맛집과 천년 골목 어디든 닿습니다.
@@ -165,7 +165,7 @@ const spotCount = places.length - foodCount;
 
   <div class="seigaiha-divider"></div>
 
-  <!-- 6대 구역 인터랙티브 가이드 (실사 사진 + 구역별 맛집 바로가기 연동) -->
+  <!-- 8대 구역 인터랙티브 가이드 (실사 사진 + 구역별 맛집 바로가기 연동) -->
   <section class="districts-section">
     <div class="section-title-wrap">
       <span class="section-badge">구역별 완벽 가이드</span>
@@ -275,7 +275,7 @@ const spotCount = places.length - foodCount;
               </div>
               {m.placeId && (
                 <a href={`/places/${m.placeId}/`} class="btn btn--ghost btn-teaser-place">
-                   {m.placeLabel || '관련 매장 상세 보기 →'}
+                  {m.placeLabel || '관련 매장 상세 보기 →'}
                 </a>
               )}
             </div>
@@ -317,7 +317,7 @@ const spotCount = places.length - foodCount;
             </div>
             {item.placeId && (
               <a href={`/places/${item.placeId}/`} class="btn btn--ghost btn-teaser-place">
-                 {item.placeLabel || '관련 노포·명점 보기 →'}
+                {item.placeLabel || '관련 노포·명점 보기 →'}
               </a>
             )}
           </div>

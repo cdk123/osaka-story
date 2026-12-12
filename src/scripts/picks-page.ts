@@ -47,7 +47,12 @@ export function initPicksPage() {
   }
 
   function renderPicksView() {
-    const myPicks = sanitize(getPicks());
+    const rawPicks = getPicks();
+    const myPicks = sanitize(rawPicks);
+    if (rawPicks.length !== myPicks.length) {
+      setPicks(myPicks);
+      return;
+    }
     const totalNum = document.getElementById('picks-total-num');
     if (totalNum) totalNum.textContent = String(myPicks.length);
 
@@ -171,6 +176,7 @@ export function initPicksPage() {
       }
       if (confirmTitle) confirmTitle.textContent = title;
       if (confirmMsg) confirmMsg.textContent = msg;
+      confirmDialog.returnValue = '';
       confirmDialog.addEventListener(
         'close',
         () => {
@@ -182,11 +188,20 @@ export function initPicksPage() {
     });
   }
 
+  confirmDialog?.addEventListener('click', (e) => {
+    if (e.target === confirmDialog) {
+      confirmDialog.close('cancel');
+    }
+  });
+
   const clearAllBtn = document.getElementById('btn-clear-all-picks');
   if (clearAllBtn) {
     clearAllBtn.addEventListener('click', async () => {
       const myPicks = sanitize(getPicks());
-      if (myPicks.length === 0) return;
+      if (myPicks.length === 0) {
+        toast('이미 찜 목록이 비어 있습니다.');
+        return;
+      }
       if (await askConfirm('찜 목록 비우기', '찜한 모든 장소를 삭제하시겠습니까?')) {
         setPicks([]);
         toast('찜 목록을 비웠습니다.');

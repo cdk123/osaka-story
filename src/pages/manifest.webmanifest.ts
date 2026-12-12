@@ -10,8 +10,8 @@ export const GET: APIRoute = () => {
     description: `친구처럼 들려주는 오사카 음식·역사·골목 이야기 및 엄선 ${places.length}곳 맛집·명소 스마트 가이드`,
     start_url: '/?source=pwa',
     display: 'standalone',
-    background_color: '#FBF8F3',
-    theme_color: '#1E293B',
+    background_color: '#F4F1EA',
+    theme_color: '#161514',
     orientation: 'portrait-primary',
     icons: [
       {

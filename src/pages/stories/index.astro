@@ -13,7 +13,7 @@ import { img } from '../../lib/images';
   <div class="stories-index-view">
     <section class="stories-intro-bar">
       <div class="intro-left">
-        <span class="stamp-badge">大阪物語 · 스토리 매거진</span>
+        <span class="stamp-badge"><span><span lang="ja">大阪物語</span> · 스토리 매거진</span></span>
         <h1 class="intro-title">스토리를 먼저 읽고 찾아가는 오사카 400년 미식·역사·문화·발명 이야기</h1>
         <p class="intro-desc">
           단순한 맛집 나열을 넘어, 오사카의 음식과 길거리 동상·인스턴트 라면 발명·다도와 건축·인형극이 어떻게 탄생했는지 이야기와 사진으로 먼저 만나보세요.
@@ -31,7 +31,7 @@ import { img } from '../../lib/images';
           <a href={`/stories/${ch.id}/`} class="chapter-index-card">
             <div class="ci-media">
               <Image src={img(meta?.heroImg || '/images/city/hero-osaka.jpg')} alt={ch.title} widths={[400, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" format="webp" loading="lazy" class="ci-img" />
-              <span class="ci-num-pill">{idx === 0 ? '序 프롤로그' : ch.number}</span>
+              <span class="ci-num-pill">{idx === 0 ? <><span lang="ja">序</span> 프롤로그</> : ch.number}</span>
             </div>
             <div class="ci-body">
               <span class="ci-period">{ch.period}</span>
@@ -46,7 +46,7 @@ import { img } from '../../lib/images';
       <a href="/stories/special-appendix/" class="chapter-index-card appendix-card">
         <div class="ci-media">
           <Image src={img('/images/places/soraniwa-onsen.jpg')} alt="별책부록 오사카 6대 비화" widths={[400, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" format="webp" loading="lazy" class="ci-img" />
-          <span class="ci-num-pill">別冊 별책부록</span>
+          <span class="ci-num-pill"><span lang="ja">別冊</span> 별책부록</span>
         </div>
         <div class="ci-body">
           <span class="ci-period">알면 아는 척하기 딱 좋은 비하인드</span>

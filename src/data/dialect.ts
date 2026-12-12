@@ -15,9 +15,9 @@ export const dialects: DialectItem[] = [
   {
     id: 'mecha-umai',
     phraseJa: 'めっちゃ うまい！',
-    phraseKana: '멧챠 우마이',
+    phraseKana: 'めっちゃ うまい',
     pronounceKo: '메차 우마이! (또는 혼마 우마이!)',
-    meaningKo: '진짜 완전 미쳤다! 엄청 맛있어요!',
+    meaningKo: '진짜 엄청 맛있어요! 최고예요!',
     originKo: '오사카 방언 ‘멧챠(엄청, 매우)’가 젊은 층을 통해 일본 전국 표준 유행어로 번져나간 대표 사례입니다. 음식이 감동적일 때 요리사에게 최고의 찬사입니다.',
     exampleJa: 'これ、めっちゃうまいわ！',
     exampleKo: '와규 한 입 넣고 감탄하며: “와, 이거 진짜 메차 우마이와~”',
@@ -26,7 +26,7 @@ export const dialects: DialectItem[] = [
   {
     id: 'okawari-ikemasuka',
     phraseJa: 'おかわり いけますか？',
-    phraseKana: '오카와리 이케마스카',
+    phraseKana: 'おかわり いけますか',
     pronounceKo: '오카와리 이케마스카?',
     meaningKo: '리필(추가) 가능한가요?',
     originKo: '도쿄 표준어의 딱딱한 ‘데키마스카(できますか·가능합니까)’ 대신 친근하게 ‘이케마스카(行けますか·갈 수 있습니까/되나요)’를 쓰는 오사카 특유의 리듬감 넘치는 화법입니다.',
@@ -59,7 +59,7 @@ export const dialects: DialectItem[] = [
   {
     id: 'kawaiiyan',
     phraseJa: 'めっちゃ可愛いやん！',
-    phraseKana: '멧챠 카와이이얀',
+    phraseKana: 'めっちゃ かわいいやん',
     pronounceKo: '메차 카와이이얀~',
     meaningKo: '어머, 이거 진짜 귀엽잖아!',
     originKo: '문장 끝에 ‘~잖아 / ~네’의 뉘앙스를 담는 오사카 사투리 ‘~얀(やん)’의 마법입니다. 말을 부드럽고 다정하게 만들어줍니다.',
@@ -81,7 +81,7 @@ export const dialects: DialectItem[] = [
   {
     id: 'nandeyanen',
     phraseJa: 'なんでやねん！',
-    phraseKana: '난데야넨',
+    phraseKana: 'なんでやねん',
     pronounceKo: '난데야넨!',
     meaningKo: '대체 왜 그러는데?! 말도 안 돼! (어이없음/태클)',
     originKo: '일본 코미디 만자이(만담)에서 바보짓을 하는 보케(Boke)의 머리를 가볍게 치며 날리는 태클(츳코미)의 1위 대사입니다. 친한 사이에 유쾌한 반박으로 쓰입니다.',
@@ -92,7 +92,7 @@ export const dialects: DialectItem[] = [
   {
     id: 'akan',
     phraseJa: 'あかん！ (これ、あかんわ〜)',
-    phraseKana: '아칸 (코레 아칸와)',
+    phraseKana: 'あかん（これ、あかんわ）',
     pronounceKo: '아칸! / 코레 아칸와~',
     meaningKo: '안 돼! 큰일 났다! (음식 앞에서는: 너무 맛있어서 반칙이다!)',
     originKo: '‘라치(埒)가 안 뚫린다(진도가 안 나간다)’에서 나온 부정어이지만, 맛있는 음식을 먹을 때는 “너무 맛있어서 기절하겠다, 반칙이다”라는 극찬의 역설로 쓰입니다.',
@@ -103,10 +103,10 @@ export const dialects: DialectItem[] = [
   {
     id: 'honma-shirankedo',
     phraseJa: 'ほんま？ 知らんけど。',
-    phraseKana: '혼마? 시란케도',
+    phraseKana: 'ほんま？ しらんけど',
     pronounceKo: '혼마?! ...시란케도~',
     meaningKo: '진짜로?! ...근데 확실하진 않아, 아님 말고~',
-    originKo: '열정적으로 길고 긴 썰을 늘어놓은 뒤 마지막에 쓱 덧붙이는 오사카인 특유의 책임 회피형(?) 해학입니다. 말을 유쾌하게 마무리하는 만능 추임새입니다.',
+    originKo: '열정적으로 긴 이야기를 늘어놓은 뒤 마지막에 쓱 덧붙이는, 책임을 살짝 비켜 가는 오사카 특유의 유쾌한 해학입니다. 대화를 가볍게 마무리하는 만능 추임새로 쓰입니다.',
     exampleJa: 'あそこの店が日本一らしいで。知らんけど。',
     exampleKo: '“저 집이 일본에서 제일 맛있대. ...시란케도(확실하진 않지만)!”',
     tag: '대화'

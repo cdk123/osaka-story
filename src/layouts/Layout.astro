@@ -109,7 +109,9 @@ const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
             .then((reg) => {
               reg.update();
             })
-            .catch(() => {});
+            .catch((err) => {
+              console.warn('[sw] Service worker registration failed:', err);
+            });
         });
       }
     </script>

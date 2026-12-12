@@ -56,7 +56,7 @@ const pageDescription = chapter
               class={`chapter-tab-btn ${active ? 'active' : ''}`}
               aria-current={active ? 'page' : undefined}
             >
-              <span class="tab-idx">{idx === 0 ? '序' : `${idx}장`}</span>
+              <span class="tab-idx">{idx === 0 ? <span lang="ja">序</span> : `${idx}장`}</span>
               <span class="tab-label">{m ? m.shortTab.split(' · ')[1] : ch.number}</span>
             </a>
           );
@@ -66,7 +66,7 @@ const pageDescription = chapter
           class={`chapter-tab-btn ${currentId === 'special-appendix' ? 'active' : ''}`}
           aria-current={currentId === 'special-appendix' ? 'page' : undefined}
         >
-          <span class="tab-idx">別冊</span>
+          <span class="tab-idx" lang="ja">別冊</span>
           <span class="tab-label">6대 알짜 비화</span>
         </a>
       </div>

@@ -1,6 +1,6 @@
 import { toast } from './toast';
 
-export interface SharePayload {
+interface SharePayload {
   title: string;
   text: string;
   url: string;

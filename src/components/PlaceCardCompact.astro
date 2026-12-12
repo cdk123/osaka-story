@@ -5,19 +5,15 @@ import { img } from '../lib/images';
 
 interface Props {
   place: Place;
-  sectionId?: string;
 }
 
-const { place, sectionId = place.category } = Astro.props;
+const { place } = Astro.props;
 ---
 
 <article
   class="place-card-compact"
   id={`card-${place.id}`}
-  data-place-id={place.id}
   data-area={place.area}
-  data-category={place.category}
-  data-section={sectionId}
   data-companions={place.companions.join(',')}
 >
   <a href={`/places/${place.id}/`} class="card-link">

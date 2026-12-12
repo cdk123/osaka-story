@@ -1,11 +1,5 @@
 ---
-import type { Place } from '../data/types';
-
-interface FingerItem {
-  nameJa: string;
-  nameKo: string;
-  price?: string;
-}
+import type { FingerOrderItem, Place } from '../data/types';
 
 interface Props {
   place: Place;
@@ -13,7 +7,7 @@ interface Props {
   fullNameJa: string;
   telHref: string | null;
   copyPayload: string;
-  fingerItems: FingerItem[];
+  fingerItems: FingerOrderItem[];
 }
 
 const { place, fullNameKo, fullNameJa, telHref, copyPayload, fingerItems } = Astro.props;
@@ -25,13 +19,13 @@ const { place, fullNameKo, fullNameJa, telHref, copyPayload, fingerItems } = Ast
     <header class="modal-header">
       <div class="modal-tabs" role="tablist">
         <button type="button" class="m-tab-btn active" role="tab" aria-selected="true" data-modal-tab="taxi">
-           택시 기사님
+          택시 기사님
         </button>
         <button type="button" class="m-tab-btn" role="tab" aria-selected="false" data-modal-tab="entrance">
-           식당 입구·좌석
+          입장·좌석
         </button>
         <button type="button" class="m-tab-btn" role="tab" aria-selected="false" data-modal-tab="order">
-           손가락 주문
+          손가락 주문
         </button>
       </div>
       <form method="dialog">
@@ -69,16 +63,15 @@ const { place, fullNameKo, fullNameJa, telHref, copyPayload, fingerItems } = Ast
             <span class="addr-sub-ko">{place.openHours || '-'}</span>
           </div>
           <button type="button" id="btn-copy-address" class="btn-copy-addr" data-copy={copyPayload}>
-             일본어 주소 & 상호 복사
+            일본어 주소 & 상호 복사
           </button>
         </div>
 
         <div class="driver-note-box">
           <p class="driver-note-text" lang="ja">
             {place.taxiNote || '近くの大きな通りでおろしていただいても大丈夫です。'}
-            <br />
-            <span class="korean-sub">골목 진입이 어려우면 근처 큰길가에서 내려주셔도 됩니다.</span>
           </p>
+          <p class="korean-sub">골목 진입이 어려우면 근처 큰길가에서 내려주셔도 됩니다.</p>
         </div>
 
         <div class="taxi-family-warning">
@@ -104,7 +97,7 @@ const { place, fullNameKo, fullNameJa, telHref, copyPayload, fingerItems } = Ast
           <p class="phrase-pronounce">세키가 와카레테모 다이죠-부데스.</p>
           <p class="phrase-meaning">자리가 서로 나뉘어 앉아도 괜찮습니다!</p>
           <div class="cheat-explain">
-             다인원 한 테이블은 대기가 길지만, 따로 앉아도 괜찮다고 보여주면 5분 만에 입장하는 경우가 많습니다!
+            다인원 한 테이블은 대기가 길지만, 따로 앉아도 괜찮다고 보여주면 5분 만에 입장하는 경우가 많습니다!
           </div>
         </div>
 
@@ -132,13 +125,13 @@ const { place, fullNameKo, fullNameJa, telHref, copyPayload, fingerItems } = Ast
 
         <div class="signature-order-list">
           {fingerItems.map((item) => (
-            <div class="signature-item">
-              <div class="sig-text-wrap">
-                <div class="sig-ja" lang="ja">{item.nameJa}</div>
-                <div class="sig-ko">{item.nameKo}</div>
-              </div>
+            <button type="button" class="signature-item" data-order-item aria-pressed="false">
+              <span class="sig-text-wrap">
+                <span class="sig-ja" lang="ja">{item.nameJa}</span>
+                <span class="sig-ko">{item.nameKo}</span>
+              </span>
               <span class="sig-hand">선택</span>
-            </div>
+            </button>
           ))}
         </div>
 

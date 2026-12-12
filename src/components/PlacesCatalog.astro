@@ -23,7 +23,7 @@ const spotCount = allSections.filter((s) => s.group === 'spot').reduce((sum, s) 
   <!-- 1. 상단 안내 배너 -->
   <section class="catalog-intro">
     <div class="intro-top-row">
-      <span class="stamp-badge">大阪百選 · 엄선 {places.length}선</span>
+      <span class="stamp-badge"><span><span lang="ja">大阪百選</span> · 엄선 {places.length}선</span></span>
       <span class="intro-sub-pill">미식·다실 {foodCount}곳 + 명소·쇼핑·장인 {spotCount}곳</span>
     </div>
     <h1 class="catalog-title">오사카 맛집·명소 통합 도감</h1>
@@ -60,7 +60,7 @@ const spotCount = allSections.filter((s) => s.group === 'spot').reduce((sum, s) 
         <input
           type="search"
           id="catalog-search-input"
-          placeholder="가게명, 일본어 상호, 대표 메뉴 검색..."
+          placeholder="가게명·일본어 상호·메뉴 검색"
           class="search-input"
           autocomplete="off"
         />
@@ -92,7 +92,7 @@ const spotCount = allSections.filter((s) => s.group === 'spot').reduce((sum, s) 
         </select>
 
         <button type="button" id="btn-reset-filters" class="btn btn--ghost btn-reset-filters" title="필터 초기화">
-           초기화 (<span id="matching-count">{places.length}</span>곳)
+          <span>초기화 (<span id="matching-count">{places.length}</span>곳)</span>
         </button>
       </div>
     </div>
@@ -121,7 +121,7 @@ const spotCount = allSections.filter((s) => s.group === 'spot').reduce((sum, s) 
               <div class="cat-tip-bar">{sec.tip}</div>
               <div class="cat-story-action">
                 <a href={`/stories/${sec.storyChapterId}/`} class="btn btn--secondary btn-open-story-chapter">
-                   관련 역사·배경 이야기 읽기 →
+                  관련 역사·배경 이야기 읽기 →
                 </a>
               </div>
             </div>
@@ -135,7 +135,7 @@ const spotCount = allSections.filter((s) => s.group === 'spot').reduce((sum, s) 
 
         <div class="places-grid">
           {sec.items.map((place) => (
-            <PlaceCardCompact place={place} sectionId={sec.id} />
+            <PlaceCardCompact place={place} />
           ))}
         </div>
       </section>
@@ -145,7 +145,7 @@ const spotCount = allSections.filter((s) => s.group === 'spot').reduce((sum, s) 
       <h2 class="no-res-title">조건에 맞는 장소를 찾지 못했습니다.</h2>
       <p class="no-res-desc">검색어를 지우거나 권역·분류 필터를 ‘전체’로 초기화해 보세요.</p>
       <button type="button" id="btn-reset-filters-empty" class="btn btn--ghost btn-reset-filters large">
-         모든 필터 초기화하고 전체 보기
+        모든 필터 초기화하고 전체 보기
       </button>
     </div>
   </div>

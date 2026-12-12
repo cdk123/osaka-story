@@ -447,7 +447,7 @@ const AUDIT_PAGE_FN = `async () => {
       if (bg[3] >= 1) break;
       cur = cur.parentElement;
     }
-    let out = [251, 248, 243, 1];
+    let out = [244, 241, 234, 1];
     for (let i = stack.length - 1; i >= 0; i--) out = blend(stack[i], out);
     return out;
   };
