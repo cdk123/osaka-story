@@ -17,7 +17,8 @@ export function getPicks(): string[] {
     const raw = localStorage.getItem(STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed) ? dedupe(parsed) : [];
-  } catch {
+  } catch (err) {
+    console.warn('[picks] Failed to read localStorage:', err);
     return [];
   }
 }
@@ -45,7 +46,9 @@ export function setPicks(ids: string[]): string[] {
   const clean = dedupe(ids);
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
-  } catch {}
+  } catch (err) {
+    console.warn('[picks] Failed to write localStorage:', err);
+  }
   syncPicksUI(clean);
   window.dispatchEvent(new CustomEvent('osaka_picks_change', { detail: { picks: clean } }));
   return clean;

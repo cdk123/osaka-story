@@ -1,4 +1,4 @@
-name: Build, Mobile Audit & Deploy
+name: Verify & Deploy
 
 on:
   push:
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  audit-and-deploy:
+  verify-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -41,11 +41,8 @@ jobs:
           echo "CHROME_PATH=$CHROME_BIN" >> "$GITHUB_ENV"
           "$CHROME_BIN" --version
 
-      - name: Build and lint CSS
-        run: npm run build
-
-      - name: Run full mobile audit
-        run: npm run audit:mobile
+      - name: Run full verification gate
+        run: npm run verify
 
       - name: Deploy to Cloudflare Workers
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

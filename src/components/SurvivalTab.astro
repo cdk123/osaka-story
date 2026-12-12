@@ -16,13 +16,13 @@ import { img } from '../lib/images';
   <!-- 0. 12월·연말연시 여행자를 위한 전용 탭 안내 바로가기 바 (중복 제거) -->
   <section class="newyear-shortcut-bar">
     <div class="nys-left">
-      <span class="stamp-badge ny-stamp">🎄 12월·연말연시 안내</span>
+      <span class="stamp-badge ny-stamp">12월·연말연시 안내</span>
       <p class="nys-text">
         <strong>12월 31일~1월 3일 오사카 여행자라면?</strong> 짚 감은 술통(코모다루)·해넘이 소바·스미요시 신년 축제·백화점 휴무 생존법과 일본 맥도날드 ‘그라코로’ 주문 가이드는 전용 탭에서 사진과 함께 보실 수 있습니다.
       </p>
     </div>
     <a href="/december/" class="btn btn--primary btn-nys-go">
-      🎄 12월·연말연시 특집 보러가기 →
+       12월·연말연시 특집 보러가기 →
     </a>
   </section>
 
@@ -42,8 +42,8 @@ import { img } from '../lib/images';
             <span class="air-dest">목적지: {route.targetDestination}</span>
           </header>
           <div class="air-meta">
-            <span class="meta-tag">⏱️ {route.duration}</span>
-            <span class="meta-tag">💰 {route.price}</span>
+            <span class="meta-tag">{route.duration}</span>
+            <span class="meta-tag">{route.price}</span>
           </div>
           <ul class="air-features">
             {route.features.map((f) => (
@@ -127,7 +127,6 @@ import { img } from '../lib/images';
       {etiquetteRules.map((rule) => (
         <div class="etiquette-card">
           <div class="eti-num-col">
-            <span class="eti-icon">{rule.icon}</span>
             <span class="eti-num">0{rule.num}</span>
           </div>
           <div class="eti-body">
@@ -149,7 +148,7 @@ import { img } from '../lib/images';
       <span class="stamp-badge">오사카벤</span>
       <h2 class="sec-title">실전 오사카 사투리 10선 & 원어민 발음 듣기</h2>
       <p class="sec-sub">
-        ‘오오키니~’ 한마디에 식당 주인의 얼굴에 환한 미소가 번집니다. [🔊 발음 듣기]를 눌러 억양을 들어보세요!
+        ‘오오키니~’ 한마디에 식당 주인의 얼굴에 환한 미소가 번집니다. [발음 듣기]를 눌러 억양을 들어보세요!
       </p>
     </div>
 
@@ -164,7 +163,7 @@ import { img } from '../lib/images';
               data-speak={d.phraseJa}
               aria-label={`${d.phraseJa} 일본어 발음 듣기`}
             >
-              🔊 발음 듣기
+               발음 듣기
             </button>
           </div>
 
@@ -209,13 +208,13 @@ import { img } from '../lib/images';
           <div class="media-body-inner">
             <header class="media-header">
               <h3 class="media-title">{work.titleKo}</h3>
-              <span class="media-orig">{work.titleJa} ({work.releaseYear})</span>
+              <span class="media-orig"><span lang="ja">{work.titleJa}</span> ({work.releaseYear})</span>
             </header>
             <div class="media-author">
               <span class="author-label">창작자:</span> {work.authorOrDirector}
             </div>
             <div class="media-loc">
-              <span class="loc-pin">📍</span> {work.locationKo}
+              {work.locationKo}
             </div>
             <p class="media-desc">{work.description}</p>
             <blockquote class="media-quote">
@@ -223,7 +222,7 @@ import { img } from '../lib/images';
             </blockquote>
             {work.placeId && (
               <a href={`/places/${work.placeId}/`} class="btn btn--ghost btn-survival-place-jump">
-                🏪 {work.placeLabel || '배경 명소·가게 상세 보기 →'}
+                 {work.placeLabel || '배경 명소·가게 상세 보기 →'}
               </a>
             )}
           </div>
@@ -252,17 +251,17 @@ import { img } from '../lib/images';
           <div class="photo-body-inner">
             <h3 class="photo-title">{spot.titleKo}</h3>
             <div class="photo-meta">
-              <span>📍 {spot.locationKo}</span>
-              <span>⏰ 추천 시간: {spot.bestTime}</span>
+              <span>{spot.locationKo}</span>
+              <span>추천 시간: {spot.bestTime}</span>
             </div>
             <p class="photo-scene">{spot.sceneDesc}</p>
             <div class="photo-tip-box">
-              <strong class="ptip-label">📸 촬영 팁:</strong>
+              <strong class="ptip-label">촬영 팁:</strong>
               <span class="ptip-text">{spot.tip}</span>
             </div>
             {spot.placeId && (
               <a href={`/places/${spot.placeId}/`} class="btn btn--ghost btn-survival-place-jump">
-                📍 {spot.placeLabel || '이 명소 상세 카드 보기 →'}
+                 {spot.placeLabel || '이 명소 상세 카드 보기 →'}
               </a>
             )}
           </div>
@@ -271,720 +270,3 @@ import { img } from '../lib/images';
     </div>
   </section>
 </div>
-
-<style>
-  .survival-view {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    padding-bottom: 50px;
-  }
-
-  .survival-intro {
-    background: #FFFFFF;
-    border: 1px solid var(--color-border);
-    border-top: 4px solid var(--color-vermilion);
-    border-radius: 16px;
-    padding: clamp(18px, 2.5vw, 26px);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .survival-main-title {
-    font-family: var(--font-serif);
-    font-size: var(--fs-xl);
-    font-weight: var(--fw-bold);
-    letter-spacing: var(--ls-heading);
-    color: #0F172A;
-    line-height: var(--lh-tight);
-  }
-
-  .survival-main-desc {
-    font-size: var(--fs-base);
-    color: var(--text-sub);
-    line-height: var(--lh-body);
-  }
-
-  /* 12월·연말연시 전용 탭 바로가기 바 */
-  .newyear-shortcut-bar {
-    background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
-    color: #FFFFFF;
-    border: 1.5px solid #D63B22;
-    border-radius: 14px;
-    padding: 16px 20px;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  @media (min-width: 768px) {
-    .newyear-shortcut-bar {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-    }
-  }
-
-  .nys-left {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  .ny-stamp {
-    background: #D63B22;
-    color: #FFFFFF;
-    border-color: #FFFFFF;
-  }
-
-  .nys-text {
-    font-size: var(--fs-base);
-    color: #E2E8F0;
-    line-height: var(--lh-body);
-  }
-
-  .btn-nys-go { align-self: flex-start; flex-shrink: 0; white-space: nowrap; }
-
-  @media (min-width: 768px) {
-    .btn-nys-go {
-      align-self: center;
-    }
-  }
-
-  .btn-survival-place-jump { margin-top: auto; align-self: flex-start; font-size: var(--fs-sm); padding: 8px 14px; }
-
-  .survival-section {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .sec-title-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
-
-  .sec-title {
-    font-family: var(--font-serif);
-    font-size: var(--fs-lg);
-    font-weight: var(--fw-bold);
-    letter-spacing: var(--ls-heading);
-    color: #0F172A;
-  }
-
-  .sec-sub {
-    font-size: var(--fs-base);
-    color: var(--text-muted);
-    line-height: var(--lh-ui);
-  }
-
-  @media (min-width: 768px) {
-    .sec-title {
-      font-size: var(--fs-xl);
-    }
-  }
-
-  /* 공항 3대장 (태블릿 2단 + 3번째 풀와이드 -> 데스크톱 3단) */
-  .airport-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--card-gap);
-  }
-
-  @media (min-width: 640px) and (max-width: 1023px) {
-    .airport-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .airport-grid > .airport-card:nth-child(3):last-child {
-      grid-column: 1 / -1;
-    }
-    .transit-grid > .transit-card:nth-child(3):last-child {
-      grid-column: 1 / -1;
-    }
-    .photospot-grid > .photo-card:nth-child(5):last-child {
-      grid-column: 1 / -1;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .airport-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  .airport-card {
-    background: #FFFFFF;
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    padding: 18px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-  }
-
-  .air-header {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .air-name {
-    font-size: var(--fs-md);
-    font-weight: var(--fw-bold);
-    color: #0F172A;
-  }
-
-  .air-dest {
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-regular);
-    color: var(--color-vermilion-text);
-  }
-
-  .air-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: var(--fs-sm);
-    color: var(--text-sub);
-    background: #F8FAFC;
-    padding: 8px 10px;
-    border-radius: 6px;
-  }
-
-  .air-features {
-    list-style: square inside;
-    font-size: var(--fs-base);
-    color: #334155;
-    line-height: var(--lh-body);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .air-recommend {
-    background: #FFFBEB;
-    border-left: 3px solid #F59E0B;
-    padding: 8px 12px;
-    font-size: var(--fs-base);
-    color: #78350F;
-    line-height: var(--lh-ui);
-    margin-top: auto;
-  }
-
-  /* 대중교통 그리드 (태블릿 2단 -> 데스크톱 3단) */
-  .transit-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--card-gap);
-  }
-
-  @media (min-width: 640px) {
-    .transit-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .transit-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  .transit-card {
-    background: #FFFFFF;
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .trans-cat-title {
-    font-family: var(--font-sans);
-    font-size: var(--fs-base);
-    font-weight: var(--fw-bold);
-    color: #0F172A;
-    border-bottom: 2px solid #F1F5F9;
-    padding-bottom: 8px;
-  }
-
-  .trans-tips-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .trans-tip-item {
-    background: #F8FAFC;
-    border-radius: 8px;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .trans-tip-item.warning-item {
-    background: #FEF2F2;
-    border: 1px solid #FECACA;
-  }
-
-  .tip-t {
-    font-size: var(--fs-base);
-    color: #0F172A;
-  }
-
-  .warning-item .tip-t {
-    color: #991B1B;
-  }
-
-  .tip-d {
-    font-size: var(--fs-base);
-    color: var(--text-sub);
-    line-height: var(--lh-body);
-  }
-
-  /* 표지판 그리드 */
-  .signboards-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  @media (min-width: 640px) {
-    .signboards-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .signboards-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  .sign-card {
-    background: #FFFFFF;
-    border: 1.5px solid #CBD5E1;
-    border-radius: 10px;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .sign-blue { border-color: #93C5FD; background: #F8FAFC; }
-  .sign-green { border-color: #86EFAC; background: #F0FDF4; }
-  .sign-yellow { border-color: #FDE047; background: #FEFCE8; }
-  .sign-red { border-color: #FCA5A5; background: #FEF2F2; }
-
-  .sign-top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-  }
-
-  .sign-kanji {
-    font-family: var(--font-sans);
-    font-size: var(--fs-xl);
-    font-weight: var(--fw-bold);
-    color: #000000;
-  }
-
-  .sign-kana {
-    font-size: var(--fs-xs);
-    color: var(--text-muted);
-  }
-
-  .sign-meaning {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-  }
-
-  .meaning-text {
-    font-size: var(--fs-base);
-    font-weight: var(--fw-bold);
-    color: #1E293B;
-  }
-
-  .pronounce-text {
-    font-size: var(--fs-sm);
-    color: #2563EB;
-  }
-
-  .sign-usage {
-    font-size: var(--fs-base);
-    color: var(--text-sub);
-    line-height: var(--lh-body);
-  }
-
-  /* 식당 예절 그리드 */
-  .etiquette-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
-
-  @media (min-width: 768px) {
-    .etiquette-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .etiquette-card {
-    background: #FFFFFF;
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    padding: 16px;
-    display: flex;
-    gap: 14px;
-  }
-
-  .eti-num-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    flex-shrink: 0;
-  }
-
-  .eti-icon {
-    font-size: var(--fs-xl);
-    line-height: var(--lh-none);
-  }
-
-  .eti-num {
-    font-family: var(--font-sans);
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-bold);
-    color: var(--color-vermilion-text);
-  }
-
-  .eti-body {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .eti-title {
-    font-size: var(--fs-base);
-    font-weight: var(--fw-bold);
-    color: #0F172A;
-  }
-
-  .eti-ja {
-    font-size: var(--fs-xs);
-    color: var(--text-muted);
-  }
-
-  .eti-summary {
-    font-size: var(--fs-base);
-    font-weight: var(--fw-regular);
-    color: var(--color-vermilion-text);
-  }
-
-  .eti-detail {
-    font-size: var(--fs-base);
-    color: var(--text-sub);
-    line-height: var(--lh-body);
-  }
-
-  /* 사투리 10선 그리드 */
-  .dialects-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
-  @media (min-width: 640px) {
-    .dialects-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .dialect-card {
-    background: #FFFFFF;
-    border: 1.5px solid #CBD5E1;
-    border-radius: 12px;
-    padding: 18px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  }
-
-  .dia-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .dia-tag {
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-regular);
-    color: var(--text-sub);
-    background: #F1F5F9;
-    padding: 2px 8px;
-    border-radius: 4px;
-  }
-
-  .btn-speak-dialect { font-size: var(--fs-sm); padding: 8px 14px; border-radius: 22px; }
-
-  .dia-phrase-group {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-  }
-
-  .dia-ja {
-    font-family: var(--font-serif);
-    font-size: var(--fs-xl);
-    font-weight: var(--fw-bold);
-    color: #0F172A;
-    letter-spacing: var(--ls-heading);
-  }
-
-  .dia-pronounce {
-    font-size: var(--fs-base);
-    font-weight: var(--fw-regular);
-    color: var(--color-vermilion-text);
-  }
-
-  .dia-meaning-box {
-    background: #FFF5F5;
-    border-left: 3px solid var(--color-vermilion);
-    padding: 6px 10px;
-    border-radius: 0 6px 6px 0;
-  }
-
-  .dia-meaning {
-    font-size: var(--fs-base);
-    color: #991B1B;
-  }
-
-  .dia-origin {
-    font-size: var(--fs-base);
-    color: var(--text-sub);
-    line-height: var(--lh-body);
-  }
-
-  .dia-example-box {
-    background: #F8FAFC;
-    border: 1px dashed #CBD5E1;
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: var(--fs-sm);
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    margin-top: auto;
-  }
-
-  .ex-label {
-    font-weight: var(--fw-regular);
-    color: var(--text-muted);
-    font-size: var(--fs-xs);
-  }
-
-  .ex-ja {
-    font-family: var(--font-sans);
-    color: #0F172A;
-    font-weight: var(--fw-regular);
-  }
-
-  .ex-ko {
-    color: var(--text-sub);
-  }
-
-  /* 미디어 4선 */
-  .media-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--card-gap);
-  }
-
-  @media (min-width: 640px) {
-    .media-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .media-card {
-    background: #FFFFFF;
-    border: 1px solid var(--color-border);
-    border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
-  }
-
-  .media-thumb-wrap,
-  .photo-thumb-wrap {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 800 / 520;
-    height: auto;
-    background: #E2E8F0;
-    overflow: hidden;
-  }
-
-  .media-thumb-img,
-  .photo-thumb-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.35s ease;
-  }
-
-  .media-body-inner,
-  .photo-body-inner {
-    padding: 18px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex: 1;
-  }
-
-  .media-header {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .media-cat-badge {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-bold);
-    color: #FFFFFF;
-    background: rgba(30, 41, 59, 0.88);
-    padding: 3px 8px;
-    border-radius: 5px;
-    backdrop-filter: blur(4px);
-  }
-
-  .media-title {
-    font-family: var(--font-sans);
-    font-size: var(--fs-md);
-    font-weight: var(--fw-bold);
-    color: #0F172A;
-  }
-
-  .media-orig {
-    font-size: var(--fs-xs);
-    color: var(--text-muted);
-  }
-
-  .media-author, .media-loc {
-    font-size: var(--fs-sm);
-    color: var(--text-sub);
-  }
-
-  .media-desc {
-    font-size: var(--fs-base);
-    color: #334155;
-    line-height: var(--lh-body);
-  }
-
-  .media-quote {
-    background: #FFFDF9;
-    border-left: 3px solid var(--color-wood-dark);
-    padding: 10px 12px;
-    font-family: var(--font-sans);
-    font-size: var(--fs-base);
-    color: #78350F;
-    line-height: var(--lh-body);
-    margin-top: auto;
-  }
-
-  /* 포토존 그리드 */
-  .photospot-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--card-gap);
-  }
-
-  @media (min-width: 640px) {
-    .photospot-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .photospot-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  .photo-card {
-    background: #FFFFFF;
-    border: 1px solid var(--color-border);
-    border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
-  }
-
-  .photo-num-badge {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-bold);
-    color: #FFFFFF;
-    background: var(--color-vermilion);
-    padding: 3px 9px;
-    border-radius: 5px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  }
-
-  .photo-title {
-    font-family: var(--font-sans);
-    font-size: var(--fs-md);
-    font-weight: var(--fw-bold);
-    color: #0F172A;
-  }
-
-  .photo-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-size: var(--fs-sm);
-    color: var(--text-muted);
-  }
-
-  .photo-scene {
-    font-size: var(--fs-base);
-    color: #334155;
-    line-height: var(--lh-body);
-  }
-
-  .photo-tip-box {
-    background: #F0FDF4;
-    border: 1px solid #BBF7D0;
-    border-radius: 6px;
-    padding: 8px 10px;
-    font-size: var(--fs-sm);
-    color: #166534;
-    line-height: var(--lh-ui);
-    margin-top: auto;
-  }
-
-  .ptip-label {
-    font-weight: var(--fw-bold);
-    display: inline-block;
-    margin-right: 4px;
-  }
-</style>

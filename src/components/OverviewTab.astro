@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { busanComparison, districts, markets, specialties } from '../data/city';
+import { busanComparison, districts, markets, specialties, storyTeasers } from '../data/city';
 import { places } from '../data/places';
 import { img } from '../lib/images';
 
@@ -13,7 +13,7 @@ const spotCount = places.length - foodCount;
   <!-- 12월·연말연시 특집 안내 배너 -->
   <a href="/december/" class="december-top-banner">
     <div class="dec-banner-left">
-      <span class="stamp-badge dec-banner-badge">🎄 12월·연말연시 특집</span>
+      <span class="stamp-badge dec-banner-badge">12월·연말연시 특집</span>
       <strong class="dec-banner-title">12/31~1/4 오사카 연말연시 풍습 · 백화점 휴무 · 마쿠도 ‘그라코로’ 가이드</strong>
       <span class="dec-banner-desc">코모다루 술통 · 해넘이 메밀소바 · 스미요시 하츠모데 · 일본 맥도날드 음성 주문판 →</span>
     </div>
@@ -65,7 +65,7 @@ const spotCount = places.length - foodCount;
     <div class="portal-cards-grid">
       <a href="/stories/" class="portal-card highlight-story">
         <div class="portal-top">
-          <span class="portal-icon">📖</span>
+          <span class="portal-icon">01</span>
           <span class="portal-tag hot">STEP 1 · 프롤로그~8장 + 별책</span>
         </div>
         <h3 class="portal-title">오사카 역사·문화·발명·미식 스토리북</h3>
@@ -75,7 +75,7 @@ const spotCount = places.length - foodCount;
 
       <a href="/december/" class="portal-card highlight-dec">
         <div class="portal-top">
-          <span class="portal-icon">🎄</span>
+          <span class="portal-icon">02</span>
           <span class="portal-tag hot">STEP 2 · 12월·연말연시 스토리</span>
         </div>
         <h3 class="portal-title">12월 & 연말연시 풍습 · 마쿠도</h3>
@@ -85,7 +85,7 @@ const spotCount = places.length - foodCount;
 
       <a href="/places/" class="portal-card">
         <div class="portal-top">
-          <span class="portal-icon">🍽️</span>
+          <span class="portal-icon">03</span>
           <span class="portal-tag">엄선 {foodCount}곳 (중복 0)</span>
         </div>
         <h3 class="portal-title">오사카 맛집 · 다실 · 디저트 도감</h3>
@@ -95,7 +95,7 @@ const spotCount = places.length - foodCount;
 
       <a href="/places/?cat=spot" class="portal-card">
         <div class="portal-top">
-          <span class="portal-icon">🛍️</span>
+          <span class="portal-icon">04</span>
           <span class="portal-tag">엄선 {spotCount}곳 (중복 0)</span>
         </div>
         <h3 class="portal-title">명소 · 문화/발명 · 캐릭터/명품 도감</h3>
@@ -105,7 +105,7 @@ const spotCount = places.length - foodCount;
 
       <a href="/survival/" class="portal-card">
         <div class="portal-top">
-          <span class="portal-icon">🚇</span>
+          <span class="portal-icon">05</span>
           <span class="portal-tag">초보 필수</span>
         </div>
         <h3 class="portal-title">공항·교통 생존팁 & 오사카 사투리</h3>
@@ -115,7 +115,7 @@ const spotCount = places.length - foodCount;
 
       <a href="/picks/" class="portal-card">
         <div class="portal-top">
-          <span class="portal-icon">♥</span>
+          <span class="portal-icon">06</span>
           <span class="portal-tag">동선 자동정리</span>
         </div>
         <h3 class="portal-title">내 찜 바구니 & 카톡 공유</h3>
@@ -136,107 +136,30 @@ const spotCount = places.length - foodCount;
     </div>
 
     <div class="teaser-grid">
-      <article class="teaser-card">
-        <div class="teaser-media">
-          <Image src={img('/images/places/hozenji-bunraku.jpg')} alt="호젠지 초록 이끼 부동명왕" widths={[400, 800]} sizes="(min-width: 1100px) 33vw, (min-width: 768px) 50vw, 100vw" format="webp" loading="lazy" class="teaser-img" />
-          <span class="teaser-badge">거리 미스터리 & 예술</span>
-        </div>
-        <div class="teaser-body">
-          <h3 class="teaser-title">왜 호젠지 절의 불상은 온몸이 초록 이끼로 덮여 있고, 신세카이 ‘빌리켄’은 발바닥이 닳았을까?</h3>
-          <p class="teaser-text">
-            1945년 대공습 불바다 속에서 홀로 살아남은 부동명왕에게 한 여인이 국자로 물을 끼얹으며 소원을 빈 것이 80년 초록 이끼 갑옷이 되었고, 1912년 미국에서 건너온 빌리켄은 발바닥을 간지럽히면 복을 준다는 전설로 오사카의 수호신이 되었습니다.
-          </p>
-          <div class="teaser-actions">
-            <a href="/stories/chapter-7/" class="btn btn--secondary btn-teaser-story">📖 제7장 거리 전설 읽기</a>
-            <a href="/places/hozenji-bunraku/" class="btn btn--ghost btn-teaser-place">⛩️ 호젠지·분라쿠 보기 →</a>
+      {storyTeasers.map((t) => (
+        <article class="teaser-card">
+          <div class="teaser-media">
+            <Image
+              src={img(t.image)}
+              alt={t.imageAlt}
+              widths={[400, 800]}
+              sizes="(min-width: 1100px) 33vw, (min-width: 768px) 50vw, 100vw"
+              format="webp"
+              loading="lazy"
+              class="teaser-img"
+            />
+            <span class="teaser-badge">{t.badge}</span>
           </div>
-        </div>
-      </article>
-
-      <article class="teaser-card">
-        <div class="teaser-media">
-          <Image src={img('/images/places/cupnoodles-museum-ikeda.jpg')} alt="컵누들 뮤지엄 오사카 이케다" widths={[400, 800]} sizes="(min-width: 1100px) 33vw, (min-width: 768px) 50vw, 100vw" format="webp" loading="lazy" class="teaser-img" />
-          <span class="teaser-badge">인류를 바꾼 오사카 발명</span>
-        </div>
-        <div class="teaser-body">
-          <h3 class="teaser-title">인류 최초의 ‘인스턴트 라면·컵누들’과 ‘자동개찰구·캡슐호텔’은 왜 오사카에서 발명됐을까?</h3>
-          <p class="teaser-text">
-            1958년 오사카 이케다시의 뒷마당 오두막에서 안도 모모후쿠가 아내가 튀기던 채소 덴푸라를 보고 발명한 ‘치킨라멘’, 1967년 세계 최초 철도 자동개찰구, 1979년 세계 최초 캡슐호텔까지 실용 발명품의 수도 오사카를 만나보세요.
-          </p>
-          <div class="teaser-actions">
-            <a href="/stories/chapter-7/" class="btn btn--secondary btn-teaser-story">📖 제7장 발명 이야기 읽기</a>
-            <a href="/places/cupnoodles-museum-ikeda/" class="btn btn--ghost btn-teaser-place">🍜 컵누들 발명관 보기 →</a>
+          <div class="teaser-body">
+            <h3 class="teaser-title">{t.title}</h3>
+            <p class="teaser-text">{t.summary}</p>
+            <div class="teaser-actions">
+              <a href={t.storyHref} class="btn btn--secondary btn-teaser-story">{t.storyLabel}</a>
+              <a href={`/places/${t.placeId}/`} class="btn btn--ghost btn-teaser-place">{t.placeLabel}</a>
+            </div>
           </div>
-        </div>
-      </article>
-
-      <article class="teaser-card">
-        <div class="teaser-media">
-          <Image src={img('/images/places/nakanoshima-culture.jpg')} alt="나카노시마 중앙공회당과 다도 문화" widths={[400, 800]} sizes="(min-width: 1100px) 33vw, (min-width: 768px) 50vw, 100vw" format="webp" loading="lazy" class="teaser-img" />
-          <span class="teaser-badge">다도 혁명 & 명건축</span>
-        </div>
-        <div class="teaser-body">
-          <h3 class="teaser-title">도요토미 히데요시의 황금 다실에 맞선 오사카 상인 ‘센노 리큐’와 복서 출신 건축가 ‘안도 다다오’</h3>
-          <p class="teaser-text">
-            무사도 칼을 풀고 기어들어오게 만든 사카이 상인 센노 리큐의 약 한 평(다다미 2장)짜리 다실 혁명, 전 재산 100만 엔을 시민에게 기부해 세운 나카노시마 중앙공회당, 그리고 복서에서 세계 건축 거장이 된 안도 다다오의 발자취입니다.
-          </p>
-          <div class="teaser-actions">
-            <a href="/stories/chapter-8/" class="btn btn--secondary btn-teaser-story">📖 제8장 문화·건축 읽기</a>
-            <a href="/places/nakanoshima-culture/" class="btn btn--ghost btn-teaser-place">🏛️ 나카노시마 상세 보기 →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="teaser-card">
-        <div class="teaser-media">
-          <Image src={img('/images/dec/dec-komodaru.jpg')} alt="짚을 감은 연말연시 술통 코모다루" widths={[400, 800]} sizes="(min-width: 1100px) 33vw, (min-width: 768px) 50vw, 100vw" format="webp" loading="lazy" class="teaser-img" />
-          <span class="teaser-badge">연말연시 술통의 유래</span>
-        </div>
-        <div class="teaser-body">
-          <h3 class="teaser-title">신사와 가게 앞에 쌓인 ‘짚 감은 술통(코모다루)’과 막내부터 마시는 새해 술</h3>
-          <p class="teaser-text">
-            에도 시대 오사카 이타미·나다의 명주를 배에 실어 도쿄로 보낼 때 삼나무 통이 깨지지 않도록 짚(코모)으로 감싼 데서 유래했습니다. 12월 31일 자정엔 나무망치로 술뚜껑을 깨는 ‘카가미비라키’를 열고 새해 아침엔 약초주 ‘오토소’를 나눕니다.
-          </p>
-          <div class="teaser-actions">
-            <a href="/december/" class="btn btn--secondary btn-teaser-story">🎄 12월 연말연시 스토리 읽기</a>
-            <a href="/places/osaka-sake-jizake/" class="btn btn--ghost btn-teaser-place">🍶 오사카 명주 도감 보기 →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="teaser-card">
-        <div class="teaser-media">
-          <Image src={img('/images/places/sushiman.jpg')} alt="오사카 전통 판초밥 하코즈시" widths={[400, 800]} sizes="(min-width: 1100px) 33vw, (min-width: 768px) 50vw, 100vw" format="webp" loading="lazy" class="teaser-img" />
-          <span class="teaser-badge">370년 오사카 초밥의 비밀</span>
-        </div>
-        <div class="teaser-body">
-          <h3 class="teaser-title">도쿄가 주먹초밥(니기리)이라면, 오사카는 왜 네모난 ‘판초밥(하코즈시)’일까?</h3>
-          <p class="teaser-text">
-            냉장고가 없던 에도 시대, 상인들이 연극을 보거나 귀한 손님에게 선물하기 위해 나무틀(하코)에 초밥과 찐 도미·새우·붕장어를 겹겹이 눌러 담아 보석처럼 썰어낸 예술 초밥입니다.
-          </p>
-          <div class="teaser-actions">
-            <a href="/stories/chapter-1/" class="btn btn--secondary btn-teaser-story">📖 제1장 스토리 전문 읽기</a>
-            <a href="/places/sushiman/" class="btn btn--ghost btn-teaser-place">🍣 1653년 창업 스시만 보기 →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="teaser-card">
-        <div class="teaser-media">
-          <Image src={img('/images/places/hokkyokusei-omurice.jpg')} alt="1925년 세계 최초 오므라이스" widths={[400, 800]} sizes="(min-width: 1100px) 33vw, (min-width: 768px) 50vw, 100vw" format="webp" loading="lazy" class="teaser-img" />
-          <span class="teaser-badge">1925년 대오사카의 정(情)</span>
-        </div>
-        <div class="teaser-body">
-          <h3 class="teaser-title">전 세계 오므라이스는 왜 1925년 오사카의 작은 양식당에서 탄생했을까?</h3>
-          <p class="teaser-text">
-            소화불량으로 매일 오믈렛과 흰 밥만 시키던 단골손님을 안타깝게 여긴 주방장이 케첩 볶음밥을 얇은 달걀지단으로 감싸 내어준 배려가 인류 최초의 ‘오므라이스(Omu + Rice)’가 되었습니다.
-          </p>
-          <div class="teaser-actions">
-            <a href="/stories/chapter-2/" class="btn btn--secondary btn-teaser-story">📖 제2장 스토리 전문 읽기</a>
-            <a href="/places/hokkyokusei/" class="btn btn--ghost btn-teaser-place">🍳 원조 호쿄쿠세이 보기 →</a>
-          </div>
-        </div>
-      </article>
+        </article>
+      ))}
     </div>
   </section>
 
@@ -263,10 +186,10 @@ const spotCount = places.length - foodCount;
               title={`${d.nameKo} 구글 공식 로컬 정보 및 지도 보기`}
             >
               <Image src={img(d.image)} alt={d.nameKo} widths={[400, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" format="webp" loading="lazy" class="district-img" />
-              <span class="district-media-badge" style={`background: ${d.color};`}>
+              <span class={`district-media-badge district-badge--${d.id}`}>
                 {d.nameKo.split(' ')[0]}
               </span>
-              <span class="district-local-hint">🔍 구글 로컬 정보 ↗</span>
+              <span class="district-local-hint">구글 로컬 정보 ↗</span>
             </a>
 
             <div class="district-body">
@@ -288,7 +211,7 @@ const spotCount = places.length - foodCount;
 
               <div class="d-footer-row">
                 <div class="d-stations">
-                  <span class="station-icon">🚇</span>
+                  <span class="station-icon"></span>
                   <span class="stations-text">{d.subwayStations.join(' · ')}</span>
                 </div>
                 <a
@@ -330,7 +253,7 @@ const spotCount = places.length - foodCount;
               title={`${m.nameKo} 구글 공식 로컬 정보 보기`}
             >
               <Image src={img(m.image)} alt={m.nameKo} widths={[400, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" format="webp" loading="lazy" class="market-img" />
-              <span class="district-local-hint">🏪 구글 공식 로컬 정보 ↗</span>
+              <span class="district-local-hint">구글 공식 로컬 정보 ↗</span>
             </a>
             <div class="market-body">
               <header class="m-card-header">
@@ -347,12 +270,12 @@ const spotCount = places.length - foodCount;
                 <span class="food-items">{m.signatureFoods.join(', ')}</span>
               </div>
               <div class="m-access">
-                <span class="access-icon">🚇</span>
+                <span class="access-icon"></span>
                 <span>{m.access}</span>
               </div>
               {m.placeId && (
                 <a href={`/places/${m.placeId}/`} class="btn btn--ghost btn-teaser-place">
-                  🏪 {m.placeLabel || '관련 매장 상세 보기 →'}
+                   {m.placeLabel || '관련 매장 상세 보기 →'}
                 </a>
               )}
             </div>
@@ -386,15 +309,15 @@ const spotCount = places.length - foodCount;
                 <span class="spec-ja" lang="ja">{item.nameJa}</span>
               </div>
             </div>
-            <span class="spec-origin">📍 산지: {item.originArea}</span>
+            <span class="spec-origin">산지: {item.originArea}</span>
             <p class="spec-desc">{item.descriptionKo}</p>
             <div class="spec-tip">
-              <strong class="tip-badge">💡 현지 팁</strong>
+              <strong class="tip-badge">현지 팁</strong>
               <span>{item.tip}</span>
             </div>
             {item.placeId && (
               <a href={`/places/${item.placeId}/`} class="btn btn--ghost btn-teaser-place">
-                🏪 {item.placeLabel || '관련 노포·명점 보기 →'}
+                 {item.placeLabel || '관련 노포·명점 보기 →'}
               </a>
             )}
           </div>
@@ -403,773 +326,3 @@ const spotCount = places.length - foodCount;
     </div>
   </section>
 </div>
-
-<style>
-  .december-top-banner {
-    display: flex;
-    background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
-    border: 1.5px solid #D63B22;
-    border-radius: 14px;
-    padding: 16px 18px;
-    color: #FFFFFF;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
-    transition: transform 0.2s ease;
-  }
-
-  .dec-banner-left {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  .dec-banner-badge {
-    background: #D63B22;
-    color: #FFFFFF;
-    border-color: #FFFFFF;
-  }
-
-  .dec-banner-title {
-    font-size: var(--fs-md);
-    font-weight: var(--fw-bold);
-    line-height: var(--lh-tight);
-    color: #FFFFFF;
-  }
-
-  .dec-banner-desc {
-    font-size: var(--fs-base);
-    color: #E2E8F0;
-    line-height: var(--lh-ui);
-  }
-
-  .overview-view {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    padding-bottom: 40px;
-  }
-
-  .city-hero-card {
-    background: #FFFFFF;
-    border: 1px solid var(--color-border);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-  }
-
-  .hero-visual-banner {
-    position: relative;
-    width: 100%;
-    min-height: 240px;
-    max-height: 320px;
-    overflow: hidden;
-    display: flex;
-    align-items: flex-end;
-  }
-
-  .hero-banner-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .hero-banner-overlay {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    padding: 28px 20px 22px 20px;
-    background: linear-gradient(to top, rgba(15, 23, 42, 0.92) 15%, rgba(15, 23, 42, 0.55) 70%, rgba(15, 23, 42, 0.2) 100%);
-    color: #FFFFFF;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .hero-stamp {
-    background: rgba(214, 59, 34, 0.9);
-    color: #FFFFFF;
-    border-color: #FFFFFF;
-  }
-
-  .hero-title {
-    font-family: var(--font-serif);
-    font-size: var(--fs-xl);
-    font-weight: var(--fw-bold);
-    letter-spacing: var(--ls-heading);
-    color: #FFFFFF;
-    line-height: var(--lh-tight);
-  }
-
-  .hero-lead {
-    font-size: var(--fs-base);
-    color: #E2E8F0;
-    line-height: var(--lh-ui);
-    max-width: 720px;
-  }
-
-  @media (min-width: 768px) {
-    .hero-visual-banner {
-      min-height: 280px;
-    }
-    .hero-banner-overlay {
-      padding: 36px 28px 28px 28px;
-    }
-    .hero-title {
-      font-size: var(--fs-2xl);
-    }
-    .hero-lead {
-      font-size: var(--fs-base);
-    }
-  }
-
-  .stats-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    padding: 20px;
-  }
-
-  @media (min-width: 768px) {
-    .stats-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      padding: 24px;
-    }
-  }
-
-  .stat-card {
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
-    border-radius: 10px;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .stat-label {
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-bold);
-    color: var(--color-vermilion-text);
-  }
-
-  .stat-main {
-    font-size: var(--fs-md);
-    font-weight: var(--fw-bold);
-    color: #0F172A;
-  }
-
-  .stat-compare {
-    font-size: var(--fs-base);
-    font-weight: var(--fw-regular);
-    color: #1D4ED8;
-  }
-
-  .stat-note {
-    font-size: var(--fs-sm);
-    color: var(--text-muted);
-    line-height: var(--lh-ui);
-    margin-top: auto;
-  }
-
-  /* 첫화면 6대 포털 대시보드 그리드 */
-  .portal-cards-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--card-gap);
-  }
-
-  @media (min-width: 640px) {
-    .portal-cards-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .portal-cards-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  .portal-card {
-    background: #FFFFFF;
-    border: 1.5px solid var(--color-border);
-    border-radius: 16px;
-    padding: 20px;
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .portal-card.highlight-story {
-    background: linear-gradient(135deg, #FFFDF9 0%, #FEF3C7 100%);
-    border-color: #B45309;
-  }
-
-  .portal-card.highlight-dec {
-    background: linear-gradient(135deg, #FFFDF9 0%, #FFF5F5 100%);
-    border-color: #D63B22;
-  }
-
-  /* 스토리 티저 4선 그리드 */
-  .teaser-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--card-gap);
-  }
-
-  @media (min-width: 768px) {
-    .teaser-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 1100px) {
-    .teaser-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  .teaser-card {
-    background: #FFFFFF;
-    border: 1.5px solid var(--color-border);
-    border-radius: 16px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
-  }
-
-  .teaser-media {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 800 / 520;
-    height: auto;
-    background: #E2E8F0;
-    overflow: hidden;
-  }
-
-  .teaser-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.35s ease;
-  }
-
-  .teaser-badge {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    background: rgba(15, 23, 42, 0.88);
-    color: #FDE68A;
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-bold);
-    padding: 4px 10px;
-    border-radius: 6px;
-    backdrop-filter: blur(4px);
-  }
-
-  .teaser-body {
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    flex: 1;
-  }
-
-  .teaser-title {
-    font-family: var(--font-sans);
-    font-size: var(--fs-md);
-    font-weight: var(--fw-bold);
-    color: #0F172A;
-    line-height: var(--lh-tight);
-  }
-
-  .teaser-text {
-    font-size: var(--fs-base);
-    color: #334155;
-    line-height: var(--lh-body);
-  }
-
-  .teaser-actions {
-    margin-top: auto;
-    padding-top: 8px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .btn-teaser-story { font-size: var(--fs-sm); padding: 8px 14px; }
-
-  .btn-teaser-place { font-size: var(--fs-sm); padding: 8px 14px; }
-
-  .portal-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .portal-icon {
-    font-size: var(--fs-2xl);
-    line-height: var(--lh-none);
-  }
-
-  .portal-tag {
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-bold);
-    padding: 3px 9px;
-    border-radius: 20px;
-    background: #F1F5F9;
-    color: #334155;
-  }
-
-  .portal-tag.hot {
-    background: #D63B22;
-    color: #FFFFFF;
-  }
-
-  .portal-title {
-    font-family: var(--font-sans);
-    font-size: var(--fs-md);
-    font-weight: var(--fw-bold);
-    color: #0F172A;
-  }
-
-  .portal-desc {
-    font-size: var(--fs-base);
-    color: var(--text-sub);
-    line-height: var(--lh-body);
-  }
-
-  .portal-cta {
-    margin-top: auto;
-    padding-top: 6px;
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-bold);
-    color: var(--color-vermilion-text);
-  }
-
-  /* 섹션 공통 헤더 */
-  .section-title-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    margin-bottom: 16px;
-  }
-
-  .section-badge {
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-bold);
-    color: var(--color-vermilion-text);
-    background: rgba(214, 59, 34, 0.08);
-    padding: 2px 8px;
-    border-radius: 4px;
-  }
-
-  .section-heading {
-    font-family: var(--font-serif);
-    font-size: var(--fs-lg);
-    font-weight: var(--fw-bold);
-    letter-spacing: var(--ls-heading);
-    color: #0F172A;
-  }
-
-  .section-sub {
-    font-size: var(--fs-base);
-    color: var(--text-muted);
-    line-height: var(--lh-ui);
-  }
-
-  /* 6대 구역 그리드 (모바일 1단 -> 태블릿 2단 -> 데스크톱 3단) */
-  .districts-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--card-gap);
-  }
-
-  @media (min-width: 640px) {
-    .districts-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .districts-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  .district-card {
-    background: #FFFFFF;
-    border: 1px solid var(--color-border);
-    border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .district-media-link {
-    position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 800 / 520;
-    height: auto;
-    background: #E2E8F0;
-    overflow: hidden;
-  }
-
-  .district-img,
-  .market-img,
-  .spec-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.35s ease;
-  }
-
-  .district-media-badge {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    color: #FFFFFF;
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-bold);
-    padding: 4px 10px;
-    border-radius: 6px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  }
-
-  .district-local-hint {
-    position: absolute;
-    bottom: 8px;
-    right: 8px;
-    background: rgba(15, 23, 42, 0.82);
-    color: #FFFFFF;
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-regular);
-    padding: 3px 8px;
-    border-radius: 5px;
-    backdrop-filter: blur(4px);
-  }
-
-  .district-body {
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    flex: 1;
-  }
-
-  .d-names {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .d-name-ko {
-    font-size: var(--fs-md);
-    font-weight: var(--fw-bold);
-    color: #0F172A;
-  }
-
-  .d-name-ja {
-    font-family: var(--font-sans);
-    font-size: var(--fs-sm);
-    color: var(--text-muted);
-  }
-
-  .d-character {
-    font-size: var(--fs-base);
-    font-weight: var(--fw-regular);
-    color: var(--color-vermilion-text);
-    line-height: var(--lh-ui);
-  }
-
-  .d-desc {
-    font-size: var(--fs-base);
-    color: #334155;
-    line-height: var(--lh-body);
-  }
-
-  .d-highlights-wrap {
-    background: #F8FAFC;
-    padding: 10px;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .d-sub-title {
-    font-size: var(--fs-xs);
-    color: var(--text-muted);
-  }
-
-  .d-pill-list {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-
-  .d-pill {
-    background: #FFFFFF;
-    border: 1px solid #CBD5E1;
-    border-radius: 4px;
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-regular);
-    color: #334155;
-    padding: 2px 6px;
-  }
-
-  .d-footer-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: auto;
-    padding-top: 8px;
-    border-top: 1px solid #F1F5F9;
-  }
-
-  .d-stations {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-size: var(--fs-sm);
-    color: var(--text-muted);
-  }
-
-  .btn-district-explore { font-size: var(--fs-sm); padding: 8px 12px; white-space: nowrap; }
-
-  /* 3대 시장 그리드 (태블릿 2단 + 3번째 카드 풀와이드 -> 데스크톱 3단) */
-  .markets-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--card-gap);
-  }
-
-  @media (min-width: 640px) and (max-width: 1023px) {
-    .markets-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .markets-grid > .market-card:nth-child(3):last-child {
-      grid-column: 1 / -1;
-    }
-    .specialties-grid > .specialty-card:nth-child(5):last-child {
-      grid-column: 1 / -1;
-      max-width: 520px;
-      width: 100%;
-      justify-self: center;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .markets-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  .market-card {
-    background: #FFFFFF;
-    border: 1px solid var(--color-border);
-    border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
-  }
-
-  .market-media-link {
-    position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 800 / 520;
-    height: auto;
-    background: #E2E8F0;
-    overflow: hidden;
-  }
-
-  .market-body {
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    flex: 1;
-  }
-
-  .m-card-header {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .m-name {
-    font-size: var(--fs-md);
-    font-weight: var(--fw-bold);
-    color: #0F172A;
-  }
-
-  .m-name-ja {
-    font-family: var(--font-sans);
-    font-size: var(--fs-sm);
-    color: var(--text-muted);
-  }
-
-  .m-history {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    font-size: var(--fs-base);
-    color: var(--text-sub);
-    line-height: var(--lh-ui);
-  }
-
-  .m-hist-badge {
-    background: #FEF3C7;
-    color: #92400E;
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-bold);
-    padding: 1px 5px;
-    border-radius: 3px;
-    flex-shrink: 0;
-  }
-
-  .m-features {
-    font-size: var(--fs-base);
-    color: #334155;
-    line-height: var(--lh-body);
-  }
-
-  .m-food-box {
-    background: #FFFBEB;
-    border-left: 3px solid #F59E0B;
-    padding: 8px 12px;
-    font-size: var(--fs-base);
-    color: #78350F;
-    line-height: var(--lh-ui);
-  }
-
-  .food-label {
-    font-weight: var(--fw-bold);
-  }
-
-  .m-access {
-    font-size: var(--fs-sm);
-    color: var(--text-muted);
-    margin-top: auto;
-    display: flex;
-    gap: 4px;
-  }
-
-  /* 특산물 그리드 (태블릿 세로형 2단 -> 데스크톱 가로형 2단) */
-  .specialties-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--card-gap);
-  }
-
-  @media (min-width: 640px) {
-    .specialties-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .specialty-card {
-    background: #FFFFFF;
-    border: 1px solid var(--color-border);
-    border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
-  }
-
-  .spec-media {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 800 / 520;
-    height: auto;
-    background: #E2E8F0;
-    flex-shrink: 0;
-    overflow: hidden;
-  }
-
-  .spec-cat-floating {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-regular);
-    color: #FFFFFF;
-    background: rgba(30, 41, 59, 0.88);
-    padding: 3px 8px;
-    border-radius: 4px;
-    backdrop-filter: blur(4px);
-  }
-
-  .spec-body {
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex: 1;
-  }
-
-  .spec-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .spec-ko {
-    font-size: var(--fs-md);
-    font-weight: var(--fw-bold);
-    color: #0F172A;
-  }
-
-  .spec-ja {
-    font-family: var(--font-sans);
-    font-size: var(--fs-sm);
-    color: var(--text-muted);
-  }
-
-  .spec-origin {
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-regular);
-    color: var(--color-vermilion-text);
-  }
-
-  .spec-desc {
-    font-size: var(--fs-base);
-    color: #334155;
-    line-height: var(--lh-body);
-  }
-
-  .spec-tip {
-    background: #F0FDF4;
-    border: 1px solid #BBF7D0;
-    border-radius: 6px;
-    padding: 8px 10px;
-    font-size: var(--fs-sm);
-    color: #166534;
-    line-height: var(--lh-ui);
-    margin-top: auto;
-  }
-
-  .tip-badge {
-    font-weight: var(--fw-bold);
-    display: inline-block;
-    margin-right: 4px;
-  }
-</style>

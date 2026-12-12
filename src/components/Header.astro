@@ -6,9 +6,9 @@
     <div class="container header-container">
       <div class="header-brand">
         <a href="/" class="logo-link">
-          <span class="lantern-icon" aria-hidden="true">🏮</span>
+          <span class="brand-mark" aria-hidden="true"></span>
           <div class="brand-text">
-            <span class="sub-title">친구처럼 들려주는 오사카 음식·역사·골목</span>
+            <span class="sub-title">오사카 음식·역사·골목 가이드</span>
             <span class="main-title">알면 맛있는 오사카</span>
           </div>
         </a>
@@ -21,171 +21,19 @@
       </div>
     </div>
   </div>
-
-  <!-- 노렌 천 커튼 하단 슬릿 포인트 (전통 천 분할 연출) -->
-  <div class="noren-slits" aria-hidden="true">
-    <span class="slit-panel"></span>
-    <span class="slit-panel"></span>
-    <span class="slit-panel"></span>
-    <span class="slit-panel"></span>
-    <span class="slit-panel"></span>
-  </div>
 </header>
-
-<style>
-  .noren-header {
-    position: static;
-    background-color: var(--color-noren);
-  }
-
-  .noren-curtain {
-    padding: 9px 0 8px 0;
-    border-bottom: 2px solid #0F172A;
-  }
-
-  .header-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .header-brand {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .logo-link {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    min-height: var(--tap-min);
-    text-decoration: none;
-  }
-
-  .lantern-icon {
-    font-size: var(--fs-xl);
-    line-height: var(--lh-none);
-    flex-shrink: 0;
-    filter: drop-shadow(0 2px 4px rgba(214, 59, 34, 0.5));
-  }
-
-  .brand-text {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  .sub-title {
-    font-size: var(--fs-xs);
-    color: #94A3B8;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .main-title {
-    font-family: var(--font-serif);
-    font-size: var(--fs-md);
-    font-weight: var(--fw-bold);
-    color: #FFFFFF;
-    line-height: var(--lh-tight);
-    white-space: nowrap;
-    margin: 0;
-  }
-
-  @media (min-width: 640px) {
-    .header-container {
-      gap: 12px;
-    }
-    .logo-link {
-      gap: 10px;
-    }
-    .lantern-icon {
-      font-size: var(--fs-2xl);
-    }
-    .main-title {
-      font-size: var(--fs-lg);
-    }
-  }
-
-  @media (min-width: 768px) {
-    .sub-title {
-      font-size: var(--fs-sm);
-    }
-    .main-title {
-      font-size: var(--fs-xl);
-    }
-    .noren-curtain {
-      padding: 16px 0 12px 0;
-    }
-  }
-
-  .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-
-  .share-btn {
-    min-width: var(--tap-min);
-    padding: 8px 14px;
-    border-radius: 22px;
-    border-color: rgba(255, 255, 255, 0.25);
-    color: #F8FAFC;
-    background: rgba(255, 255, 255, 0.1);
-    white-space: nowrap;
-  }
-
-  @media (min-width: 640px) {
-    .share-btn {
-      padding: 8px 16px;
-    }
-  }
-
-  /* 노렌 하단 슬릿 (천 조각 분할) */
-  .noren-slits {
-    display: flex;
-    height: 6px;
-    background-color: var(--color-noren);
-    padding: 0 4px;
-    gap: 6px;
-  }
-
-  .slit-panel {
-    flex: 1;
-    background-color: #0F172A;
-    border-bottom-left-radius: 2px;
-    border-bottom-right-radius: 2px;
-  }
-</style>
-
 <script>
-  import { toast } from '../scripts/toast';
+  import { shareOrCopy } from '../scripts/share';
 
   const shareBtn = document.getElementById('btn-share-app');
-  if (shareBtn) {
-    shareBtn.addEventListener('click', async () => {
-      const shareData = {
+  shareBtn?.addEventListener('click', () => {
+    void shareOrCopy(
+      {
         title: '《알면 맛있는 오사카》',
-        text: '친구처럼 들려주는 오사카 음식·역사·골목 이야기 & 스마트 가이드',
-        url: window.location.href
-      };
-      if (navigator.share) {
-        try {
-          await navigator.share(shareData);
-        } catch {
-          // 취소 무시
-        }
-      } else {
-        try {
-          await navigator.clipboard.writeText(window.location.href);
-          toast('주소가 복사되었습니다! 카톡이나 메모장에 붙여넣으세요.');
-        } catch {
-          toast('주소 복사에 실패했습니다. 주소창에서 직접 복사해 주세요.');
-        }
-      }
-    });
-  }
+        text: '오사카 음식·역사·골목 이야기 & 스마트 가이드',
+        url: window.location.href,
+      },
+      '주소가 복사되었습니다. 단톡방이나 메모장에 붙여넣으세요.'
+    );
+  });
 </script>

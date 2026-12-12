@@ -1,24 +1,34 @@
 {
   "name": "osaka-story",
-  "version": "1.0.0",
-  "description": "알면 맛있는 오사카 — 친구처럼 들려주는 오사카 음식·역사·골목 이야기",
+  "version": "4.0.0",
+  "private": true,
+  "description": "알면 맛있는 오사카 — 친구처럼 들려주는 오사카 음식·역사·골목 이야기 (Astro 7 SSG + Tailwind CSS v4 + Zod v4 + Cloudflare Workers)",
   "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev --host 127.0.0.1",
+    "start": "npm run dev",
+    "check": "tsc --noEmit && ASTRO_TELEMETRY_DISABLED=1 astro check",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview --host 127.0.0.1",
+    "verify:css": "node scripts/verify-css-architecture.mjs",
+    "verify:arch": "node --experimental-strip-types scripts/verify-architecture.mjs",
     "audit:mobile": "node scripts/audit-mobile.mjs",
-    "deploy": "npm run build && npm run audit:mobile && npx --yes wrangler deploy",
-    "lint:css": "stylelint \"src/**/*.astro\"",
-    "prebuild": "npm run lint:css",
+    "verify": "npm run check && npm run build && npm run verify:css && npm run verify:arch && npm run audit:mobile",
+    "deploy": "npm run verify && npx --yes wrangler deploy",
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "pretendard": "^1.3.9",
+    "zod": "^4.1.12"
   },
   "devDependencies": {
-    "postcss-html": "^2.0.1",
-    "stylelint": "^18.1.0"
+    "@astrojs/check": "^0.9.4",
+    "@tailwindcss/vite": "^4.1.18",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^5.9.3"
   }
 }

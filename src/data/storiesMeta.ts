@@ -1,9 +1,4 @@
-export interface StoryChapterMeta {
-  shortTab: string;
-  heroImg: string;
-  subheadings: string[];
-  paraPhotos: { img: string; caption: string }[];
-}
+import type { StoryChapterMeta } from './types';
 
 export const chapterMeta: Record<string, StoryChapterMeta> = {
   'prologue': {

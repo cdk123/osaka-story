@@ -1,36 +1,4 @@
-export interface AirportRoute {
-  id: string;
-  nameKo: string;
-  targetDestination: string;
-  duration: string;
-  price: string;
-  features: string[];
-  recommendFor: string;
-}
-
-export interface TransitTip {
-  category: 'subway' | 'bus' | 'taxi';
-  titleKo: string;
-  tips: { title: string; desc: string; warning?: boolean }[];
-}
-
-export interface SignboardItem {
-  kanji: string;
-  kana: string;
-  pronounceKo: string;
-  meaningKo: string;
-  usageContext: string;
-  colorType: 'green' | 'red' | 'yellow' | 'blue';
-}
-
-export interface EtiquetteRule {
-  num: number;
-  titleKo: string;
-  ruleJa?: string;
-  summary: string;
-  detailedGuide: string;
-  icon: string;
-}
+import type { AirportRoute, EtiquetteRule, SignboardItem, TransitTip } from './types';
 
 export const airportRoutes: AirportRoute[] = [
   {
@@ -123,7 +91,7 @@ export const transitTips: TransitTip[] = [
         warning: true
       },
       {
-        title: '⚠️ 일본 일반 택시는 최대 4인까지만 탑승 가능!',
+        title: '일본 일반 택시는 최대 4인까지만 탑승 가능!',
         desc: '운전기사 외 승객 정원이 최대 4인이므로, 5인 이상 일행은 택시 2대로 나누어 타거나 Uber 앱으로 대형 밴(Uber XL)을 호출해야 합니다.',
         warning: true
       }
@@ -196,47 +164,41 @@ export const etiquetteRules: EtiquetteRule[] = [
     titleKo: '입구에서 손가락으로 인원수를 알리고 대기하기',
     ruleJa: '何名様ですか？ (몇 분이십니까?)',
     summary: '빈 테이블이 보여도 불쑥 걸어 들어가지 마세요.',
-    detailedGuide: '가게 문을 열고 들어가면 직원이 “난메-사마데스카?(몇 분이십니까?)”라고 묻습니다. 이때 손가락으로 인원수를 표시하고 직원이 자리를 안내해 줄 때까지 입구에서 기다리는 것이 일본 외식의 첫 번째 예절입니다.',
-    icon: '✋'
+    detailedGuide: '가게 문을 열고 들어가면 직원이 “난메-사마데스카?(몇 분이십니까?)”라고 묻습니다. 이때 손가락으로 인원수를 표시하고 직원이 자리를 안내해 줄 때까지 입구에서 기다리는 것이 일본 외식의 첫 번째 예절입니다.'
   },
   {
     num: 2,
     titleKo: '물수건(오시보리)은 오직 ‘손’만 닦기',
     ruleJa: 'おしぼり (오시보리)',
     summary: '얼굴이나 목, 땀, 식탁을 닦지 마세요.',
-    detailedGuide: '자리에 앉으면 따뜻하거나 차가운 물수건을 건네줍니다. 이것은 음식을 먹기 전 오직 손을 깨끗이 닦는 용도입니다. 식탁에 국물이 튀었을 때는 직원을 불러 티슈나 행주를 요청하세요.',
-    icon: '🧼'
+    detailedGuide: '자리에 앉으면 따뜻하거나 차가운 물수건을 건네줍니다. 이것은 음식을 먹기 전 오직 손을 깨끗이 닦는 용도입니다. 식탁에 국물이 튀었을 때는 직원을 불러 티슈나 행주를 요청하세요.'
   },
   {
     num: 3,
     titleKo: '이자카야 자릿세 안주 ‘오토시(お通し)’ 이해하기',
     ruleJa: 'お通し (오토시 / 자릿세 기본 안주)',
     summary: '주문하지 않은 작은 반찬이 나와도 당황하지 마세요.',
-    detailedGuide: '저녁 주점(이자카야)에 가면 주문하지 않은 작은 조림이나 무침 안주가 인원수대로 나옵니다. 1인당 약 300~500엔 정도의 자릿세(테이블 차지) 개념으로 합법적인 일본의 음주 문화입니다.',
-    icon: '🍶'
+    detailedGuide: '저녁 주점(이자카야)에 가면 주문하지 않은 작은 조림이나 무침 안주가 인원수대로 나옵니다. 1인당 약 300~500엔 정도의 자릿세(테이블 차지) 개념으로 합법적인 일본의 음주 문화입니다.'
   },
   {
     num: 4,
     titleKo: '국물 그릇은 손에 들고 마시기 & 면치기 소리',
     ruleJa: '器を持って食べる (그릇을 들고 먹기)',
     summary: '고개 숙여 밥그릇에 입을 대는 것은 금기, 그릇을 가슴 높이로 들고 드세요.',
-    detailedGuide: '한국에서는 밥그릇을 들고 먹으면 복 달아난다고 하지만, 일본에서는 밥공기나 국그릇을 손에 들지 않고 고개를 숙여 식탁에 입을 대고 먹는 것(이누구이, 犬食い)을 큰 결례로 봅니다. 우동·라멘을 후루룩 소리 내어 먹는 것은 면에 공기와 육수를 함께 넣어 풍미를 돋우는 자연스러운 행동입니다.',
-    icon: '🍜'
+    detailedGuide: '한국에서는 밥그릇을 들고 먹으면 복 달아난다고 하지만, 일본에서는 밥공기나 국그릇을 손에 들지 않고 고개를 숙여 식탁에 입을 대고 먹는 것(이누구이, 犬食い)을 큰 결례로 봅니다. 우동·라멘을 후루룩 소리 내어 먹는 것은 면에 공기와 육수를 함께 넣어 풍미를 돋우는 자연스러운 행동입니다.'
   },
   {
     num: 5,
     titleKo: '돈과 카드는 접시(카루톤) 위에 올려놓기 & No Tip',
     ruleJa: 'カルトン (카루톤 / 계산 트레이)',
     summary: '직원 손에 직접 돈을 쥐여주지 마세요. 팁은 절대 주지 않습니다.',
-    detailedGuide: '계산대에는 작은 플라스틱이나 스테인리스 쟁반(카루톤)이 있습니다. 현금이나 카드는 반드시 이 접시 위에 가지런히 올려두세요. 직원이 거스름돈을 줄 때도 접시 위에 영수증과 함께 올려줍니다. 일본은 팁 문화가 없으므로 계산서 금액만 정확히 지불하시면 됩니다.',
-    icon: '💳'
+    detailedGuide: '계산대에는 작은 플라스틱이나 스테인리스 쟁반(카루톤)이 있습니다. 현금이나 카드는 반드시 이 접시 위에 가지런히 올려두세요. 직원이 거스름돈을 줄 때도 접시 위에 영수증과 함께 올려줍니다. 일본은 팁 문화가 없으므로 계산서 금액만 정확히 지불하시면 됩니다.'
   },
   {
     num: 6,
     titleKo: '에스컬레이터는 ‘오른쪽’에 서기 (오사카만의 독자 규칙!)',
     ruleJa: 'エスカレーターは右立ち (에스컬레이터 오른쪽 서기)',
     summary: '도쿄는 왼쪽이지만, 오사카는 전 세계 및 한국과 같이 오른쪽에 섭니다.',
-    detailedGuide: '도쿄나 홋카이도는 에스컬레이터 탈 때 왼쪽에 서고 오른쪽을 비워두지만, 오사카는 1970년 오사카 만국박람회 당시 글로벌 표준을 수용하여 오른쪽에 서고 왼쪽을 바쁜 사람을 위해 비워둡니다. 오사카에 도착하자마자 에스컬레이터 오른쪽 줄에 서시면 바로 현지인이 됩니다!',
-    icon: '🚇'
+    detailedGuide: '도쿄나 홋카이도는 에스컬레이터 탈 때 왼쪽에 서고 오른쪽을 비워두지만, 오사카는 1970년 오사카 만국박람회 당시 글로벌 표준을 수용하여 오른쪽에 서고 왼쪽을 바쁜 사람을 위해 비워둡니다. 오사카에 도착하자마자 에스컬레이터 오른쪽 줄에 서시면 바로 현지인이 됩니다!'
   }
 ];

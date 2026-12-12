@@ -24,7 +24,7 @@ document.addEventListener('click', (e) => {
       speakBtn.setAttribute('data-orig-html', speakBtn.innerHTML);
     }
     const origHtml = speakBtn.getAttribute('data-orig-html');
-    speakBtn.textContent = '🔊 재생 중...';
+    speakBtn.textContent = '재생 중...';
 
     const restore = () => {
       if (origHtml !== null) speakBtn.innerHTML = origHtml;

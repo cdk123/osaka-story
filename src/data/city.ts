@@ -1,51 +1,4 @@
-export interface CityStats {
-  label: string;
-  osakaCity: string;
-  osakaPrefecture: string;
-  busanCompare: string;
-  note: string;
-}
-
-export interface CityDistrict {
-  id: string;
-  nameKo: string;
-  nameJa: string;
-  characterKo: string;
-  highlights: string[];
-  subwayStations: string[];
-  description: string;
-  color: string;
-  image: string;
-  googleQuery: string;
-  jumpTab: 'explore' | 'spots';
-  jumpFilter: string;
-  jumpLabel: string;
-}
-
-export interface TraditionalMarket {
-  nameKo: string;
-  nameJa: string;
-  historyKo: string;
-  featuresKo: string;
-  signatureFoods: string[];
-  access: string;
-  image: string;
-  googleQuery: string;
-  placeId?: string;
-  placeLabel?: string;
-}
-
-export interface SpecialtyItem {
-  nameKo: string;
-  nameJa: string;
-  category: string;
-  descriptionKo: string;
-  originArea: string;
-  tip: string;
-  image: string;
-  placeId?: string;
-  placeLabel?: string;
-}
+import type { CityDistrict, SpecialtyItem, StoryTeaser, TraditionalMarket } from './types';
 
 export const busanComparison = {
   title: '오사카는 부산보다 얼마나 크고 작을까?',
@@ -85,7 +38,6 @@ export const districts: CityDistrict[] = [
     highlights: ['JR 오사카역 & 우메다 던전', '한큐·한신 백화점 데파치카', '나카자키초 목조 고택 골목', '나카노시마 중앙공회당 수변 야경'],
     subwayStations: ['우메다역', '오사카역', '나카자키초역', '기타하마역'],
     description: '오사카의 북쪽 관문이자 비즈니스·패션의 최첨단 구역입니다. 거대한 백화점 식당가와 지하철 미로 지하상가가 펼쳐지는 동시에, 도보 10분 거리에 1920년대 목조 주택이 살아있는 나카자키초와 물길을 따라 유럽풍 근대 건축이 늘어선 나카노시마가 펼쳐집니다.',
-    color: '#1E293B',
     image: '/images/city/district-kita.jpg',
     googleQuery: '梅田 大阪駅 グランフロント大阪',
     jumpTab: 'explore',
@@ -100,7 +52,6 @@ export const districts: CityDistrict[] = [
     highlights: ['글리코상 & 도톤보리 운하', '호젠지 요코초 물뿌리기 돌바닥', '신사이바시스지 아케이드', '센니치마에 도구야스지 주방거리'],
     subwayStations: ['난바역', '신사이바시역', '닛폰바시역'],
     description: '오사카 여행의 상징이자 미식의 심장부입니다. 타코야키, 오코노미야키, 쿠시카츠 냄새가 거리를 가득 채우고, 좁은 골목길 호젠지 요코초에는 100년 넘은 와규·단팥죽 노포들이 불을 밝힙니다.',
-    color: '#D63B22',
     image: '/images/city/district-minami.jpg',
     googleQuery: '道頓堀 難波 心斎橋',
     jumpTab: 'explore',
@@ -115,7 +66,6 @@ export const districts: CityDistrict[] = [
     highlights: ['오사카성 천수각 & 해자', '가라호리 상점가 언덕길', '복합문화공간 렌(練) & 에쿠추아', '300년 장어 명가 본가 시바토'],
     subwayStations: ['오사카조코엔역', '다니마치4초메역', '마츠야마치역'],
     description: '오사카의 역사가 깃든 행정·문화의 축입니다. 오사카성을 중심으로 남쪽 가라호리 지역은 전쟁의 피해를 면해 오사카 원래의 경사 지형과 100년 전 목조 연립주택이 감각적인 공방거리로 숨 쉬고 있습니다.',
-    color: '#785204',
     image: '/images/city/district-chuo.jpg',
     googleQuery: '大阪城公園 空堀商店街',
     jumpTab: 'explore',
@@ -130,7 +80,6 @@ export const districts: CityDistrict[] = [
     highlights: ['츠텐카쿠 전망대 & 빌리켄 신상', '원조 쿠시카츠 거리', '아베노 하루카스 300 전망대', '시텐노지 1400년 사찰'],
     subwayStations: ['텐노지역', '에비스초역', '도부츠엔마에역'],
     description: '1912년 파리의 에펠탑을 모티브로 세워진 츠텐카쿠 탑과 서민들의 꼬치튀김(쿠시카츠)이 탄생한 레트로의 성지 신세카이, 그리고 건너편에 서일본 최고층(높이 300m · 일본 2위) 초현대 빌딩 아베노 하루카스가 극적인 시간 여행을 선사합니다.',
-    color: '#854D0E',
     image: '/images/city/district-tennoji.jpg',
     googleQuery: '新世界 通天閣 天王寺',
     jumpTab: 'spots',
@@ -145,7 +94,6 @@ export const districts: CityDistrict[] = [
     highlights: ['소라니와 온천 루프탑 족욕', '가이유칸 (세계 최대급 수족관)', '유니버설 스튜디오 재팬(USJ)', '덴포잔 대관람차 바다 조망'],
     subwayStations: ['벤텐초역', '오사카코역', '유니버설시티역'],
     description: '오사카만이 시원하게 펼쳐지는 수변 휴식처입니다. 유카타를 입고 16세기 에도 거리를 거닐 수 있는 소라니와 온천과 고래상어가 헤엄치는 가이유칸 수족관이 있어 가족 단위 힐링 코스로 완벽합니다.',
-    color: '#2563EB',
     image: '/images/places/soraniwa-onsen.jpg',
     googleQuery: '空庭温泉 OSAKA BAY TOWER 大阪港',
     jumpTab: 'spots',
@@ -160,7 +108,6 @@ export const districts: CityDistrict[] = [
     highlights: ['미노오 폭포 피톤치드 산책길', '모미지 덴푸라 (단풍잎 튀김)', '사카이 수제 주방칼(타워 나이프)', '130년 센슈 타올 & 센슈 물가지'],
     subwayStations: ['한큐 미노오역', '난카이 사카이역', '간사이공항역'],
     description: '오사카의 북쪽 끝과 남쪽 끝에 위치한 숨은 보물입니다. 북부 호쿠세츠는 맑은 물과 계곡 폭포의 힐링을, 남부 센슈와 사카이는 일본 최고의 장인 식도와 1초 흡수 수건의 산지로서 여행의 깊이를 더해줍니다.',
-    color: '#15803D',
     image: '/images/places/minoh-waterfall.jpg',
     googleQuery: '箕面大滝 箕面公園',
     jumpTab: 'spots',
@@ -264,4 +211,73 @@ export const specialties: SpecialtyItem[] = [
     placeId: 'sakai-knives',
     placeLabel: '600년 전통 사카이 수제 주방칼 보기 →'
   }
+];
+
+export const storyTeasers: StoryTeaser[] = [
+  {
+    badge: '거리 미스터리 & 예술',
+    title: '왜 호젠지 절의 불상은 온몸이 초록 이끼로 덮여 있고, 신세카이 ‘빌리켄’은 발바닥이 닳았을까?',
+    summary: '1945년 대공습 불바다 속에서 홀로 살아남은 부동명왕에게 한 여인이 국자로 물을 끼얹으며 소원을 빈 것이 80년 초록 이끼 갑옷이 되었고, 1912년 미국에서 건너온 빌리켄은 발바닥을 간지럽히면 복을 준다는 전설로 오사카의 수호신이 되었습니다.',
+    image: '/images/places/hozenji-bunraku.jpg',
+    imageAlt: '호젠지 초록 이끼 부동명왕',
+    storyHref: '/stories/chapter-7/',
+    storyLabel: '제7장 거리 전설 읽기',
+    placeId: 'hozenji-bunraku',
+    placeLabel: '호젠지·분라쿠 보기 →',
+  },
+  {
+    badge: '인류를 바꾼 오사카 발명',
+    title: '인류 최초의 ‘인스턴트 라면·컵누들’과 ‘자동개찰구·캡슐호텔’은 왜 오사카에서 발명됐을까?',
+    summary: '1958년 오사카 이케다시의 뒷마당 오두막에서 안도 모모후쿠가 아내가 튀기던 채소 덴푸라를 보고 발명한 ‘치킨라멘’, 1967년 세계 최초 철도 자동개찰구, 1979년 세계 최초 캡슐호텔까지 실용 발명품의 수도 오사카를 만나보세요.',
+    image: '/images/places/cupnoodles-museum-ikeda.jpg',
+    imageAlt: '컵누들 뮤지엄 오사카 이케다',
+    storyHref: '/stories/chapter-7/',
+    storyLabel: '제7장 발명 이야기 읽기',
+    placeId: 'cupnoodles-museum-ikeda',
+    placeLabel: '컵누들 발명관 보기 →',
+  },
+  {
+    badge: '다도 혁명 & 명건축',
+    title: '도요토미 히데요시의 황금 다실에 맞선 오사카 상인 ‘센노 리큐’와 복서 출신 건축가 ‘안도 다다오’',
+    summary: '무사도 칼을 풀고 기어들어오게 만든 사카이 상인 센노 리큐의 약 한 평(다다미 2장)짜리 다실 혁명, 전 재산 100만 엔을 시민에게 기부해 세운 나카노시마 중앙공회당, 그리고 복서에서 세계 건축 거장이 된 안도 다다오의 발자취입니다.',
+    image: '/images/places/nakanoshima-culture.jpg',
+    imageAlt: '나카노시마 중앙공회당과 다도 문화',
+    storyHref: '/stories/chapter-8/',
+    storyLabel: '제8장 문화·건축 읽기',
+    placeId: 'nakanoshima-culture',
+    placeLabel: '나카노시마 상세 보기 →',
+  },
+  {
+    badge: '연말연시 술통의 유래',
+    title: '신사와 가게 앞에 쌓인 ‘짚 감은 술통(코모다루)’과 막내부터 마시는 새해 술',
+    summary: '에도 시대 오사카 이타미·나다의 명주를 배에 실어 도쿄로 보낼 때 삼나무 통이 깨지지 않도록 짚(코모)으로 감싼 데서 유래했습니다. 12월 31일 자정엔 나무망치로 술뚜껑을 깨는 ‘카가미비라키’를 열고 새해 아침엔 약초주 ‘오토소’를 나눕니다.',
+    image: '/images/dec/dec-komodaru.jpg',
+    imageAlt: '짚을 감은 연말연시 술통 코모다루',
+    storyHref: '/december/',
+    storyLabel: '12월 연말연시 스토리 읽기',
+    placeId: 'osaka-sake-jizake',
+    placeLabel: '오사카 명주 도감 보기 →',
+  },
+  {
+    badge: '370년 오사카 초밥의 비밀',
+    title: '도쿄가 주먹초밥(니기리)이라면, 오사카는 왜 네모난 ‘판초밥(하코즈시)’일까?',
+    summary: '냉장고가 없던 에도 시대, 상인들이 연극을 보거나 귀한 손님에게 선물하기 위해 나무틀(하코)에 초밥과 찐 도미·새우·붕장어를 겹겹이 눌러 담아 보석처럼 썰어낸 예술 초밥입니다.',
+    image: '/images/places/sushiman.jpg',
+    imageAlt: '오사카 전통 판초밥 하코즈시',
+    storyHref: '/stories/chapter-1/',
+    storyLabel: '제1장 스토리 전문 읽기',
+    placeId: 'sushiman',
+    placeLabel: '1653년 창업 스시만 보기 →',
+  },
+  {
+    badge: '1925년 대오사카의 정(情)',
+    title: '전 세계 오므라이스는 왜 1925년 오사카의 작은 양식당에서 탄생했을까?',
+    summary: '소화불량으로 매일 오믈렛과 흰 밥만 시키던 단골손님을 안타깝게 여긴 주방장이 케첩 볶음밥을 얇은 달걀지단으로 감싸 내어준 배려가 인류 최초의 ‘오므라이스(Omu + Rice)’가 되었습니다.',
+    image: '/images/places/hokkyokusei-omurice.jpg',
+    imageAlt: '1925년 세계 최초 오므라이스',
+    storyHref: '/stories/chapter-2/',
+    storyLabel: '제2장 스토리 전문 읽기',
+    placeId: 'hokkyokusei',
+    placeLabel: '원조 호쿄쿠세이 보기 →',
+  },
 ];

@@ -165,7 +165,7 @@ export const places: Place[] = [
     companions: ['family', 'youth', 'solo'],
     badges: ['元祖', '名物', '老舗'],
     survivalBadges: [
-      { label: '⚠️ 14:30 점심 마감 주의', type: 'time', tooltip: '영업시간 10:30~14:30 (재료 소진 시 조기 마감)' },
+      { label: '14:30 점심 마감 주의', type: 'time', tooltip: '영업시간 10:30~14:30 (재료 소진 시 조기 마감)'},
       { label: '화요일 정기휴무', type: 'notice', tooltip: '방문 요일 필히 확인' },
       { label: '웨이팅 30~50분', type: 'wait', tooltip: '오픈 전인 10:10 도착 권장' },
       { label: '현금 결제 권장', type: 'cash', tooltip: '소규모 전통 노포이므로 현금 지참' }
@@ -180,7 +180,7 @@ export const places: Place[] = [
     addressKo: '오사카시 주오구 난바센니치마에 8-1',
     phone: '06-6633-6861',
     openHours: '10:30~14:30 (화요일 휴무, 재료 소진 시 마감)',
-    googleQuery: '千とせ 本店',
+    googleQuery: '千とせ 本店 大阪 難波',
     officialUrl: 'https://chitose-nikusui.com/',
     image: '/images/places/chitose.jpg',
     fingerOrderItems: [
@@ -385,14 +385,14 @@ export const places: Place[] = [
     badges: ['元祖', '老舗', '匠人'],
     survivalBadges: [
       { label: '1841년 하코즈시(판초밥) 유래 정본', type: 'notice', tooltip: '오사카 상자초밥을 예술의 경지로 정립한 역사적 발상지' },
-      { label: '⚠️ 본점 휴업 (스시만·타코타케 방문 추천)', type: 'wait', tooltip: '현재 본점은 후계자 부재로 휴업 중이므로 실제 식사·포장은 아래 현역 노포 [스시만] 또는 [타코타케]를 이용하세요' }
+      { label: '본점 휴업 (스시만·타코타케 방문 추천)', type: 'wait', tooltip: '현재 본점은 후계자 부재로 휴업 중이므로 실제 식사·포장은 아래 현역 노포 [스시만] 또는 [타코타케]를 이용하세요'}
     ],
     station: '요도야바시역 또는 혼마치역 도보 5분',
     rating: 4.6,
     priceRange: '¥2,500 ~ ¥5,000',
     signatureMenu: '하코즈시 (2단 상자 누름초밥 — 도미·아나고·새우·계란)',
     story: '도쿄의 손 쥔 초밥(니기리즈시)이 유행하기 훨씬 전부터 오사카 상인들이 나무틀에 밥과 생선을 넣고 꾹 눌러 만든 오사카 전통 상자초밥(하코즈시)의 시초이자 상징입니다. "작은 나무 상자(寸胴) 안에 호사스러움을 담는다"는 말의 어원이 된 역사적 노포입니다.',
-    tip: '⚠️ 현재 혼마치 본점은 7대 당주 이후 휴업 상태입니다. 오사카 전통 판초밥(하코즈시·바테라)을 실제로 맛보시려면 바로 이어서 소개하는 1653년 창업 〈스시만(すし萬)〉이나 1831년 창업 〈타코타케(たこ竹)〉를 방문하세요!',
+    tip: '현재 혼마치 본점은 7대 당주 이후 휴업 상태입니다. 오사카 전통 판초밥(하코즈시·바테라)을 실제로 맛보시려면 바로 이어서 소개하는 1653년 창업 〈스시만(すし萬)〉이나 1831년 창업 〈타코타케(たこ竹)〉를 방문하세요!',
     addressJa: '大阪府大阪市中央区淡路町3-4-14',
     addressKo: '오사카시 주오구 아와지마치 3-4-14',
     phone: '06-6231-7181',
@@ -504,7 +504,7 @@ export const places: Place[] = [
     addressKo: '오사카시 주오구 고라이바시 2-5-2',
     phone: '06-6231-4810',
     openHours: '11:00~14:30 / 17:00~21:00 (일·공휴일 휴무)',
-    googleQuery: '本家柴藤',
+    googleQuery: '本家柴藤 大阪 高麗橋',
     officialUrl: 'https://www.shibato.net/',
     image: '/images/places/honke-shibato.jpg',
     fingerOrderItems: [
@@ -740,7 +740,7 @@ export const places: Place[] = [
     companions: ['family', 'youth', 'solo', 'adult'],
     badges: ['元祖', '名物', '老舗'],
     survivalBadges: [
-      { label: '⚠️ 육류 국내 반입 금지(검역)', type: 'notice', tooltip: '돼지고기 만두이므로 한국 귀국 시 위탁/기내 반입 절대 불가 (현지에서 다 먹기!)' },
+      { label: '육류 국내 반입 금지(검역)', type: 'notice', tooltip: '돼지고기 만두이므로 한국 귀국 시 위탁/기내 반입 절대 불가 (현지에서 다 먹기!)'},
       { label: '본점 2층 정통 중식당 운영', type: 'seat', tooltip: '테이크아웃 줄 말고 2층 식당으로 올라가면 앉아서 요리 식사 가능' },
       { label: '슈마이(새우·고기) 필수', type: 'hack', tooltip: '왕만두(부타만)만큼 슈마이가 엄청나게 맛있음' }
     ],
@@ -754,7 +754,7 @@ export const places: Place[] = [
     addressKo: '오사카시 주오구 난바 3-6-3',
     phone: '06-6641-0551',
     openHours: '10:00~21:30 (제1·제3 화요일 휴무, 12월은 12/31만 휴무)',
-    googleQuery: '551蓬莱 本店',
+    googleQuery: '551蓬莱 本店 大阪 難波',
     officialUrl: 'https://www.551horai.co.jp/',
     image: '/images/places/horai-551.jpg',
     fingerOrderItems: [
@@ -873,7 +873,7 @@ export const places: Place[] = [
   },
   {
     id: 'takoyaki-wanaka',
-    nameKo: '타코야키 도라쿠 와나카 (わなか)',
+    nameKo: '타코야키 도라쿠 와나카',
     nameJa: 'たこ焼道楽 わなか',
     nameKana: '타코야키 도라쿠 와나카',
     branchKo: '센니치마에 본점',
@@ -909,7 +909,7 @@ export const places: Place[] = [
   },
   {
     id: 'bubutei',
-    nameKo: '부부테이 (ぶぶ亭)',
+    nameKo: '부부테이',
     nameJa: 'ぶぶ亭',
     nameKana: '부부테이',
     branchKo: '우메다 한큐삼번가점',
@@ -1137,7 +1137,7 @@ export const places: Place[] = [
     companions: ['family', 'youth', 'solo'],
     badges: ['名物', '元祖'],
     survivalBadges: [
-      { label: '⚠️ 웨이팅 치트키: 2개 줄 구분!', type: 'hack', tooltip: '① 방금 구운 종 치는 줄(대기 20분) vs ② 이미 구워져 식은 포장 줄(대기 0분, 바로 구매 가능)' },
+      { label: '웨이팅 치트키: 2개 줄 구분!', type: 'hack', tooltip: '① 방금 구운 종 치는 줄(대기 20분) vs ② 이미 구워져 식은 포장 줄(대기 0분, 바로 구매 가능)'},
       { label: '1층 갓 구운 종 치는 쇼', type: 'notice', tooltip: '딸랑딸랑 종소리와 함께 리쿠로 아저씨 얼굴 인두 낙관 퍼포먼스' },
       { label: '가성비 극강 (1판 ¥1,165)', type: 'hack', tooltip: '2026년 11월 24일 인상 후에도 6호 홀케이크 한 판이 1,165엔으로 압도적 가성비' }
     ],
@@ -1437,7 +1437,7 @@ export const places: Place[] = [
     addressKo: '오사카시 주오구 미나미센바 4-9-3 2F',
     phone: '06-4704-1800',
     openHours: '12:00~19:00',
-    googleQuery: 'wad omotenashi cafe',
+    googleQuery: 'wad omotenashi cafe 大阪 新町',
     officialUrl: 'https://wad-cafe.com/',
     image: '/images/places/wad-cafe.jpg',
     fingerOrderItems: [
@@ -1674,7 +1674,7 @@ export const places: Place[] = [
     companions: ['family', 'adult', 'solo'],
     badges: ['名物', '老舗'],
     survivalBadges: [
-      { label: '⚠️ 동양도자미술관 장기 휴관 (2026.08~2027.04)', type: 'notice', tooltip: '설비 개수 공사로 2026년 8월 3일~2027년 4월경 장기 휴관 중(중앙공회당·공원·어린이 책의 숲은 정상 운영)' },
+      { label: '동양도자미술관 장기 휴관 (2026.08~2027.04)', type: 'notice', tooltip: '설비 개수 공사로 2026년 8월 3일~2027년 4월경 장기 휴관 중(중앙공회당·공원·어린이 책의 숲은 정상 운영)'},
       { label: '1918년 붉은 벽돌 네오르네상스 건물', type: 'hack', tooltip: '강물에 비치는 야경이 환상적인 포토존' },
       { label: '안도 다다오 어린이 책의 숲', type: 'hack', tooltip: '공회당 바로 옆 푸른 사과 조형물과 건축미' }
     ],
@@ -1683,7 +1683,7 @@ export const places: Place[] = [
     priceRange: '공원·공회당 외관 무료 / 미술관 특별전 ¥1,600 (2026.08~2027.04 휴관)',
     signatureMenu: '강변 산책 야경, 안도 다다오 푸른 사과 포토존, 고려청자 순백 전시실(재개관 후)',
     story: '두 개의 강 사이에 떠 있는 섬 나카노시마는 오사카 문화와 역사의 심장부입니다. 오사카 주식 거물 이와모토 에이노스케가 시민을 위해 전 재산을 기부해 세운 붉은 벽돌 중앙공회당과 세계적인 고려청자 컬렉션을 소장한 동양도자미술관이 나란히 자리합니다.',
-    tip: '⚠️ 오사카 시립 동양도자미술관은 설비 개수 공사로 2026년 8월 3일부터 2027년 4월경까지 장기 휴관 중입니다. 해당 기간에는 중앙공회당 야경, 안도 다다오의 ‘어린이 책의 숲’, 그리고 강변 테라스 카페 산책 코스로 즐기세요.',
+    tip: '오사카 시립 동양도자미술관은 설비 개수 공사로 2026년 8월 3일부터 2027년 4월경까지 장기 휴관 중입니다. 해당 기간에는 중앙공회당 야경, 안도 다다오의 ‘어린이 책의 숲’, 그리고 강변 테라스 카페 산책 코스로 즐기세요.',
     addressJa: '大阪府大阪市北区中之島1-1-27',
     addressKo: '오사카시 기타구 나카노시마 1-1-27',
     phone: '06-6208-2002',
@@ -1816,7 +1816,7 @@ export const places: Place[] = [
     badges: ['名物', '匠人'],
     survivalBadges: [
       { label: '미슐랭 빕구르망 돈카츠', type: 'notice', tooltip: '저온 조리로 핑크빛 육즙을 가둔 명품 돈카츠' },
-      { label: '⚠️ 전 12석 · TableCheck 사전 예약 필수', type: 'wait', tooltip: '카운터·테이블 합계 12석으로 협소해 점심·저녁 모두 TableCheck 사전 예약 필수' },
+      { label: '전 12석 · TableCheck 사전 예약 필수', type: 'wait', tooltip: '카운터·테이블 합계 12석으로 협소해 점심·저녁 모두 TableCheck 사전 예약 필수'},
       { label: '트러플 소금 곁들임', type: 'hack', tooltip: '소스 대신 고급 소금에 찍어 고기 본연의 풍미 음미' }
     ],
     station: '키타신치역 도보 3분 / 우메다역 도보 8분',
@@ -1851,7 +1851,7 @@ export const places: Place[] = [
     companions: ['family', 'adult'],
     badges: ['匠人', '元祖', '老舗'],
     survivalBadges: [
-      { label: '⚠️ 위탁수하물 필수 (기내 반입 절대 불가)', type: 'notice', tooltip: '주방칼은 공항 보안 검색 시 기내 반입 금지 품목! 캐리어에 넣어 위탁 수하물로 부칠 것' },
+      { label: '위탁수하물 필수 (기내 반입 절대 불가)', type: 'notice', tooltip: '주방칼은 공항 보안 검색 시 기내 반입 금지 품목! 캐리어에 넣어 위탁 수하물로 부칠 것'},
       { label: '현장 이름 즉석 각인 무료', type: 'hack', tooltip: '칼날에 원하는 이름을 한글/영문/한자로 즉석 무료 각인' },
       { label: '일본 프로 셰프 90% 사용', type: 'notice', tooltip: '600년 전 사무라이 칼 담금질 기술에서 유래한 평생 소장 명품' }
     ],
@@ -2077,7 +2077,7 @@ export const places: Place[] = [
     addressKo: '오사카시 주오구 미나미센바 4-10-26',
     phone: '06-6251-0326',
     openHours: '09:00~18:00',
-    googleQuery: '小倉屋山本 本店',
+    googleQuery: '小倉屋山本 本店 大阪 南船場',
     officialUrl: 'https://risukeno.jp/',
     image: '/images/places/oguraya-yamamoto.jpg',
     fingerOrderItems: [
@@ -3065,7 +3065,7 @@ export const places: Place[] = [
     companions: ['youth', 'family', 'solo'],
     badges: ['名物'],
     survivalBadges: [
-      { label: '🔥 12월 말 방문자 특권! 겨울 한정 ‘그라코로(グラコロ)’', type: 'time', tooltip: '매년 11월 말~1월 초에만 딱 팔고 사라지는 일본 맥도날드 겨울의 상징!' },
+      { label: '12월 말 방문자 특권! 겨울 한정 ‘그라코로(グラコロ)’', type: 'time', tooltip: '매년 11월 말~1월 초에만 딱 팔고 사라지는 일본 맥도날드 겨울의 상징!'},
       { label: '통새우 화이트 크림 그라탕 고로케 + 스팀 버터번', type: 'hack', tooltip: '한국 맥도날드에는 절대 없는 겉바속촉 크림 고로케 버거' },
       { label: '아침 한정 단짠 메이플 팬케이크 ‘맥그리들’ & 삼각초코파이', type: 'hack', tooltip: '아침 10:30까지만 파는 맥그리들과 바삭한 겨울 한정 삼각초코파이도 필수' }
     ],
@@ -3356,7 +3356,7 @@ export const places: Place[] = [
     badges: ['名物'],
     survivalBadges: [
       { label: '생맥주·사시미·안주 200~500엔대 초가성비', type: 'hack', tooltip: '1,000~1,500엔이면 술과 제철 회·튀김을 배불리 즐기는 ‘센베로’ 성지' },
-      { label: '⚠️ 현금 결제 전용 · 전석 금연 · 예약 불가', type: 'notice', tooltip: '카드 불가하므로 1,000엔권 현금을 준비해 1~2인이 가볍게 들르기 최적' },
+      { label: '현금 결제 전용 · 전석 금연 · 예약 불가', type: 'notice', tooltip: '카드 불가하므로 1,000엔권 현금을 준비해 1~2인이 가볍게 들르기 최적'},
       { label: '낮 11시부터 오픈 (우메다 제1~4빌딩 밀집)', type: 'seat', tooltip: '난바에는 지점이 없으며 우메다 오사카역앞 빌딩 지하가 가장 편리' }
     ],
     station: 'JR 오사카역·우메다역 도보 5분 (오사카역앞 제2빌딩 B2F 등 제1~4빌딩 각 지점)',

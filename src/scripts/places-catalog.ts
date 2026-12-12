@@ -1,0 +1,125 @@
+export function initPlacesCatalog() {
+  const filterBar = document.getElementById('catalog-filter-bar');
+  if (!filterBar) return;
+
+  const searchInput = document.getElementById('catalog-search-input') as HTMLInputElement | null;
+  const clearSearchBtn = document.getElementById('btn-clear-search');
+  const areaSelect = document.getElementById('filter-area') as HTMLSelectElement | null;
+  const categorySelect = document.getElementById('filter-category') as HTMLSelectElement | null;
+  const companionSelect = document.getElementById('filter-companion') as HTMLSelectElement | null;
+  const catChips = document.querySelectorAll<HTMLElement>('[data-cat-chip]');
+  const resetBtn = document.getElementById('btn-reset-filters');
+  const resetEmptyBtn = document.getElementById('btn-reset-filters-empty');
+  const matchingCountEl = document.getElementById('matching-count');
+  const noResultsBox = document.getElementById('no-results-box');
+  const sectionBlocks = document.querySelectorAll<HTMLElement>('[data-section-block]');
+
+  function syncChips(selectedCat: string, scrollActive = false) {
+    catChips.forEach((chip) => {
+      const active = chip.getAttribute('data-cat-chip') === selectedCat;
+      chip.classList.toggle('active', active);
+      chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (active && scrollActive) {
+        chip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    });
+  }
+
+  function applyFilters(scrollActiveChip = false) {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    const area = areaSelect?.value || 'all';
+    const cat = categorySelect?.value || 'all';
+    const comp = companionSelect?.value || 'all';
+
+    if (clearSearchBtn) {
+      if (query) clearSearchBtn.removeAttribute('hidden');
+      else clearSearchBtn.setAttribute('hidden', 'true');
+    }
+    syncChips(cat, scrollActiveChip);
+
+    let totalMatched = 0;
+
+    sectionBlocks.forEach((sec) => {
+      const secId = sec.getAttribute('data-section-block') || '';
+      const secGroup = sec.getAttribute('data-section-group') || '';
+      const catMatchesSec = cat === 'all' || cat === secGroup || cat === secId;
+
+      const cards = sec.querySelectorAll<HTMLElement>('.place-card-compact');
+      let secMatched = 0;
+
+      cards.forEach((card) => {
+        const cardArea = card.getAttribute('data-area') || '';
+        const cardComps = (card.getAttribute('data-companions') || '').split(',');
+        const text = (card.textContent || '').toLowerCase();
+
+        const visible =
+          catMatchesSec &&
+          (area === 'all' || cardArea === area) &&
+          (comp === 'all' || cardComps.includes(comp)) &&
+          (!query || text.includes(query));
+
+        if (visible) {
+          card.removeAttribute('hidden');
+          secMatched++;
+          totalMatched++;
+        } else {
+          card.setAttribute('hidden', 'true');
+        }
+      });
+
+      const secCountEl = sec.querySelector(`[data-sec-count="${secId}"]`);
+      if (secCountEl) secCountEl.textContent = String(secMatched);
+
+      if (secMatched > 0) sec.removeAttribute('hidden');
+      else sec.setAttribute('hidden', 'true');
+    });
+
+    if (matchingCountEl) matchingCountEl.textContent = String(totalMatched);
+    if (noResultsBox) {
+      if (totalMatched === 0) noResultsBox.removeAttribute('hidden');
+      else noResultsBox.setAttribute('hidden', 'true');
+    }
+  }
+
+  function resetAll() {
+    if (searchInput) searchInput.value = '';
+    if (areaSelect) areaSelect.value = 'all';
+    if (categorySelect) categorySelect.value = 'all';
+    if (companionSelect) companionSelect.value = 'all';
+    applyFilters();
+  }
+
+  catChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const val = chip.getAttribute('data-cat-chip') || 'all';
+      if (categorySelect) categorySelect.value = val;
+      applyFilters();
+    });
+  });
+
+  searchInput?.addEventListener('input', () => applyFilters());
+  clearSearchBtn?.addEventListener('click', () => {
+    if (searchInput) {
+      searchInput.value = '';
+      searchInput.focus();
+    }
+    applyFilters();
+  });
+  areaSelect?.addEventListener('change', () => applyFilters());
+  categorySelect?.addEventListener('change', () => applyFilters(true));
+  companionSelect?.addEventListener('change', () => applyFilters());
+  resetBtn?.addEventListener('click', resetAll);
+  resetEmptyBtn?.addEventListener('click', resetAll);
+
+  // 초기 URL 쿼리 (?cat=, ?area=) 반영
+  const params = new URLSearchParams(window.location.search);
+  const initCat = params.get('cat');
+  const initArea = params.get('area');
+  if (initCat && categorySelect && [...categorySelect.options].some((o) => o.value === initCat)) {
+    categorySelect.value = initCat;
+  }
+  if (initArea && areaSelect && [...areaSelect.options].some((o) => o.value === initArea)) {
+    areaSelect.value = initArea;
+  }
+  applyFilters();
+}
