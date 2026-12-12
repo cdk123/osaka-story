@@ -5,15 +5,15 @@ export const areaFilterOptions = [
   { value: 'namba', label: '난바·도톤보리' },
   { value: 'shinsaibashi', label: '신사이바시' },
   { value: 'umeda', label: '우메다 (키타)' },
-  { value: 'other', label: '기타 (혼마치/센슈 등)' },
+  { value: 'other', label: '기타·외곽' },
 ] as const;
 
 export const companionFilterOptions = [
   { value: 'all', label: '동행 전체' },
-  { value: 'family', label: '가족·단체 모임(룸/테이블)' },
-  { value: 'youth', label: '트렌디·인기 핫플' },
-  { value: 'adult', label: '전통 미식·술자리' },
-  { value: 'solo', label: '혼밥·빠른 한 끼' },
+  { value: 'family', label: '가족·단체 모임' },
+  { value: 'youth', label: '트렌디·핫플' },
+  { value: 'adult', label: '전통 미식·술' },
+  { value: 'solo', label: '혼밥·간편식' },
 ] as const;
 
 export const catalogSections: CatalogSectionDef[] = [

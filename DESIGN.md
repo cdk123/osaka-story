@@ -92,7 +92,8 @@ layout:
 
 ## Layout
 - **Container & Rhythm:** 최대 폭 `1200px`(`--container-max`), 좌우 여백 `clamp(16px, 4vw, 40px)`(`--container-pad`), 카드 간격 `clamp(16px, 2vw, 24px)`.
-- **360px / 375px 무오버플로우 & 44px 터치 타깃:** 모든 라우트는 최소 `360px` 폭에서 가로 오버플로우 `0px`과 인터랙티브 컨트롤 `min-height: 44px`(`--tap-min`)을 보장한다.
+- **360px / 375px 무오버플로우 & 44px 터치 타깃:** 모든 라우트는 최소 `360px` 폭과 데스크톱(`1280px`)에서 문서·내부 가로 스크롤 `0건`과 인터랙티브 컨트롤 `min-height: 44px`(`--tap-min`)을 보장한다.
+- **No Horizontal Scroll Rails (반응형 목차·필터 원칙):** 다항목 필터·챕터·섹션 목차에 `overflow-x: auto|scroll` 가로 레일을 금지한다. 데스크톱(`768px+`)은 줄바꿈·그리드로 한눈에 펼치고, 모바일(`<768px`)은 공용 접기·펼치기 토글(`.responsive-disclosure`)로 첫 화면 밀림을 방지한다.
 - **Flat Navigation Shell:** 데스크톱(`768px+`)은 플랫 불투명 상단 헤더 + 1줄 탭바, 모바일(`<768px`)은 하단 고정 5대 탭(`60px` + `env(safe-area-inset-bottom)`)으로 구성한다.
 
 ## Elevation & Depth
@@ -121,4 +122,4 @@ layout:
   - 일본어 텍스트에는 반드시 `lang="ja"`를 부여하고, 모든 변경 후 `npm run verify` 전 항목을 통과시킨다.
 - **DON'T:**
   - `10px` 초과 라운드, 알약형 필터 버튼, 평면 카드 그림자, 두꺼운 3~6px 컬러 띠, 장식 그라데이션, 장식 이모지를 사용하지 않는다.
-  - UI 버튼·칩·설명·팁에 볼드(`600+`)를 남발하거나, `.astro` 내 `<style>`·인라인 `style=`·`<script is:inline>`·`!important`·`blur()`를 사용하지 않는다.
+  - UI 버튼·칩·설명·팁에 볼드(`600+`)를 남발하거나, `overflow-x: auto|scroll` 가로 스크롤 레일·`.astro` 내 `<style>`·인라인 `style=`·`<script is:inline>`·`!important`·`blur()`를 사용하지 않는다.

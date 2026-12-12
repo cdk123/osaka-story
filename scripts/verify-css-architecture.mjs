@@ -64,6 +64,9 @@ for (const file of cssFiles) {
   if (/:global\(/i.test(clean)) {
     errors.push(`${rel}: 비표준 Astro :global() 문법 잔존 금지`);
   }
+  if (/overflow-x\s*:\s*(?:auto|scroll)\b/i.test(clean)) {
+    errors.push(`${rel}: 내부 가로 스크롤 레일(overflow-x: auto|scroll) 사용 금지 (줄바꿈·그리드 또는 모바일 접기/펼치기 토글 사용)`);
+  }
 
   for (const m of clean.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)) {
     declaredVars.add(m[1]);
@@ -174,5 +177,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `✅ [verify:css] PASS (CSS ${cssFiles.length}파일 · 토큰 ${declaredVars.size}개 · <style> 0 · 인라인 style/script 0 · !important 0 · blur 0 · 무가드 :hover 0 · 외부 CDN 0)`
+  `✅ [verify:css] PASS (CSS ${cssFiles.length}파일 · 토큰 ${declaredVars.size}개 · <style> 0 · 인라인 style/script 0 · !important 0 · blur 0 · 무가드 :hover 0 · 가로 스크롤 0 · 외부 CDN 0)`
 );

@@ -57,6 +57,28 @@ const placesMap = new Map(places.map((p) => [p.id, p]));
     </div>
   </section>
 
+  <nav class="section-toc-nav responsive-disclosure" aria-label="12월 특집 빠른 이동" data-disclosure-root data-disclosure-autoclose>
+    <button
+      type="button"
+      class="disclosure-toggle"
+      data-disclosure-trigger
+      aria-expanded="false"
+      aria-controls="december-toc-panel"
+    >
+      <span class="disclosure-toggle-meta">
+        <span class="disclosure-toggle-label">빠른 이동</span>
+        <span class="disclosure-toggle-value">연말연시 {decStories.length}대 풍습 · 마쿠도 주문판</span>
+      </span>
+      <span class="disclosure-chevron" aria-hidden="true">▾</span>
+    </button>
+    <div id="december-toc-panel" class="disclosure-panel section-toc-list" data-disclosure-panel>
+      {decStories.map((st) => (
+        <a href={`#dec-story-${st.num}`} class="section-toc-link">{st.num} {st.kicker}</a>
+      ))}
+      <a href="#dec-mcd-special" class="section-toc-link">마쿠도 겨울 한정 주문판</a>
+    </div>
+  </nav>
+
   <!-- 2. 연말연시 5대 테마 스토리 & 화보 에세이 (가게 카드 중복 없이 스토리와 사진에 집중!) -->
   <section class="dec-stories-section">
     {decStories.map((st) => {
@@ -65,7 +87,7 @@ const placesMap = new Map(places.map((p) => [p.id, p]));
         .filter(Boolean);
 
       return (
-        <article class="dec-story-article">
+        <article class="dec-story-article" id={`dec-story-${st.num}`}>
           <div class="ds-media-col">
             <figure class="ds-figure">
               <Image src={img(st.image)} alt={st.title} widths={[400, 800]} sizes="(min-width: 900px) 45vw, 100vw" format="webp" loading="lazy" class="ds-img" />
@@ -126,7 +148,7 @@ const placesMap = new Map(places.map((p) => [p.id, p]));
   <div class="seigaiha-divider"></div>
 
   <!-- 3. 일본 맥도날드(‘마쿠도’) 12월 한정판 스토리 & 실사 도감 + 한글발음·음성 주문판 -->
-  <section class="mcd-special-section">
+  <section class="mcd-special-section" id="dec-mcd-special">
     <div class="sec-head-box">
       <div class="sec-kicker-row">
         <span class="stamp-badge" lang="ja">冬季限定 マクド物語</span>

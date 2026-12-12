@@ -5,9 +5,10 @@ export function initPlacesCatalog() {
   const searchInput = document.getElementById('catalog-search-input') as HTMLInputElement | null;
   const clearSearchBtn = document.getElementById('btn-clear-search');
   const areaSelect = document.getElementById('filter-area') as HTMLSelectElement | null;
-  const categorySelect = document.getElementById('filter-category') as HTMLSelectElement | null;
   const companionSelect = document.getElementById('filter-companion') as HTMLSelectElement | null;
-  const catChips = document.querySelectorAll<HTMLElement>('[data-cat-chip]');
+  const catChips = [...document.querySelectorAll<HTMLButtonElement>('[data-cat-chip]')];
+  const subcatToggle = document.getElementById('btn-subcat-toggle');
+  const subcatLabelEl = document.getElementById('subcat-active-label');
   const resetBtn = document.getElementById('btn-reset-filters');
   const resetEmptyBtn = document.getElementById('btn-reset-filters-empty');
   const matchingCountEl = document.getElementById('matching-count');
@@ -15,16 +16,28 @@ export function initPlacesCatalog() {
   const noResultsBox = document.getElementById('no-results-box');
   const sectionBlocks = document.querySelectorAll<HTMLElement>('[data-section-block]');
 
-  function syncChips(selectedCat: string, scrollActive = false) {
+  const validCats = new Set(catChips.map((chip) => chip.getAttribute('data-cat-chip') || ''));
+  const subcatCount = catChips.filter((chip) => !chip.classList.contains('cat-group-chip')).length;
+  let currentCat = 'all';
+
+  function syncChips(selectedCat: string) {
+    let activeSubLabel = '';
     catChips.forEach((chip) => {
-      const active = chip.getAttribute('data-cat-chip') === selectedCat;
+      const val = chip.getAttribute('data-cat-chip') || '';
+      const active = val === selectedCat;
       chip.classList.toggle('active', active);
       chip.setAttribute('aria-pressed', active ? 'true' : 'false');
-      if (active && scrollActive) {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        chip.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+      if (active && !chip.classList.contains('cat-group-chip')) {
+        const label = chip.getAttribute('data-cat-label') || chip.textContent?.trim() || '';
+        const cnt = chip.querySelector('.chip-cnt')?.textContent?.trim();
+        activeSubLabel = cnt ? `${label} (${cnt}곳)` : label;
       }
     });
+
+    if (subcatLabelEl) {
+      subcatLabelEl.textContent = activeSubLabel || `전체 (${subcatCount}개 분류)`;
+    }
+    subcatToggle?.classList.toggle('has-selection', Boolean(activeSubLabel));
   }
 
   function syncUrlQuery(cat: string, area: string) {
@@ -44,17 +57,17 @@ export function initPlacesCatalog() {
     }
   }
 
-  function applyFilters(scrollActiveChip = false, shouldSyncUrl = true) {
+  function applyFilters(shouldSyncUrl = true) {
     const query = (searchInput?.value || '').trim().toLowerCase();
     const area = areaSelect?.value || 'all';
-    const cat = categorySelect?.value || 'all';
+    const cat = currentCat;
     const comp = companionSelect?.value || 'all';
 
     if (clearSearchBtn) {
       if (query) clearSearchBtn.removeAttribute('hidden');
       else clearSearchBtn.setAttribute('hidden', 'true');
     }
-    syncChips(cat, scrollActiveChip);
+    syncChips(cat);
     if (shouldSyncUrl) syncUrlQuery(cat, area);
 
     let totalMatched = 0;
@@ -115,32 +128,30 @@ export function initPlacesCatalog() {
   }
 
   function resetAll() {
+    currentCat = 'all';
     if (searchInput) searchInput.value = '';
     if (areaSelect) areaSelect.value = 'all';
-    if (categorySelect) categorySelect.value = 'all';
     if (companionSelect) companionSelect.value = 'all';
-    applyFilters(false, true);
+    applyFilters(true);
   }
 
   catChips.forEach((chip) => {
     chip.addEventListener('click', () => {
-      const val = chip.getAttribute('data-cat-chip') || 'all';
-      if (categorySelect) categorySelect.value = val;
-      applyFilters(false, true);
+      currentCat = chip.getAttribute('data-cat-chip') || 'all';
+      applyFilters(true);
     });
   });
 
-  searchInput?.addEventListener('input', () => applyFilters(false, false));
+  searchInput?.addEventListener('input', () => applyFilters(false));
   clearSearchBtn?.addEventListener('click', () => {
     if (searchInput) {
       searchInput.value = '';
       searchInput.focus();
     }
-    applyFilters(false, false);
+    applyFilters(false);
   });
-  areaSelect?.addEventListener('change', () => applyFilters(false, true));
-  categorySelect?.addEventListener('change', () => applyFilters(true, true));
-  companionSelect?.addEventListener('change', () => applyFilters(false, false));
+  areaSelect?.addEventListener('change', () => applyFilters(true));
+  companionSelect?.addEventListener('change', () => applyFilters(false));
   resetBtn?.addEventListener('click', resetAll);
   resetEmptyBtn?.addEventListener('click', resetAll);
 
@@ -148,11 +159,11 @@ export function initPlacesCatalog() {
   const params = new URLSearchParams(window.location.search);
   const initCat = params.get('cat');
   const initArea = params.get('area');
-  if (initCat && categorySelect && [...categorySelect.options].some((o) => o.value === initCat)) {
-    categorySelect.value = initCat;
+  if (initCat && validCats.has(initCat)) {
+    currentCat = initCat;
   }
   if (initArea && areaSelect && [...areaSelect.options].some((o) => o.value === initArea)) {
     areaSelect.value = initArea;
   }
-  applyFilters(Boolean(initCat), false);
+  applyFilters(false);
 }

@@ -31,6 +31,10 @@ const featuredPlaces = chapter
 const prevCh = index > 0 ? stories[index - 1] : null;
 const nextCh = chapter && index < stories.length - 1 ? stories[index + 1] : null;
 const currentId = chapter ? chapter.id : 'special-appendix';
+const totalChapters = stories.length + 1;
+const currentShortLabel = chapter
+  ? `${index === 0 ? '프롤로그' : `${index}장`} · ${meta ? meta.shortTab.split(' · ')[1] : chapter.title}`
+  : `별책 · ${specialThemes.length}대 알짜 비화`;
 const rawDescription = chapter
   ? `${chapter.number}: ${chapter.title} — ${chapter.lead}`
   : `회전초밥 발상지·제빵의 수도 간사이·동서 국물 전쟁·도톤보리 커널 샌더스의 저주 등 오사카 ${specialThemes.length}대 비화 별책부록`;
@@ -53,9 +57,23 @@ const ogImg = await getImage({
       <a href="/stories/" class="back-stories-link">← 이야기 목록으로</a>
     </div>
 
-    <!-- 챕터 빠른 이동 레일 -->
-    <nav class="chapter-tabs-nav" aria-label="이야기 챕터 선택">
-      <div class="chapter-tabs-scroll">
+    <!-- 챕터 반응형 목차 (모바일: 접기/펼치기 토글 · 데스크톱: 가로 스크롤 없는 3열 그리드) -->
+    <nav class="chapter-tabs-nav responsive-disclosure" aria-label="이야기 챕터 선택" data-disclosure-root data-disclosure-autoclose>
+      <button
+        type="button"
+        class="disclosure-toggle"
+        data-disclosure-trigger
+        aria-expanded="false"
+        aria-controls="chapter-toc-panel"
+      >
+        <span class="disclosure-toggle-meta">
+          <span class="disclosure-toggle-label">목차 ({index + 1}/{totalChapters})</span>
+          <span class="disclosure-toggle-value">{currentShortLabel}</span>
+        </span>
+        <span class="disclosure-chevron" aria-hidden="true">▾</span>
+      </button>
+
+      <div id="chapter-toc-panel" class="disclosure-panel chapter-tabs-grid" data-disclosure-panel>
         {stories.map((ch, idx) => {
           const m = chapterMeta[ch.id];
           const active = currentId === ch.id;
@@ -171,7 +189,7 @@ const ogImg = await getImage({
                       <span class="jp-ja" lang="ja">{place.nameJa}</span>
                       <span class="jp-menu">{place.signatureMenu}</span>
                     </div>
-                    <span class="jp-arrow">상세 →</span>
+                    <span class="jp-arrow" aria-hidden="true">→</span>
                   </a>
                 ))}
               </div>

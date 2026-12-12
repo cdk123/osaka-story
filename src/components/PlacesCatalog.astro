@@ -34,25 +34,52 @@ const spotCount = allSections.filter((s) => s.group === 'spot').reduce((sum, s) 
 
   <!-- 2. 필터 & 검색 컨트롤 -->
   <section class="filter-bar" id="catalog-filter-bar">
-    <div class="cat-chips-rail" role="group" aria-label="분류 빠른 선택">
-      <button type="button" class="chip cat-chip active" data-cat-chip="all" aria-pressed="true">
-        <span>전체</span>
-        <span class="chip-cnt">{places.length}</span>
-      </button>
-      <button type="button" class="chip cat-chip" data-cat-chip="food" aria-pressed="false">
-        <span>미식 전체</span>
-        <span class="chip-cnt">{foodCount}</span>
-      </button>
-      <button type="button" class="chip cat-chip" data-cat-chip="spot" aria-pressed="false">
-        <span>명소·명품 전체</span>
-        <span class="chip-cnt">{spotCount}</span>
-      </button>
-      {allSections.map((sec) => (
-        <button type="button" class="chip cat-chip" data-cat-chip={sec.id} aria-pressed="false">
-          <span>{sec.shortChip}</span>
-          <span class="chip-cnt">{sec.items.length}</span>
+    <div class="cat-filter-group" role="group" aria-label="분류 선택">
+      <div class="cat-group-row">
+        <button type="button" class="chip cat-chip cat-group-chip active" data-cat-chip="all" aria-pressed="true">
+          <span>전체</span>
+          <span class="chip-cnt">{places.length}</span>
         </button>
-      ))}
+        <button type="button" class="chip cat-chip cat-group-chip" data-cat-chip="food" aria-pressed="false">
+          <span>미식</span>
+          <span class="chip-cnt">{foodCount}</span>
+        </button>
+        <button type="button" class="chip cat-chip cat-group-chip" data-cat-chip="spot" aria-pressed="false">
+          <span>명소·명품</span>
+          <span class="chip-cnt">{spotCount}</span>
+        </button>
+      </div>
+
+      <div class="responsive-disclosure" data-disclosure-root data-disclosure-autoclose>
+        <button
+          type="button"
+          id="btn-subcat-toggle"
+          class="disclosure-toggle"
+          data-disclosure-trigger
+          aria-expanded="false"
+          aria-controls="cat-sub-panel"
+        >
+          <span class="disclosure-toggle-meta">
+            <span class="disclosure-toggle-label">세부 분류</span>
+            <span class="disclosure-toggle-value" id="subcat-active-label">전체 ({allSections.length}개 분류)</span>
+          </span>
+          <span class="disclosure-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div id="cat-sub-panel" class="disclosure-panel cat-sub-panel" data-disclosure-panel>
+          {allSections.map((sec) => (
+            <button
+              type="button"
+              class="chip cat-chip"
+              data-cat-chip={sec.id}
+              data-cat-label={sec.shortChip}
+              aria-pressed="false"
+            >
+              <span>{sec.shortChip}</span>
+              <span class="chip-cnt">{sec.items.length}</span>
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
 
     <div class="filter-controls-row">
@@ -77,15 +104,6 @@ const spotCount = allSections.filter((s) => s.group === 'spot').reduce((sum, s) 
           ))}
         </select>
 
-        <select id="filter-category" class="filter-select" aria-label="분류 선택">
-          <option value="all">분류 전체 ({places.length})</option>
-          <option value="food">미식·찻집 ({foodCount})</option>
-          <option value="spot">명소·쇼핑·장인 ({spotCount})</option>
-          {allSections.map((sec) => (
-            <option value={sec.id}>{sec.shortChip} ({sec.items.length})</option>
-          ))}
-        </select>
-
         <select id="filter-companion" class="filter-select" aria-label="동행자 맞춤 선택">
           {companionOptions.map((opt) => (
             <option value={opt.value}>{opt.label}</option>
@@ -107,33 +125,50 @@ const spotCount = allSections.filter((s) => s.group === 'spot').reduce((sum, s) 
     {allSections.map((sec) => (
       <section class="cat-section-block" id={`cat-sec-${sec.id}`} data-section-block={sec.id} data-section-group={sec.group}>
         <header class="cat-section-header">
-          <div class="cat-story-grid">
-            <div class="cat-story-content">
-              <div class="cat-header-top">
-                <div class="cat-title-wrap">
-                  <span class="cat-num-badge">CURATION {sec.num}</span>
-                  <h2 class="cat-main-title">
-                    <span>{sec.titleKo}</span>
-                  </h2>
-                  <span class="cat-title-ja" lang="ja">{sec.titleJa}</span>
-                </div>
-                <span class="cat-count-pill">엄선 <span class="cat-count-num" data-sec-count={sec.id}>{sec.items.length}</span>곳</span>
-              </div>
-
-              <p class="cat-subtitle">{sec.subtitle}</p>
-              <p class="cat-desc">{sec.description}</p>
-              <div class="cat-tip-bar">{sec.tip}</div>
-              <div class="cat-story-action">
-                <a href={`/stories/${sec.storyChapterId}/`} class="btn btn--primary btn-open-story-chapter">
-                  관련 역사·배경 이야기 읽기 →
-                </a>
-              </div>
+          <div class="cat-header-top">
+            <div class="cat-title-wrap">
+              <span class="cat-num-badge">CURATION {sec.num}</span>
+              <h2 class="cat-main-title">
+                <span>{sec.titleKo}</span>
+              </h2>
+              <span class="cat-title-ja" lang="ja">{sec.titleJa}</span>
             </div>
+            <span class="cat-count-pill">엄선 <span class="cat-count-num" data-sec-count={sec.id}>{sec.items.length}</span>곳</span>
+          </div>
 
-            <figure class="cat-story-figure">
-              <Image src={img(sec.storyImage)} alt={sec.titleKo} widths={[400, 800]} sizes="(min-width: 900px) 40vw, 100vw" format="webp" loading="lazy" class="cat-story-img" />
-              <figcaption class="cat-story-caption">{sec.storyCaption}</figcaption>
-            </figure>
+          <p class="cat-subtitle">{sec.subtitle}</p>
+
+          <div class="responsive-disclosure cat-editorial-disclosure" data-disclosure-root>
+            <button
+              type="button"
+              class="disclosure-toggle"
+              data-disclosure-trigger
+              aria-expanded="false"
+              aria-controls={`cat-editorial-${sec.id}`}
+            >
+              <span class="disclosure-toggle-meta">
+                <span class="disclosure-toggle-label">큐레이션 해설</span>
+                <span class="disclosure-toggle-value">배경 이야기 · 현장 팁 보기</span>
+              </span>
+              <span class="disclosure-chevron" aria-hidden="true">▾</span>
+            </button>
+
+            <div id={`cat-editorial-${sec.id}`} class="disclosure-panel cat-story-grid" data-disclosure-panel>
+              <div class="cat-story-content">
+                <p class="cat-desc">{sec.description}</p>
+                <div class="cat-tip-bar">{sec.tip}</div>
+                <div class="cat-story-action">
+                  <a href={`/stories/${sec.storyChapterId}/`} class="btn btn--primary btn-open-story-chapter">
+                    관련 역사·배경 이야기 읽기 →
+                  </a>
+                </div>
+              </div>
+
+              <figure class="cat-story-figure">
+                <Image src={img(sec.storyImage)} alt={sec.titleKo} widths={[400, 800]} sizes="(min-width: 900px) 40vw, 100vw" format="webp" loading="lazy" class="cat-story-img" />
+                <figcaption class="cat-story-caption">{sec.storyCaption}</figcaption>
+              </figure>
+            </div>
           </div>
         </header>
 

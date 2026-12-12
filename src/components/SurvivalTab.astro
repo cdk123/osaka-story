@@ -4,6 +4,16 @@ import { airportRoutes, transitTips, signboards, etiquetteRules } from '../data/
 import { dialects } from '../data/dialect';
 import { mediaWorks, photoSpots } from '../data/media';
 import { img } from '../lib/images';
+
+const survivalToc = [
+  { id: 'sec-airport', label: '공항 입국' },
+  { id: 'sec-transit', label: '교통 백과' },
+  { id: 'sec-signboards', label: '간판·노렌' },
+  { id: 'sec-etiquette', label: `현지 생존 ${etiquetteRules.length}계명` },
+  { id: 'dialect-section', label: `실전 사투리 ${dialects.length}선` },
+  { id: 'sec-media', label: '명작의 무대' },
+  { id: 'sec-photospots', label: '사진 명소' },
+];
 ---
 
 <div class="survival-view">
@@ -12,6 +22,27 @@ import { img } from '../lib/images';
     <h1 class="survival-main-title">오사카 공항·교통·예절 & 실전 사투리</h1>
     <p class="survival-main-desc">처음 가는 오사카에서도 당황하지 않도록 입국 동선, 교통 카드, 2026.11 면세 리펀드·숙박세·현금·라커·비상연락처, 노렌 해독, 식당 매너와 원어민 발음 사투리 {dialects.length}선을 한곳에 모았습니다.</p>
   </header>
+
+  <nav class="section-toc-nav responsive-disclosure" aria-label="생존 가이드 빠른 이동" data-disclosure-root data-disclosure-autoclose>
+    <button
+      type="button"
+      class="disclosure-toggle"
+      data-disclosure-trigger
+      aria-expanded="false"
+      aria-controls="survival-toc-panel"
+    >
+      <span class="disclosure-toggle-meta">
+        <span class="disclosure-toggle-label">빠른 이동</span>
+        <span class="disclosure-toggle-value">원하는 생존 주제 선택 ({survivalToc.length}개)</span>
+      </span>
+      <span class="disclosure-chevron" aria-hidden="true">▾</span>
+    </button>
+    <div id="survival-toc-panel" class="disclosure-panel section-toc-list" data-disclosure-panel>
+      {survivalToc.map((item) => (
+        <a href={`#${item.id}`} class="section-toc-link">{item.label}</a>
+      ))}
+    </div>
+  </nav>
 
   <!-- 0. 12월·연말연시 여행자를 위한 전용 탭 안내 바로가기 바 (중복 제거) -->
   <section class="newyear-shortcut-bar">
@@ -27,7 +58,7 @@ import { img } from '../lib/images';
   </section>
 
   <!-- 1. 간사이 공항 → 시내 이동 3대장 -->
-  <section class="survival-section">
+  <section class="survival-section" id="sec-airport">
     <div class="sec-title-wrap">
       <span class="stamp-badge">공항 입국</span>
       <h2 class="sec-title">간사이 공항에서 시내 들어가는 {airportRoutes.length}대 방법</h2>
@@ -62,7 +93,7 @@ import { img } from '../lib/images';
   <div class="seigaiha-divider"></div>
 
   <!-- 2. 대중교통 탑승 꿀팁 & 택시 4인 제한 경고 -->
-  <section class="survival-section">
+  <section class="survival-section" id="sec-transit">
     <div class="sec-title-wrap">
       <span class="stamp-badge">교통 백과</span>
       <h2 class="sec-title">지하철 · 버스 · 택시 이용 요령</h2>
@@ -89,7 +120,7 @@ import { img } from '../lib/images';
   <div class="seigaiha-divider"></div>
 
   <!-- 3. 길거리 표지판 & 노렌 해독법 -->
-  <section class="survival-section">
+  <section class="survival-section" id="sec-signboards">
     <div class="sec-title-wrap">
       <span class="stamp-badge">간판 해독</span>
       <h2 class="sec-title">거리 표지판 & 식당 앞 노렌(<span lang="ja">暖簾</span>) 해독법</h2>
@@ -116,7 +147,7 @@ import { img } from '../lib/images';
   <div class="seigaiha-divider"></div>
 
   <!-- 4. 식당 · 면세 · 현지 생존 예절 12계명 -->
-  <section class="survival-section">
+  <section class="survival-section" id="sec-etiquette">
     <div class="sec-title-wrap">
       <span class="stamp-badge">현지 생존</span>
       <h2 class="sec-title">오사카 식당 · 2026 면세 · 현지 생존 {etiquetteRules.length}계명</h2>
@@ -195,7 +226,7 @@ import { img } from '../lib/images';
   <div class="seigaiha-divider"></div>
 
   <!-- 6. 오사카 배경 영화·애니·소설 4선 -->
-  <section class="survival-section">
+  <section class="survival-section" id="sec-media">
     <div class="sec-title-wrap">
       <span class="stamp-badge">명작의 무대</span>
       <h2 class="sec-title">오사카가 배경인 영화 · 애니메이션 · 소설 {mediaWorks.length}선</h2>
@@ -238,7 +269,7 @@ import { img } from '../lib/images';
   <div class="seigaiha-divider"></div>
 
   <!-- 7. 오사카 대표 사진 명소 5선 -->
-  <section class="survival-section">
+  <section class="survival-section" id="sec-photospots">
     <div class="sec-title-wrap">
       <span class="stamp-badge">사진 명소</span>
       <h2 class="sec-title">오사카 대표 사진 명소 {photoSpots.length}선</h2>

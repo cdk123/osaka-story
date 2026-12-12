@@ -300,18 +300,6 @@ const AUDIT_PAGE_FN = `async () => {
     return r.width > 0 && r.height > 0;
   };
 
-  const isInsideHorizontalRail = (el) => {
-    let cur = el;
-    while (cur && cur !== document.documentElement && cur !== document.body) {
-      const cs = getComputedStyle(cur);
-      if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && cur.scrollWidth > cur.clientWidth + 1) {
-        return true;
-      }
-      cur = cur.parentElement;
-    }
-    return false;
-  };
-
   const describeEl = (el) => {
     const tag = el.tagName.toLowerCase();
     const id = el.id ? '#' + el.id : '';
@@ -330,13 +318,20 @@ const AUDIT_PAGE_FN = `async () => {
     });
   }
 
-  // 2. Non-rail element horizontal overflow
+  // 2. Horizontal scroll containers & element horizontal overflow (no rail exemptions)
   for (const el of document.querySelectorAll('body *')) {
-    if (!isVisible(el) || isInsideHorizontalRail(el)) continue;
+    if (!isVisible(el)) continue;
+    const cs = getComputedStyle(el);
+    if (cs.overflowX === 'auto' || cs.overflowX === 'scroll') {
+      issues.push({
+        type: 'horizontal-scroll-container',
+        detail: describeEl(el) + ' overflowX=' + cs.overflowX + ' scrollWidth=' + el.scrollWidth + ' clientWidth=' + el.clientWidth,
+      });
+    }
     const r = el.getBoundingClientRect();
     if (r.right > vw + 1.5 || r.left < -1.5) {
       issues.push({
-        type: 'non-rail-overflow',
+        type: 'element-overflow',
         detail: describeEl(el) + ' rect=[' + Math.round(r.left) + '..' + Math.round(r.right) + '] vw=' + vw,
       });
     }
@@ -508,6 +503,48 @@ const AUDIT_PAGE_FN = `async () => {
     }
   }
 
+  // 7. Hero banner text clipping & opened responsive disclosure checks
+  for (const hero of document.querySelectorAll('.hero-visual-banner, .dec-hero-visual, .ch-hero-banner')) {
+    if (!isVisible(hero)) continue;
+    const ov = hero.querySelector('[class*="overlay"]');
+    if (ov) {
+      const hr = hero.getBoundingClientRect();
+      const or = ov.getBoundingClientRect();
+      if (hero.scrollHeight > hero.clientHeight + 2 || or.height > hr.height + 2) {
+        issues.push({
+          type: 'hero-clipped',
+          detail: describeEl(hero) + ' boxH=' + Math.round(hr.height) + ' overlayH=' + Math.round(or.height),
+        });
+      }
+    }
+  }
+
+  for (const trigger of document.querySelectorAll('[data-disclosure-trigger]')) {
+    if (!isVisible(trigger)) continue;
+    const panelId = trigger.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+    if (!panel) {
+      issues.push({ type: 'disclosure-missing-panel', detail: describeEl(trigger) + ' aria-controls=' + panelId });
+      continue;
+    }
+    trigger.click();
+    if (trigger.getAttribute('aria-expanded') !== 'true' || !isVisible(panel)) {
+      issues.push({ type: 'disclosure-open-failed', detail: describeEl(trigger) });
+      continue;
+    }
+    for (const child of panel.querySelectorAll('a, button')) {
+      if (!isVisible(child)) continue;
+      const cr = child.getBoundingClientRect();
+      if (cr.right > vw + 1.5 || cr.left < -1.5) {
+        issues.push({ type: 'disclosure-child-overflow', detail: describeEl(child) });
+      }
+      if (cr.width < 43.5 || cr.height < 43.5) {
+        issues.push({ type: 'disclosure-small-touch-target', detail: describeEl(child) + ' size=' + cr.width.toFixed(1) + 'x' + cr.height.toFixed(1) });
+      }
+    }
+    trigger.click();
+  }
+
   // 8. #open-show-dialog interactive check when present
   const showTrigger = document.getElementById('open-show-dialog');
   if (showTrigger) {
@@ -632,13 +669,49 @@ async function main() {
         }
       }
     }
+
+    // Desktop pass (1280px) across all distinct layout routes + representative place detail
+    const firstPlaceDetail = routes.find((r) => r.startsWith('/places/') && r !== '/places/');
+    const desktopRoutes = routes.filter((r) => !r.startsWith('/places/') || r === '/places/' || r === firstPlaceDetail);
+    const DESKTOP_WIDTH = 1280;
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: DESKTOP_WIDTH,
+      height: HEIGHT,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+
+    for (const route of desktopRoutes) {
+      totalChecks += 1;
+      runtimeErrors = [];
+      const url = `http://127.0.0.1:${port}${route}`;
+      const loadedPromise = cdp.waitForEvent('Page.loadEventFired', 5000);
+      await cdp.send('Page.navigate', { url });
+      await loadedPromise;
+      await sleep(150);
+
+      const evalRes = await cdp.send('Runtime.evaluate', {
+        expression: `(${AUDIT_PAGE_FN})()`,
+        awaitPromise: true,
+        returnByValue: true,
+      });
+
+      const pageIssues = Array.isArray(evalRes?.result?.value) ? evalRes.result.value : [];
+      for (const err of runtimeErrors) {
+        pageIssues.push({ type: 'console-or-runtime-error', detail: err });
+      }
+
+      if (pageIssues.length > 0) {
+        failures.push({ width: DESKTOP_WIDTH, route, issues: pageIssues });
+      }
+    }
   } finally {
     cdp.close();
     await closeChrome(proc, userDataDir);
     await new Promise((resolve) => server.close(resolve));
   }
 
-  console.log(`Mobile audit summary: routes=${routes.length}, widths=[${WIDTHS.join(', ')}], pageRuns=${totalChecks}, failedPages=${failures.length}`);
+  console.log(`Audit summary: routes=${routes.length}, mobileWidths=[${WIDTHS.join(', ')}], desktopWidth=1280, pageRuns=${totalChecks}, failedPages=${failures.length}`);
 
   if (failures.length > 0) {
     for (const failure of failures) {
