@@ -10,7 +10,7 @@ import { img } from '../lib/images';
   <header class="survival-intro">
     <span class="stamp-badge">大阪生存 · 초보 생존 가이드</span>
     <h1 class="survival-main-title">오사카 공항·교통·예절 & 실전 사투리</h1>
-    <p class="survival-main-desc">처음 가는 오사카에서도 당황하지 않도록 입국 동선, 교통 카드, 노렌 해독, 식당 매너와 원어민 발음 사투리 10선을 한곳에 모았습니다.</p>
+    <p class="survival-main-desc">처음 가는 오사카에서도 당황하지 않도록 입국 동선, 교통 카드, 2026.11 면세 리펀드·현금·라커·비상연락처, 노렌 해독, 식당 매너와 원어민 발음 사투리 10선을 한곳에 모았습니다.</p>
   </header>
 
   <!-- 0. 12월·연말연시 여행자를 위한 전용 탭 안내 바로가기 바 (중복 제거) -->
@@ -115,19 +115,19 @@ import { img } from '../lib/images';
 
   <div class="seigaiha-divider"></div>
 
-  <!-- 4. 식당 & 거리 예절 6계명 -->
+  <!-- 4. 식당 · 면세 · 현지 생존 예절 12계명 -->
   <section class="survival-section">
     <div class="sec-title-wrap">
-      <span class="stamp-badge">현지 문화</span>
-      <h2 class="sec-title">오사카 식당 & 거리 예절 6계명</h2>
-      <p class="sec-sub">도쿄와 달리 에스컬레이터는 ‘오른쪽 서기’! 현지인들에게 환영받는 여행자 매너</p>
+      <span class="stamp-badge">현지 생존</span>
+      <h2 class="sec-title">오사카 식당 · 2026 면세 · 현지 생존 12계명</h2>
+      <p class="sec-sub">에스컬레이터 오른쪽 서기부터 2026.11 면세 리펀드, 현금·라커·노쇼 매너, 24시간 비상연락처까지</p>
     </div>
 
     <div class="etiquette-grid">
       {etiquetteRules.map((rule) => (
         <div class="etiquette-card">
           <div class="eti-num-col">
-            <span class="eti-num">0{rule.num}</span>
+            <span class="eti-num">{String(rule.num).padStart(2, '0')}</span>
           </div>
           <div class="eti-body">
             <h3 class="eti-title">{rule.titleKo}</h3>

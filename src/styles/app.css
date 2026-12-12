@@ -385,6 +385,10 @@
 
   .district-badge--hokusetsu-senshu { background: var(--color-ok); }
 
+  .district-badge--tenma-fukushima { background: #A32E1A; }
+
+  .district-badge--tsuruhashi-horie { background: #161514; }
+
   .main-content-wrap {
     min-height: calc(100dvh - 180px);
     padding: 20px 0 40px 0;

@@ -166,9 +166,9 @@ const placesMap = new Map(places.map((p) => [p.id, p]));
                    발음 듣기
                 </button>
               </div>
-              <div class="order-ko-meaning">🇰🇷 “{item.orderKo}”</div>
+              <div class="order-ko-meaning">한국어: “{item.orderKo}”</div>
               <div class="order-ko-pronounce">발음: <strong>“{item.orderPronounce}”</strong></div>
-              <div class="order-ja-text" lang="ja">🇯🇵 {item.orderJa}</div>
+              <div class="order-ja-text" lang="ja">일본어: {item.orderJa}</div>
             </div>
           </div>
         </article>
@@ -176,9 +176,14 @@ const placesMap = new Map(places.map((p) => [p.id, p]));
     </div>
 
     <div class="mcd-bottom-link-bar">
-      <span>도톤보리 에비스바시점·난바·우메다 등 오사카 시내 맥도날드 매장 위치와 상세 정보가 궁금하다면?</span>
-      <a href="/places/mcdonalds-japan-gracoro/" class="btn btn--secondary btn-mcd-jump">
-         일본 맥도날드 매장 상세 카드로 이동 →
+      <span>도톤보리 에비스바시점·난바·우메다 등 오사카 시내 맥도날드(‘마쿠도’) 가까운 매장 위치를 바로 확인하려면?</span>
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%82%AF%E3%83%89%E3%83%8A%E3%83%AB%E3%83%89+%E5%A4%A7%E9%98%AA+%E9%9B%A3%E6%B3%A2+%E6%A2%85%E7%94%B0"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--secondary btn-mcd-jump"
+      >
+         구글 지도에서 오사카 마쿠도 찾기 ↗
       </a>
     </div>
   </section>

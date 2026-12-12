@@ -1,7 +1,6 @@
 import type { Place } from './types';
 
 export const places: Place[] = [
-  // 1. 와규 & 고기 요리
   {
     id: 'matsusakagyu-m',
     nameKo: '마츠사카규 야키니쿠 M',
@@ -14,15 +13,15 @@ export const places: Place[] = [
     area: 'namba',
     areaLabel: '난바·도톤보리',
     companions: ['family', 'adult'],
-    badges: ['名物', '老舗'],
+    badges: ['名物'],
     survivalBadges: [
       { label: '프라이빗 개별룸 완비', type: 'seat', tooltip: '단독 다다미/테이블 룸 완비' },
       { label: '사전예약 필수', type: 'wait', tooltip: '방문 2~4주 전 온라인/전화 예약 권장' },
-      { label: '전 연령 입장 가능', type: 'age', tooltip: '전 석 금연으로 누구나 쾌적하게 식사 가능' }
+      { label: '전 연령 입장 가능', type: 'age', tooltip: '전 석 금연으로 누구나 쾌적하게 식사 가능' },
     ],
     station: '난바역 14번 출구 도보 4분 (호젠지 요코초 내)',
     rating: 4.8,
-    priceRange: '¥7,000 ~ ¥15,000',
+    priceRange: '¥8,000 ~ ¥16,000',
     signatureMenu: '마츠사카규 특선 모둠 부위 코스 (부위별 명패 제공)',
     story: '일본 3대 와규인 최고급 마츠사카규를 호젠지 요코초의 고즈넉한 전통 가옥에서 맛볼 수 있는 명소입니다. 부위마다 이름표가 함께 나와 가족이 이야기꽃을 피우며 구워 먹기 좋습니다.',
     tip: '호젠지 요코초 안쪽 돌바닥 골목에 위치해 분위기가 일품입니다. 식사 후 바로 옆 메오토 젠자이에서 단팥죽 후식을 먹는 동선이 완벽합니다.',
@@ -33,12 +32,12 @@ export const places: Place[] = [
     googleQuery: '松阪牛焼肉 M 法善寺横丁店',
     officialUrl: 'https://www.matsusaka-projects.com/',
     image: '/images/places/matsusakagyu-m.jpg',
-    taxiNote: '法善寺横丁は歩行者専用のため、御堂筋「難波」交差点付近で下車してください。',
+    taxiNote: '法善寺横丁は歩行者専用のため、御堂筋「難波」交差点付近で降ろしていただけますか。',
     fingerOrderItems: [
       { nameJa: '松阪牛 特選盛り合わせ', nameKo: '마츠사카규 특선 모둠 구이' },
       { nameJa: '塩タン (ネギ添え)', nameKo: '파 우설 소금구이' },
-      { nameJa: 'キムチ盛り合わせ & ライス', nameKo: '김치 모둠 & 공깃밥' }
-    ]
+      { nameJa: 'キムチ盛り合わせ & ライス', nameKo: '김치 모둠 & 공깃밥' },
+    ],
   },
   {
     id: 'harijyu',
@@ -56,13 +55,13 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '프라이빗 다다미 룸', type: 'seat', tooltip: '전통 일본식 다다미방에 좌식 의자 구비' },
       { label: '사전예약 필수', type: 'wait', tooltip: '본점 스키야키는 공식 홈페이지/호텔 컨시어지 예약' },
-      { label: '기모노 전담 서버', type: 'hack', tooltip: '직원이 눈앞에서 직접 최고급 암소 와규를 조리해 줌' }
+      { label: '기모노 전담 서버', type: 'hack', tooltip: '직원이 눈앞에서 직접 최고급 암소 와규를 조리해 줌' },
     ],
     station: '난바역 14번 출구 도보 2분 / 오사카난바역 도보 3분',
     rating: 4.7,
     priceRange: '¥9,000 ~ ¥18,000',
-    signatureMenu: '최고급 암소 와규 스키야키 코스 (달콤 짭조름한 와리시타 소스)',
-    story: '1919년 창업해 100년 넘게 도톤보리 입구를 지켜온 오사카 스키야키의 자존심입니다. 오직 암소 와규만을 고집하며, 기모노를 입은 직원이 철판에 설탕과 간장을 둘러 한 점씩 정성껏 구워줍니다.',
+    signatureMenu: '최고급 암소 와규 스키야키 코스 (특제 비법 와리시타 조리)',
+    story: '1919년 창업해 100년 넘게 도톤보리 입구를 지켜온 오사카 스키야키의 자존심입니다. 오직 구로게와규 암소(메스우시)만을 고집하며, 기모노를 입은 전담 직원이 하리쥬만의 특제 비법 와리시타(다시·간장 베이스 육수)로 눈앞에서 가장 이상적인 굽기로 정성껏 조리해 줍니다.',
     tip: '격식 있는 자리나 소중한 사람과 함께하는 저녁 식사로 감동을 주는 코스입니다. 본점 옆 별관 정육점에서는 테이크아웃용 스키야키 벤또와 비프카츠 샌드위치도 판매합니다.',
     addressJa: '大阪府大阪市中央区道頓堀1-9-17',
     addressKo: '오사카시 주오구 도톤보리 1-9-17',
@@ -71,12 +70,12 @@ export const places: Place[] = [
     googleQuery: 'はり重 道頓堀本店',
     officialUrl: 'https://www.harijyu.co.jp/',
     image: '/images/places/harijyu.jpg',
-    taxiNote: '御堂筋の道頓堀橋南詰交差点付近でおろしてください。',
+    taxiNote: '御堂筋の道頓堀橋南詰交差点付近で降ろしていただけますか。',
     fingerOrderItems: [
       { nameJa: 'すき焼きコース (雪 / 月)', nameKo: '스키야키 코스 (유키/츠키)' },
       { nameJa: 'しゃぶしゃぶコース', nameKo: '샤브샤브 코스' },
-      { nameJa: '生卵のおかわりをお願いします', nameKo: '날계란 추가 부탁드립니다' }
-    ]
+      { nameJa: '生卵のおかわりをお願いします', nameKo: '날계란 추가 부탁드립니다' },
+    ],
   },
   {
     id: 'gyukatsu-motomura',
@@ -94,7 +93,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '소수 인원 분리 착석 추천', type: 'seat', tooltip: '카운터 및 2~4인석 위주라 다인원은 2~3명씩 나눠 앉으면 빠른 입장 가능' },
       { label: '오픈런 필수', type: 'wait', tooltip: '식사시간 대기 40분~1시간 발생, 오픈 15분 전 도착 권장' },
-      { label: '직접 구워 먹는 인기 메뉴', type: 'age', tooltip: '미니 화로 돌판에 원하는 굽기로 직접 구워 먹는 재미가 일품' }
+      { label: '직접 구워 먹는 인기 메뉴', type: 'age', tooltip: '미니 화로 돌판에 원하는 굽기로 직접 구워 먹는 재미가 일품' },
     ],
     station: '난바역 도보 3분 (난바 난카이역 건너편 골목)',
     rating: 4.6,
@@ -111,8 +110,8 @@ export const places: Place[] = [
     image: '/images/places/gyukatsu-motomura.jpg',
     fingerOrderItems: [
       { nameJa: '牛かつ定食 (小鉢・とろろ付き)', nameKo: '규카츠 정식 (마 세트 포함)' },
-      { nameJa: 'お肉 1.5枚 (195g)', nameKo: '고기 1.5장 (195g 추천)' }
-    ]
+      { nameJa: 'お肉 1.5枚 (195g)', nameKo: '고기 1.5장 (195g 추천)' },
+    ],
   },
   {
     id: 'romantei',
@@ -129,7 +128,7 @@ export const places: Place[] = [
     badges: ['名物'],
     survivalBadges: [
       { label: '테이블석 보유', type: 'seat', tooltip: '가족 단위 테이블 착석 가능' },
-      { label: '빠른 회전율', type: 'wait', tooltip: '점심시간에도 회전이 빨라 비교적 쾌적' }
+      { label: '빠른 회전율', type: 'wait', tooltip: '점심시간에도 회전이 빨라 비교적 쾌적' },
     ],
     station: 'JR 오사카역·우메다역 직결 (루쿠아 오사카 B2F)',
     rating: 4.5,
@@ -146,11 +145,9 @@ export const places: Place[] = [
     image: '/images/places/romantei.jpg',
     fingerOrderItems: [
       { nameJa: '黒毛和牛ひつまぶし (特上)', nameKo: '흑우 와규 히츠마부시 (특상)' },
-      { nameJa: 'だしのおかわりをお願いします', nameKo: '육수(다시) 리필 부탁드립니다' }
-    ]
+      { nameJa: 'だしのおかわりをお願いします', nameKo: '육수(다시) 리필 부탁드립니다' },
+    ],
   },
-
-  // 2. 카레 & 경양식
   {
     id: 'chitose',
     nameKo: '치토세 (니쿠스이 원조)',
@@ -165,10 +162,10 @@ export const places: Place[] = [
     companions: ['family', 'youth', 'solo'],
     badges: ['元祖', '名物', '老舗'],
     survivalBadges: [
-      { label: '14:30 점심 마감 주의', type: 'time', tooltip: '영업시간 10:30~14:30 (재료 소진 시 조기 마감)'},
+      { label: '14:30 점심 마감 주의', type: 'time', tooltip: '영업시간 10:30~14:30 (재료 소진 시 조기 마감)' },
       { label: '화요일 정기휴무', type: 'notice', tooltip: '방문 요일 필히 확인' },
       { label: '웨이팅 30~50분', type: 'wait', tooltip: '오픈 전인 10:10 도착 권장' },
-      { label: '현금 결제 권장', type: 'cash', tooltip: '소규모 전통 노포이므로 현금 지참' }
+      { label: '현금 결제 권장', type: 'cash', tooltip: '소규모 전통 노포이므로 현금 지참' },
     ],
     station: '난바역 4번 출구 도보 5분 (난바 그랜드 카게츠 극장 뒷골목)',
     rating: 4.6,
@@ -185,8 +182,8 @@ export const places: Place[] = [
     image: '/images/places/chitose.jpg',
     fingerOrderItems: [
       { nameJa: '肉吸い (豆腐入り)', nameKo: '니쿠스이 (두부 추가)' },
-      { nameJa: '小玉 (たまごかけご飯)', nameKo: '코다마 (날계란 비빔밥)' }
-    ]
+      { nameJa: '小玉 (たまごかけご飯)', nameKo: '코다마 (날계란 비빔밥)' },
+    ],
   },
   {
     id: 'hokkyokusei',
@@ -204,7 +201,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '전통 가옥 다다미방', type: 'seat', tooltip: '100년 전통 일본 가옥 다다미방과 아름다운 중정 정원' },
       { label: '중정 정원 뷰 포토존', type: 'hack', tooltip: '가게 중앙의 일본식 안뜰 정원이 매우 아름다움' },
-      { label: '호불호 없는 원조의 맛', type: 'age', tooltip: '원조 오므라이스의 촉촉함으로 호불호 제로' }
+      { label: '호불호 없는 원조의 맛', type: 'age', tooltip: '원조 오므라이스의 촉촉함으로 호불호 제로' },
     ],
     station: '신사이바시역 7번 출구 / 난바역 25번 출구 도보 5분',
     rating: 4.5,
@@ -221,8 +218,8 @@ export const places: Place[] = [
     image: '/images/places/hokkyokusei.jpg',
     fingerOrderItems: [
       { nameJa: '元祖チキンオムライス', nameKo: '원조 치킨 오므라이스' },
-      { nameJa: 'ビーフオムライス & エビフライセット', nameKo: '비프 오므라이스 & 새우튀김 세트' }
-    ]
+      { nameJa: 'ビーフオムライス & エビフライセット', nameKo: '비프 오므라이스 & 새우튀김 세트' },
+    ],
   },
   {
     id: 'jiyuken',
@@ -239,7 +236,7 @@ export const places: Place[] = [
     badges: ['元祖', '名物', '老舗'],
     survivalBadges: [
       { label: '4~6인 테이블석 있음', type: 'seat', tooltip: '가족 단위 테이블 식사 가능' },
-      { label: '회전율 빠름', type: 'wait', tooltip: '웨이팅이 있어도 10~20분 내 입장 가능' }
+      { label: '회전율 빠름', type: 'wait', tooltip: '웨이팅이 있어도 10~20분 내 입장 가능' },
     ],
     station: '난바역 11번 출구 도보 2분 (센니치마에 상점가)',
     rating: 4.3,
@@ -256,44 +253,44 @@ export const places: Place[] = [
     image: '/images/places/jiyuken.jpg',
     fingerOrderItems: [
       { nameJa: '名物カレー (生卵付き)', nameKo: '명물 카레 (날계란 포함)' },
-      { nameJa: 'ハイシライス (ハヤシライス)', nameKo: '하이시라이스 (하야시라이스)' }
-    ]
+      { nameJa: 'ハイシライス (ハヤシライス)', nameKo: '하이시라이스 (하야시라이스)' },
+    ],
   },
   {
     id: 'indian-curry',
     nameKo: '인디안 카레',
     nameJa: 'インデアンカレー',
     nameKana: '인디안 카레',
-    branchKo: '한큐 삼번가점 / 난바 워크점',
-    branchJa: '阪急三番街店 / なんばウォーク店',
+    branchKo: '미나미점 (1947년 1호점) / 한큐 삼번가점 · 나가호리점',
+    branchJa: '南店 (1号店) / 阪急三番街店 / 長堀店',
     category: 'curry',
     categoryLabel: '카레·경양식',
-    area: 'umeda',
-    areaLabel: '우메다',
+    area: 'namba',
+    areaLabel: '난바·도톤보리',
     companions: ['youth', 'solo', 'adult'],
     badges: ['元祖', '名物', '老舗'],
     survivalBadges: [
       { label: '카운터석 위주', type: 'seat', tooltip: 'ㄷ자형 카운터석 위주로 주문 즉시 빠르게 서빙됨' },
       { label: '빛의 회전율', type: 'wait', tooltip: '주문 후 30초 서빙, 대기가 있어도 5분 컷' },
-      { label: '달콤함 뒤 칼칼한 매운맛', type: 'hack', tooltip: '첫맛은 달콤하나 뒷맛이 매움 (계란노른자 추가 필수)' }
+      { label: '달콤함 뒤 칼칼한 매운맛', type: 'hack', tooltip: '첫맛은 달콤하나 뒷맛이 매움 (계란노른자 추가 필수)' },
     ],
-    station: '우메다역 한큐삼번가 지하 2층 / 난바역 난바워크 지하상가',
+    station: '난바역 북쪽 출구 도보 3분 (호젠지 인근 1호점) / 우메다 한큐삼번가 B2F',
     rating: 4.5,
-    priceRange: '¥850 ~ ¥1,200',
+    priceRange: '¥880 ~ ¥1,300',
     signatureMenu: '인디안 카레 + 타마고(날계란 노른자) + 피클 추가',
-    story: '1947년 오사카에서 탄생한 "달고 매운(아마카라)" 오사카 카레의 전설입니다. 한 입 넣으면 과일과 양파의 단맛이 사르르 퍼지다가 3초 뒤 강렬한 스파이스의 매운맛이 휘몰아칩니다.',
-    tip: '주문할 때 꼭 "타마고(계란 노른자)"를 추가하세요. 매운맛을 중화해주고 오사카 현지 단골들의 90%가 이렇게 먹습니다.',
-    addressJa: '大阪府大阪市北区芝田1-1-3 阪急三番街 B2F',
-    addressKo: '오사카시 기타구 시바타 1-1-3 한큐삼번가 B2F',
-    phone: '06-6372-8813',
-    openHours: '10:00~22:00',
-    googleQuery: 'インデアンカレー 阪急三番街店',
+    story: '1947년 난바 미나미점에서 탄생한 “달고 매운(아마카라)” 오사카 유럽풍 카레의 전설입니다. 한 입 넣으면 과일과 양파의 달콤함이 퍼지다가 곧바로 묵직한 향신료의 매운맛이 치고 올라오는 중독적인 균형을 자랑합니다. (※ 현대식 오사카 스파이스 카레와는 결이 다른 1947년 클래식 오사카 카레 원조입니다.)',
+    tip: '주문할 때 꼭 “타마고(계란 노른자, +¥50)”를 추가하세요. 난바워크에는 매장이 없으니 난바 일대에서는 호젠지 요코초 서쪽의 1947년 1호점 〈미나미점〉을, 우메다에서는 한큐삼번가 B2F 매장을 방문하세요.',
+    addressJa: '大阪府大阪市中央区難波1-5-20 (南店 1号店)',
+    addressKo: '오사카시 주오구 난바 1-5-20 (1호점 미나미점 · 우메다 한큐삼번가 B2F 분점)',
+    phone: '06-6211-7608',
+    openHours: '11:00~15:30 / 17:00~20:00 (L.O.19:45 · 수요일·12/31~1/2 휴무, 한큐삼번가점은 10:00~22:00)',
+    googleQuery: 'インデアンカレー 南店 難波 大阪',
     officialUrl: 'https://www.indiancurry.jp/',
     image: '/images/places/indian-curry.jpg',
     fingerOrderItems: [
       { nameJa: 'インデアンカレー (タマゴ入り)', nameKo: '인디안 카레 (계란 노른자 추가)' },
-      { nameJa: 'ピクルス大盛り', nameKo: '수제 양배추 피클 곱빼기' }
-    ]
+      { nameJa: 'ピクルス大盛り', nameKo: '수제 양배추 피클 곱빼기' },
+    ],
   },
   {
     id: 'touyou-tei',
@@ -311,7 +308,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '넓고 쾌적한 테이블석', type: 'seat', tooltip: '넓고 안락한 백화점 패밀리 레스토랑' },
       { label: '백화점 오픈런 권장', type: 'wait', tooltip: '피크타임 대기 30~50분, 번호표 등록 후 쇼핑 가능' },
-      { label: '전 연령 극찬', type: 'age', tooltip: '누구나 첫입에 반하는 실패 없는 정통 경양식' }
+      { label: '전 연령 극찬', type: 'age', tooltip: '누구나 첫입에 반하는 실패 없는 정통 경양식' },
     ],
     station: '우메다 한큐백화점 12층 / 난바 타카시마야 7층 식당가',
     rating: 4.6,
@@ -323,16 +320,14 @@ export const places: Place[] = [
     addressKo: '오사카시 기타구 가쿠다초 8-7 한큐우메다본점 12F',
     phone: '06-6313-1470',
     openHours: '11:00~22:00',
-    googleQuery: 'グリルキャピタル東洋亭 阪急うめだ本店',
+    googleQuery: 'グリルキャピタル東洋亭 阪急うめだ本店 大阪',
     officialUrl: 'https://www.touyoutei.co.jp/',
     image: '/images/places/touyou-tei.jpg',
     fingerOrderItems: [
       { nameJa: '東洋亭ハンバーグステーキ (Aランチ)', nameKo: '동양정 함박스테이크 (토마토 샐러드 세트)' },
-      { nameJa: '百年プリン', nameKo: '100년 전통 커스터드 푸딩' }
-    ]
+      { nameJa: '百年プリン', nameKo: '100년 전통 커스터드 푸딩' },
+    ],
   },
-
-  // 3. 우동·초밥·장어 & 해산물
   {
     id: 'dotonbori-imai',
     nameKo: '도톤보리 이마이',
@@ -341,15 +336,15 @@ export const places: Place[] = [
     branchKo: '도톤보리 본점',
     branchJa: '本店',
     category: 'noodle',
-    categoryLabel: '우동·초밥·장어',
+    categoryLabel: '라멘·우동·초밥',
     area: 'namba',
     areaLabel: '난바·도톤보리',
     companions: ['family', 'adult', 'solo'],
-    badges: ['元祖', '老舗', '名物'],
+    badges: ['老舗', '名物'],
     survivalBadges: [
       { label: '정갈한 테이블 & 다다미석', type: 'seat', tooltip: '3층 건물로 정갈한 가족 테이블석 다수' },
       { label: '깊고 맑은 국물의 정점', type: 'age', tooltip: '깊고 맑은 황금빛 다시마 육수로 속이 편안해지는 맛' },
-      { label: '도톤보리 속 조용한 쉼터', type: 'hack', tooltip: '소음 가득한 도톤보리에서 홀로 고요한 전통 명소' }
+      { label: '도톤보리 속 조용한 쉼터', type: 'hack', tooltip: '소음 가득한 도톤보리에서 홀로 고요한 전통 명소' },
     ],
     station: '난바역 14번 출구 도보 5분 (도톤보리 메인 거리 중앙)',
     rating: 4.7,
@@ -367,78 +362,80 @@ export const places: Place[] = [
     fingerOrderItems: [
       { nameJa: 'きつねうどん', nameKo: '키츠네 우동 (유부 우동)' },
       { nameJa: '親子丼 (おやこどん)', nameKo: '오야코동 (닭고기 달걀 덮밥)' },
-      { nameJa: '鍋焼きうどん', nameKo: '나베야키 우동 (뚝배기 냄비 우동)' }
-    ]
+      { nameJa: '鍋焼きうどん', nameKo: '나베야키 우동 (뚝배기 냄비 우동)' },
+    ],
   },
   {
     id: 'yoshino-sushi',
-    nameKo: '요시노 스시 (하코즈시 원형 유래 노포)',
-    nameJa: '吉野鮨',
+    nameKo: '요시노 스시 (1841년 창업 하코즈시 원형 노포)',
+    nameJa: '吉野寿司 (吉野鯗)',
     nameKana: '요시노 스시',
-    branchKo: '혼마치 본점 (역사적 원조 기록 · 현재 휴업)',
-    branchJa: '本店',
+    branchKo: '센바 아와지마치 본점',
+    branchJa: '船場・淡路町 本店',
     category: 'noodle',
-    categoryLabel: '우동·초밥·장어',
+    categoryLabel: '라멘·우동·초밥',
     area: 'other',
     areaLabel: '주오·혼마치',
     companions: ['family', 'adult'],
     badges: ['元祖', '老舗', '匠人'],
     survivalBadges: [
-      { label: '1841년 하코즈시(판초밥) 유래 정본', type: 'notice', tooltip: '오사카 상자초밥을 예술의 경지로 정립한 역사적 발상지' },
-      { label: '본점 휴업 (스시만·타코타케 방문 추천)', type: 'wait', tooltip: '현재 본점은 후계자 부재로 휴업 중이므로 실제 식사·포장은 아래 현역 노포 [스시만] 또는 [타코타케]를 이용하세요'}
+      { label: '1841년 창업 · 하코즈시 원형 정본', type: 'notice', tooltip: '에도 시대 덴포 12년부터 이어온 오사카 상자초밥(오사카즈시)의 상징' },
+      { label: '평일 낮 중심 정상 영업 (토·일·공휴일 휴무)', type: 'time', tooltip: '포장 09:30~15:00 / 2층 런치 11:00~14:00 전후 · 방문 전 공식 확인 권장' },
+      { label: '‘2촌 6분의 가이세키’ 예술 초밥', type: 'hack', tooltip: '약 8.5cm 사각 나무틀에 도미·새우·붕장어·계란을 모자이크처럼 눌러 담음' },
     ],
     station: '요도야바시역 또는 혼마치역 도보 5분',
     rating: 4.6,
-    priceRange: '¥2,500 ~ ¥5,000',
+    priceRange: '¥2,800 ~ ¥5,500',
     signatureMenu: '하코즈시 (2단 상자 누름초밥 — 도미·아나고·새우·계란)',
-    story: '도쿄의 손 쥔 초밥(니기리즈시)이 유행하기 훨씬 전부터 오사카 상인들이 나무틀에 밥과 생선을 넣고 꾹 눌러 만든 오사카 전통 상자초밥(하코즈시)의 시초이자 상징입니다. "작은 나무 상자(寸胴) 안에 호사스러움을 담는다"는 말의 어원이 된 역사적 노포입니다.',
-    tip: '현재 혼마치 본점은 7대 당주 이후 휴업 상태입니다. 오사카 전통 판초밥(하코즈시·바테라)을 실제로 맛보시려면 바로 이어서 소개하는 1653년 창업 〈스시만(すし萬)〉이나 1831년 창업 〈타코타케(たこ竹)〉를 방문하세요!',
+    story: '1841년(덴포 12년) 오사카 상인의 중심지 센바 아와지마치에서 창업해 오사카 전통 상자초밥(하코즈시)의 예술적 형식을 정립한 현역 노포입니다. 약 8.5cm 사각 나무틀 안에 제철 도미·새우·붕장어·계란을 겹겹이 눌러 담아낸 아름다움을 두고 “니슨 로쿠부노 카이세키(二寸六分の懐石 · 2촌 6분 상자 속의 가이세키 요리)”라 부릅니다.',
+    tip: '토·일·공휴일은 정기휴무이며 평일 낮 시간 위주로 정상 영업합니다(포장 09:30~15:00, 2층 식당 런치 운영). 주말에 오사카 판초밥을 맛보려면 〈스시만〉이나 〈타코타케〉를 함께 고려하세요.',
     addressJa: '大阪府大阪市中央区淡路町3-4-14',
     addressKo: '오사카시 주오구 아와지마치 3-4-14',
     phone: '06-6231-7181',
-    openHours: '역사 보존 기록 (현역 방문은 스시만·타코타케 이용)',
-    googleQuery: '吉野鮨 本店 大阪',
+    openHours: '평일 포장 09:30~15:00 / 2F 런치 11:00~14:00 전후 (토·일·공휴일 휴무, 전화접수 09:30~18:00)',
+    googleQuery: '吉野寿司 大阪市中央区淡路町',
+    officialUrl: 'https://www.yoshino-sushi.co.jp/',
     image: '/images/places/yoshino-sushi.jpg',
     fingerOrderItems: [
-      { nameJa: '箱寿司 (二段折)', nameKo: '하코즈시 (2단 상자 초밥)' }
-    ]
+      { nameJa: '箱寿司 (二段折)', nameKo: '하코즈시 (2단 상자 초밥)' },
+    ],
   },
   {
     id: 'sushiman',
     nameKo: '스시만 (370년 전통 오사카 판초밥 명가)',
     nameJa: 'すし萬',
     nameKana: '스시만',
-    branchKo: '우메다 한신백화점 / 난바 타카시마야점',
-    branchJa: '阪神梅田本店 / 大阪髙島屋店',
+    branchKo: '다이마루 신사이바시 10F(착석) / 한신·타카시마야 B1F(포장 전용)',
+    branchJa: '大丸心斎橋店 10F(飲食) / 阪神・髙島屋 B1F(持帰り専用)',
     category: 'noodle',
-    categoryLabel: '우동·초밥·장어',
+    categoryLabel: '라멘·우동·초밥',
     area: 'umeda',
     areaLabel: '우메다',
     companions: ['family', 'adult', 'solo'],
     badges: ['元祖', '老舗', '匠人'],
     survivalBadges: [
-      { label: '1653년 창업 (370년 현역 영업)', type: 'notice', tooltip: '에도 시대 초기부터 이어져 온 오사카 최고령 판초밥 전문점' },
-      { label: '매장 식사 & 테이크아웃 모두 가능', type: 'seat', tooltip: '백화점 식당가 매장 착석 식사 및 지하 식품관 포장 모두 완비' },
-      { label: '깊은 숙성 감칠맛', type: 'age', tooltip: '짜지 않고 은은한 다시마 숙성 감칠맛이 일품' }
+      { label: '1653년 창업 (370년 현역 영업)', type: 'notice', tooltip: '에도 시대 초기부터 이어져 온 오사카 최고령 판초밥 명가' },
+      { label: '착석 매장 vs B1F 포장 전용 구분 필수!', type: 'seat', tooltip: '한신·타카시마야 B1F는 테이크아웃 전용! 매장 식사는 우츠보혼마치 본점·다이마루 신사이바시 10F·리가 로열 호텔 B1F 이용' },
+      { label: '황실 진상 ‘코다이 스즈메즈시’', type: 'hack', tooltip: '참돔과 다시마 숙성의 은은한 감칠맛이 일품' },
     ],
-    station: '우메다역 도보 2분 (한신백화점 B1F / 타카시마야 오사카점 B1F·7F)',
+    station: '우메다 한신 B1F·난바 타카시마야 B1F(포장 전용) / 신사이바시역 직결 다이마루 본관 10F(착석 식사)',
     rating: 4.6,
-    priceRange: '¥2,200 ~ ¥5,500',
-    signatureMenu: '하나야구(華やぐ, 하코즈시·장어·후토마키 모둠) & 코다미즈시(小鯛雀鮨, 참돔 판초밥)',
-    story: '1653년(에도 시대 쇼오 2년) 어부들이 많이 잡힌 오사카만 참돔을 소금과 쌀밥으로 절여 나무틀에 눌러 만든 것에서 출발해, 과거 일본 황실에 진상하던 370년 역사의 오사카즈시(판초밥) 현역 최고 명가입니다.',
-    tip: '도미·새우·붕장어·두툼한 계란지단을 나무틀에 꾹 눌러 모자이크처럼 썰어낸 "하코즈시 모둠(하나야구)"이 대표 메뉴입니다. 식당가 매장에서 정갈하게 드시거나 지하 1층에서 포장해 호텔에서 사케와 곁들이기 최고입니다.',
+    priceRange: '¥2,500 ~ ¥6,000',
+    signatureMenu: '하나야구(華やぐ, 하코즈시·장어·후토마키 모둠) & 코다이 스즈메즈시(小鯛雀鮨, 참돔 판초밥)',
+    story: '1653년(에도 시대 쇼오 2년) 오사카만에서 잡힌 어린 참돔을 소금과 초밥으로 절여 나무틀에 눌러 빚은 ‘코다이 스즈메즈시(小鯛雀鮨)’로 이름을 날리며 황실에 진상해 온 370년 역사의 오사카 판초밥 최고 명가입니다.',
+    tip: '주의: 우메다 한신백화점 B1F와 난바 타카시마야 B1F 매장은 모두 ‘테이크아웃 전용’입니다! 자리에 앉아 정갈하게 코스나 판초밥을 드시려면 〈다이마루 신사이바시 본관 10F〉, 〈리가 로열 호텔 B1F〉, 또는 〈우츠보혼마치 본점(예약 중심)〉을 방문하세요.',
     addressJa: '大阪府大阪市北区梅田1-13-13 阪神梅田本店 B1F',
     addressKo: '오사카시 기타구 우메다 1-13-13 한신백화점 우메다본점 B1F (및 난바 타카시마야)',
     phone: '06-6345-1201',
-    openHours: '10:00~20:00 (백화점 식당가는 11:00~21:30)',
-    googleQuery: 'すし萬 阪神梅田本店',
+    openHours: '한신·타카시마야 B1F(포장 전용) 10:00~20:00 / 다이마루 신사이바시 10F(착석) 11:00~15:00, 17:00~21:30',
+    googleQuery: 'すし萬 大阪 大丸心斎橋店 阪神梅田本店',
     officialUrl: 'https://www.sushiman.co.jp/',
     image: '/images/places/sushiman.jpg',
     fingerOrderItems: [
       { nameJa: '大阪すし「華やぐ」(箱寿司詰合せ)', nameKo: '오사카즈시 하나야구 (상자초밥 모둠)' },
-      { nameJa: '小鯛雀鮨 (こだいすずめずし)', nameKo: '코다미즈시 (370년 전통 참돔 누름초밥)' },
-      { nameJa: '阿奈古すし (あなご箱寿司)', nameKo: '아나고즈시 (구운 붕장어 판초밥)' }
-    ]
+      { nameJa: '小鯛雀鮨 (こだいすずめずし)', nameKo: '코다이 스즈메즈시 (370년 전통 참돔 판초밥)' },
+      { nameJa: '阿奈古すし (あなご箱寿司)', nameKo: '아나고즈시 (구운 붕장어 판초밥)' },
+    ],
   },
   {
     id: 'takotake',
@@ -448,7 +445,7 @@ export const places: Place[] = [
     branchKo: '미나미모리마치 본점',
     branchJa: '本店',
     category: 'noodle',
-    categoryLabel: '우동·초밥·장어',
+    categoryLabel: '라멘·우동·초밥',
     area: 'other',
     areaLabel: '기타구·미나미모리마치',
     companions: ['family', 'adult', 'solo'],
@@ -456,7 +453,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '1831년 창업 정통 하코즈시·바테라', type: 'notice', tooltip: '주문 즉시 장인이 나무틀(하코)로 눌러 썰어주는 살아있는 노포' },
       { label: '바테라(고등어 다시마 판초밥) 명물', type: 'hack', tooltip: '오사카 발상 바테라 초밥의 진수를 맛볼 수 있는 곳' },
-      { label: '매장 내 테이블 식사 가능', type: 'seat', tooltip: '고즈넉한 매장 내 테이블에서 바로 식사 가능' }
+      { label: '매장 내 테이블 식사 가능', type: 'seat', tooltip: '고즈넉한 매장 내 테이블에서 바로 식사 가능' },
     ],
     station: '오사카메트로 사카이스지선·다니마치선 미나미모리마치역 9번 출구 도보 7분 / JR 오사카텐만구역 도보 7분',
     rating: 4.5,
@@ -473,8 +470,8 @@ export const places: Place[] = [
     fingerOrderItems: [
       { nameJa: '箱寿司 (えび・鯛・穴子・玉子)', nameKo: '하코즈시 (새우·도미·장어·계란 상자초밥)' },
       { nameJa: 'バッテラ (鯖の押し寿司)', nameKo: '바테라 (고등어 백판다시마 판초밥)' },
-      { nameJa: '上ちらし寿司', nameKo: '특선 오사카식 지라시스시' }
-    ]
+      { nameJa: '上ちらし寿司', nameKo: '특선 오사카식 지라시스시' },
+    ],
   },
   {
     id: 'honke-shibato',
@@ -484,33 +481,33 @@ export const places: Place[] = [
     branchKo: '혼마치 본점',
     branchJa: '本店',
     category: 'noodle',
-    categoryLabel: '우동·초밥·장어',
+    categoryLabel: '라멘·우동·초밥',
     area: 'other',
     areaLabel: '주오·혼마치',
     companions: ['family', 'adult'],
     badges: ['元祖', '老舗', '匠人'],
     survivalBadges: [
-      { label: '조용한 개별실 구비', type: 'seat', tooltip: '15층 전통 목조건물 빌딩 속 고급 개인실' },
-      { label: '300년 역사 (1715년 창업)', type: 'notice', tooltip: '오사카식 장어구이 마무시의 산역사' },
-      { label: '예약 권장', type: 'wait', tooltip: '점심/저녁 피크타임 사전 예약 추천' }
+      { label: '지상 5층 시바토 빌딩 · 조용한 객석/개별실', type: 'seat', tooltip: '고라이바시 본점 5층 건물 내 테이블·다다미·개별실 구비' },
+      { label: '저녁 영업 없음! (10:30~18:00 · L.O.17:00)', type: 'time', tooltip: '일·월·공휴일 정기휴무 및 장어 소진 시 조기 마감 주의' },
+      { label: '강한 향수·섬유유연제 입장 제한', type: 'notice', tooltip: '숯불 장어 본연의 향을 지키기 위해 향이 강한 경우 입장을 정중히 제한함' },
     ],
     station: '기타하마역 또는 요도야바시역 도보 5분',
     rating: 4.7,
-    priceRange: '¥4,500 ~ ¥12,000',
-    signatureMenu: '오사카 전통 마무시 (밥 속과 겉에 2단으로 장어를 넣은 장어덮밥)',
-    story: '도쿄는 장어를 쪄서 부드럽게 굽지만, 성질 급한 오사카 상인들은 생장어를 센 숯불에 바로 구워 껍질을 바삭하게 만든 뒤 뜨거운 밥과 밥 사이에 넣어 뜸을 들였습니다(마무시). 시바토는 1715년 요시무네 쇼군 시절부터 이어져 온 300년 노포입니다.',
-    tip: '밥 사이에서 밥의 온기와 소스를 듬뿍 머금어 촉촉해진 장어 속살의 풍미는 도쿄식 우나쥬와는 차원이 다른 감동을 줍니다.',
+    priceRange: '¥4,920 ~ ¥9,000+ (마무시 키쿠 ¥4,920 / 사쿠라 ¥7,450 / 란 ¥8,870)',
+    signatureMenu: '오사카 전통 마무시(まむし · 2단 장어덮밥), 시바토류 오히츠마무시(¥5,460~)',
+    story: '1715년 에도 시대 쇼군 요시무네 시절부터 300년 넘게 이어져 온 오사카식 장어구이 ‘마무시(間蒸し)’의 본가입니다. 등을 갈라 쪄서 부드럽게 굽는 도쿄식(간토)과 달리, 오사카 관서식은 상인의 도시답게 ‘할복’을 연상시키지 않으려 배를 가르는 ‘하라비라키(腹開き)’ 손질 뒤 찌지 않고 쇠꼬치에 꿰어 센 숯불에 직화로 바삭하게 굽습니다. 이를 뜨거운 밥과 밥 사이에 끼워 뜸을 들이는 것이 ‘마무시’의 정수입니다.',
+    tip: '가장 중요한 주의사항 3가지: ① 저녁 영업이 없습니다(10:30~18:00, L.O. 17:00). 반드시 점심~이른 오후 코스로 잡으세요. ② 일요일·월요일·공휴일 휴무입니다. ③ 강한 향수나 섬유유연제 향이 날 경우 입장이 제한되므로 무향 상태로 방문하세요.',
     addressJa: '大阪府大阪市中央区高麗橋2-5-2',
     addressKo: '오사카시 주오구 고라이바시 2-5-2',
     phone: '06-6231-4810',
-    openHours: '11:00~14:30 / 17:00~21:00 (일·공휴일 휴무)',
-    googleQuery: '本家柴藤 大阪 高麗橋',
+    openHours: '10:30~18:00 (L.O. 17:00 · 저녁 영업 없음, 일·월·공휴일 휴무, 재료 소진 시 마감)',
+    googleQuery: '本家柴藤 大阪市中央区高麗橋',
     officialUrl: 'https://www.shibato.net/',
     image: '/images/places/honke-shibato.jpg',
     fingerOrderItems: [
       { nameJa: '柴藤流 おひつまむし', nameKo: '시바토류 오히츠마무시' },
-      { nameJa: 'まむし (特上)', nameKo: '마무시 장어덮밥 (특상)' }
-    ]
+      { nameJa: 'まむし (特上)', nameKo: '마무시 장어덮밥 (특상)' },
+    ],
   },
   {
     id: 'izumo-lucua',
@@ -520,7 +517,7 @@ export const places: Place[] = [
     branchKo: '우메다 루쿠아점',
     branchJa: 'ルクア大阪店',
     category: 'noodle',
-    categoryLabel: '우동·초밥·장어',
+    categoryLabel: '라멘·우동·초밥',
     area: 'umeda',
     areaLabel: '우메다',
     companions: ['youth', 'family'],
@@ -528,7 +525,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '테이블석 있음', type: 'seat', tooltip: '루쿠아 지하 바루치카 내 위치' },
       { label: '남으면 주먹밥 포장', type: 'hack', tooltip: '다 못 먹으면 즉석에서 오니기리로 포장해 줌' },
-      { label: '비주얼 쇼크 SNS 1위', type: 'notice', tooltip: '그릇 밖으로 넘쳐흐르는 압도적인 비주얼의 장어 계란말이' }
+      { label: '비주얼 쇼크 SNS 1위', type: 'notice', tooltip: '그릇 밖으로 넘쳐흐르는 압도적인 비주얼의 장어 계란말이' },
     ],
     station: 'JR 오사카역 직결 / 우메다역 루쿠아 오사카 지하 2층 (바루치카)',
     rating: 4.4,
@@ -544,8 +541,8 @@ export const places: Place[] = [
     image: '/images/places/izumo-lucua.jpg',
     fingerOrderItems: [
       { nameJa: '鰻玉丼 (うなたまどん)', nameKo: '우나타마동 (장어 계란말이 덮밥)' },
-      { nameJa: '残りを持ち帰り用おにぎりにしてください', nameKo: '남은 밥은 포장 주먹밥으로 부탁합니다' }
-    ]
+      { nameJa: '残りを持ち帰り用おにぎりにしてください', nameKo: '남은 밥은 포장 주먹밥으로 부탁합니다' },
+    ],
   },
   {
     id: 'hakodate-kantaro',
@@ -555,7 +552,7 @@ export const places: Place[] = [
     branchKo: '우메다 그랑프론트점',
     branchJa: 'グランフロント大阪店',
     category: 'noodle',
-    categoryLabel: '우동·초밥·장어',
+    categoryLabel: '라멘·우동·초밥',
     area: 'umeda',
     areaLabel: '우메다',
     companions: ['family', 'youth', 'solo'],
@@ -563,7 +560,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '넓은 테이블 부스석', type: 'seat', tooltip: '가족이 함께 둘러앉는 대형 부스 테이블 다수' },
       { label: '회전초밥의 발상지 오사카', type: 'hack', tooltip: '1958년 오사카 아사히 맥주공장 벨트에서 착안한 역사' },
-      { label: '터치패드 한국어 주문', type: 'hack', tooltip: '태블릿으로 갓 쥔 신선 초밥 즉시 주문 가능' }
+      { label: '터치패드 한국어 주문', type: 'hack', tooltip: '태블릿으로 갓 쥔 신선 초밥 즉시 주문 가능' },
     ],
     station: 'JR 오사카역 / 우메다역 직결 그랑프론트 오사카 남관 7층',
     rating: 4.6,
@@ -580,43 +577,8 @@ export const places: Place[] = [
     image: '/images/places/hakodate-kantaro.jpg',
     fingerOrderItems: [
       { nameJa: '北海道三昧 (ウニ・イクラ・ホタテ)', nameKo: '홋카이도 삼매 (우니·이쿠라·가리비)' },
-      { nameJa: '本マグロ三昧', nameKo: '참다랑어 3종 세트' }
-    ]
-  },
-  {
-    id: 'daiki-suisan',
-    nameKo: '다이키 수산',
-    nameJa: '大起水産',
-    nameKana: '다이키 수산',
-    branchKo: '도톤보리점 / 난바시티점',
-    branchJa: '道頓堀店',
-    category: 'noodle',
-    categoryLabel: '우동·초밥·장어',
-    area: 'namba',
-    areaLabel: '난바·도톤보리',
-    companions: ['family', 'youth', 'solo'],
-    badges: ['名物'],
-    survivalBadges: [
-      { label: '테이블석 완비', type: 'seat', tooltip: '가족용 넓은 테이블 좌석 다수 보유' },
-      { label: '가성비 최고', type: 'hack', tooltip: '참치 해체쇼를 직접 하는 신선 초밥' }
+      { nameJa: '本マグロ三昧', nameKo: '참다랑어 3종 세트' },
     ],
-    station: '난바역 도보 4분 (도톤보리 메인 거리)',
-    rating: 4.4,
-    priceRange: '¥1,500 ~ ¥3,500',
-    signatureMenu: '생참치 초밥 5관 세트, 연어 아부리 초밥',
-    story: '자체 수산물 유통망을 통해 매일 아침 직송되는 신선한 생선을 합리적인 가격에 제공하는 오사카 서민들의 대표 회전초밥 브랜드입니다.',
-    tip: '매장에서 정기적으로 생참치 해체쇼가 열립니다. 가성비 있게 가족 모두가 배불리 초밥을 먹고 싶을 때 가장 든든한 선택입니다.',
-    addressJa: '大阪府大阪市中央区道頓堀1-7-24 四海樓道頓堀ビル 1F',
-    addressKo: '오사카시 주오구 도톤보리 1-7-24 시카이로 도톤보리 빌딩 1F',
-    phone: '06-6214-1001',
-    openHours: '11:00~22:30',
-    googleQuery: '大起水産回転寿司 道頓堀店',
-    officialUrl: 'https://www.daiki-suisan.co.jp/',
-    image: '/images/places/daiki-suisan.jpg',
-    fingerOrderItems: [
-      { nameJa: '本まぐろづくし', nameKo: '생참다랑어 모둠 초밥' },
-      { nameJa: 'サーモン三昧', nameKo: '연어 3종 초밥' }
-    ]
   },
   {
     id: 'udon-bo',
@@ -626,14 +588,14 @@ export const places: Place[] = [
     branchKo: '우메다 오사카 본점',
     branchJa: '大阪本店',
     category: 'noodle',
-    categoryLabel: '우동·초밥·장어',
+    categoryLabel: '라멘·우동·초밥',
     area: 'umeda',
     areaLabel: '우메다',
     companions: ['family', 'youth', 'solo'],
     badges: ['名物', '匠人'],
     survivalBadges: [
       { label: '미슐랭 빕구르망', type: 'notice', tooltip: '수타 면발의 극치를 보여주는 우메다 지하 명소' },
-      { label: '점심 웨이팅 주의', type: 'wait', tooltip: '직장인 점심시간(12~13시) 피하기' }
+      { label: '점심 웨이팅 주의', type: 'wait', tooltip: '직장인 점심시간(12~13시) 피하기' },
     ],
     station: '우메다 오사카에키마에 제3빌딩 지하 2층',
     rating: 4.6,
@@ -649,8 +611,8 @@ export const places: Place[] = [
     officialUrl: 'https://www.udonbo.co.jp/',
     image: '/images/places/udon-bo.jpg',
     fingerOrderItems: [
-      { nameJa: 'ちく玉天ぶっかけ (冷)', nameKo: '치쿠타마텐 붓카케 우동 (차갑게)' }
-    ]
+      { nameJa: 'ちく玉天ぶっかけ (冷)', nameKo: '치쿠타마텐 붓카케 우동 (차갑게)' },
+    ],
   },
   {
     id: 'genpin-fugu',
@@ -660,7 +622,7 @@ export const places: Place[] = [
     branchKo: '호젠지 총본점 / 우메다 동통점',
     branchJa: '法善寺総本店',
     category: 'noodle',
-    categoryLabel: '우동·초밥·장어',
+    categoryLabel: '라멘·우동·초밥',
     area: 'namba',
     areaLabel: '난바·도톤보리',
     companions: ['family', 'adult'],
@@ -668,13 +630,13 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '프라이빗 룸 완비', type: 'seat', tooltip: '가족 단독 룸에서 여유로운 코스 요리' },
       { label: '일본 복어 60% 소비 도시', type: 'hack', tooltip: '한국 절반 가격에 즐기는 최고급 참복 풀코스' },
-      { label: '사전예약 추천', type: 'wait', tooltip: '저녁 코스는 예약 필수' }
+      { label: '사전예약 추천', type: 'wait', tooltip: '저녁 코스는 예약 필수' },
     ],
     station: '난바역 14번 출구 도보 3분 (호젠지 요코초 입구)',
     rating: 4.7,
     priceRange: '¥5,500 ~ ¥11,000',
     signatureMenu: '참복 풀코스 (껍질무침 + 텟사(회) + 튀김 + 테치리(전골) + 죽)',
-    story: '일본 전체 복어 소비량의 60% 이상을 오사카 사람들이 먹어치웁니다. 도쿄의 콧대 높은 가격을 파괴하고 대중에게 최고급 참복 요리를 합리적으로 보급한 오사카의 대표 명가입니다.',
+    story: '일본 전체 복어 소비량의 60% 이상을 오사카 사람들이 소비할 만큼 복어는 오사카의 대표 겨울 미식입니다. 1980년 오사카에서 창업한 〈겐핀 복어〉는 귀족의 전유물이던 최고급 참복(토라후구) 요리를 합리적인 가격으로 대중화한 대표 명가입니다.',
     tip: '오사카에서 특별한 저녁 만찬을 즐기고 싶을 때 완벽한 선택입니다. 전골을 다 먹고 우려낸 진국에 끓여주는 계란 복어죽(조스이)은 인생 최고의 죽 맛을 선사합니다.',
     addressJa: '大阪府大阪市中央区難波1-1-13',
     addressKo: '오사카시 주오구 난바 1-1-13',
@@ -685,8 +647,8 @@ export const places: Place[] = [
     image: '/images/places/genpin-fugu.jpg',
     fingerOrderItems: [
       { nameJa: '玄コース (てっさ・てっちり・雑炊)', nameKo: '겐 코스 (복어회·전골·복어죽)' },
-      { nameJa: 'ふぐの唐揚げ', nameKo: '복어 순살 가라아게 (튀김)' }
-    ]
+      { nameJa: 'ふぐの唐揚げ', nameKo: '복어 순살 가라아게 (튀김)' },
+    ],
   },
   {
     id: 'kani-doraku',
@@ -696,7 +658,7 @@ export const places: Place[] = [
     branchKo: '도톤보리 본점',
     branchJa: '道頓堀本店',
     category: 'noodle',
-    categoryLabel: '우동·초밥·장어',
+    categoryLabel: '라멘·우동·초밥',
     area: 'namba',
     areaLabel: '난바·도톤보리',
     companions: ['family', 'youth', 'adult'],
@@ -704,7 +666,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '도톤보리 전망 룸 & 테이블', type: 'seat', tooltip: '도톤보리 강변 뷰 테이블석 및 개별실' },
       { label: '오사카 상징 움직이는 게', type: 'notice', tooltip: '가게 앞 대형 움직이는 게 간판이 포토존' },
-      { label: '사전 예약 필수', type: 'wait', tooltip: '본점 룸은 여행 3주 전 예약 권장' }
+      { label: '사전 예약 필수', type: 'wait', tooltip: '본점 룸은 여행 3주 전 예약 권장' },
     ],
     station: '난바역 14번 출구 도보 3분 (도톤보리 에비스바시 다리 옆)',
     rating: 4.6,
@@ -721,11 +683,9 @@ export const places: Place[] = [
     image: '/images/places/kani-doraku.jpg',
     fingerOrderItems: [
       { nameJa: 'かに会席 (ランチ会席)', nameKo: '대게 가이세키 (런치 코스)' },
-      { nameJa: 'かに炭火焼き', nameKo: '대게 숯불구이' }
-    ]
+      { nameJa: 'かに炭火焼き', nameKo: '대게 숯불구이' },
+    ],
   },
-
-  // 4. 서민 소울푸드 & 도시락·만두
   {
     id: 'horai-551',
     nameKo: '551 호라이',
@@ -734,15 +694,15 @@ export const places: Place[] = [
     branchKo: '난바 본점',
     branchJa: '本店',
     category: 'bento',
-    categoryLabel: '도시락·만두',
+    categoryLabel: '코나몬·오뎅·술집',
     area: 'namba',
     areaLabel: '난바·도톤보리',
     companions: ['family', 'youth', 'solo', 'adult'],
     badges: ['元祖', '名物', '老舗'],
     survivalBadges: [
-      { label: '육류 국내 반입 금지(검역)', type: 'notice', tooltip: '돼지고기 만두이므로 한국 귀국 시 위탁/기내 반입 절대 불가 (현지에서 다 먹기!)'},
+      { label: '육류 국내 반입 금지(검역)', type: 'notice', tooltip: '돼지고기 만두이므로 한국 귀국 시 위탁/기내 반입 절대 불가 (현지에서 다 먹기!)' },
       { label: '본점 2층 정통 중식당 운영', type: 'seat', tooltip: '테이크아웃 줄 말고 2층 식당으로 올라가면 앉아서 요리 식사 가능' },
-      { label: '슈마이(새우·고기) 필수', type: 'hack', tooltip: '왕만두(부타만)만큼 슈마이가 엄청나게 맛있음' }
+      { label: '슈마이(새우·고기) 필수', type: 'hack', tooltip: '왕만두(부타만)만큼 슈마이가 엄청나게 맛있음' },
     ],
     station: '난바역 11번 출구 바로 앞 에비스바시 상점가 입구',
     rating: 4.7,
@@ -759,8 +719,8 @@ export const places: Place[] = [
     image: '/images/places/horai-551.jpg',
     fingerOrderItems: [
       { nameJa: '豚まん (4個入り)', nameKo: '부타만 (돼지고기 왕만두 4개들이)' },
-      { nameJa: 'エビ焼売 (12個入り)', nameKo: '새우 슈마이 (12개들이)' }
-    ]
+      { nameJa: 'エビ焼売 (12個入り)', nameKo: '새우 슈마이 (12개들이)' },
+    ],
   },
   {
     id: 'kushikatsu-daruma',
@@ -770,34 +730,34 @@ export const places: Place[] = [
     branchKo: '호젠지점 / 도톤보리점',
     branchJa: '法善寺店',
     category: 'bento',
-    categoryLabel: '도시락·만두',
+    categoryLabel: '코나몬·오뎅·술집',
     area: 'namba',
     areaLabel: '난바·도톤보리',
     companions: ['family', 'youth', 'adult'],
     badges: ['元祖', '名物', '老舗'],
     survivalBadges: [
-      { label: '소스 두 번 찍기 절대 금지!', type: 'notice', tooltip: '위생 규칙: 한 입 베어 문 튀김은 소스 통에 다시 넣지 않기' },
+      { label: '개별 보틀 소스 뿌려 먹기 전환', type: 'notice', tooltip: '코로나 이후 공용 소스통 대신 위생적인 개인별 보틀 소스를 뿌려 먹는 방식으로 전환됨 (별도 요청 시 소형 소스통 제공 매장도 있음)' },
       { label: '테이블석 보유', type: 'seat', tooltip: '가족 단위 테이블 착석 가능' },
-      { label: '양배추 소화 치트키', type: 'hack', tooltip: '기름진 튀김 사이에 생양배추를 소스에 찍어 먹으면 속이 편안' }
+      { label: '양배추 소화 치트키', type: 'hack', tooltip: '기름진 튀김 사이에 생양배추를 곁들이면 속이 개운함' },
     ],
     station: '난바역 14번 출구 도보 3분 (호젠지 요코초 골목 안)',
     rating: 4.5,
-    priceRange: '¥1,500 ~ ¥3,000',
+    priceRange: '¥1,800 ~ ¥3,500',
     signatureMenu: '소고기 카츠, 연근, 아스파라거스, 치즈, 도테야키(소힘줄 된장조림)',
-    story: '1929년 신세카이 노동자들에게 저렴하고 든든한 안주를 주기 위해 소고기 자투리를 꼬치에 꿰어 튀겨낸 데서 유래한 오사카의 명물 꼬치튀김입니다.',
+    story: '1929년 신세카이 노동자들에게 저렴하고 든든한 안주를 내어주기 위해 소고기 자투리를 꼬치에 꿰어 튀겨낸 데서 유래한 오사카 쿠시카츠의 상징입니다. 오랫동안 “소스 두 번 찍기 금지(二度漬け禁止)”라는 유쾌한 불문율로 유명했으나, 코로나 이후에는 위생을 위해 테이블마다 비치된 개별 보틀 소스를 직접 뿌려 먹는 방식으로 바뀌었습니다.',
     tip: '본점인 신세카이는 멀지만 호젠지점은 운치 있는 골목 안에서 쾌적하게 즐길 수 있습니다. 튀김이 나오기 전 "도테야키"를 먼저 시켜 맥주와 함께 즐겨보세요.',
     addressJa: '大阪府大阪市中央区難波1-1-4',
     addressKo: '오사카시 주오구 난바 1-1-4',
     phone: '06-6211-8180',
     openHours: '11:30~22:30',
-    googleQuery: '串かつだるま 法善寺店',
+    googleQuery: '串かつだるま 法善寺店 大阪',
     officialUrl: 'https://www.kushikatu-daruma.com/',
     image: '/images/places/kushikatsu-daruma.jpg',
     fingerOrderItems: [
       { nameJa: '法善寺セット (串かつ盛り合わせ)', nameKo: '호젠지 세트 (인기 꼬치튀김 모둠)' },
       { nameJa: 'どて焼き (牛すじ煮込み)', nameKo: '도테야키 (소힘줄 된장조림)' },
-      { nameJa: '生ビール (中)', nameKo: '생맥주 (중)' }
-    ]
+      { nameJa: '生ビール (中)', nameKo: '생맥주 (중)' },
+    ],
   },
   {
     id: 'mizuno',
@@ -807,7 +767,7 @@ export const places: Place[] = [
     branchKo: '도톤보리 본점',
     branchJa: '道頓堀',
     category: 'bento',
-    categoryLabel: '도시락·만두',
+    categoryLabel: '코나몬·오뎅·술집',
     area: 'namba',
     areaLabel: '난바·도톤보리',
     companions: ['family', 'youth', 'solo'],
@@ -815,7 +775,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '미슐랭 빕구르망', type: 'notice', tooltip: '오사카 오코노미야키의 최고봉' },
       { label: '웨이팅 40분~1시간', type: 'wait', tooltip: '대기 중 미리 주문받아 회전시킴' },
-      { label: '밀가루 없는 야마이모야키', type: 'hack', tooltip: '100% 마 반죽으로 부드러움의 극치' }
+      { label: '밀가루 없는 야마이모야키', type: 'hack', tooltip: '100% 마 반죽으로 부드러움의 극치' },
     ],
     station: '난바역 14번 출구 도보 4분 (도톤보리 안쪽 골목)',
     rating: 4.5,
@@ -832,8 +792,8 @@ export const places: Place[] = [
     image: '/images/places/mizuno.jpg',
     fingerOrderItems: [
       { nameJa: '山芋焼 (海老・豚・貝柱入り)', nameKo: '야마이모야키 (마 100% 오코노미야키)' },
-      { nameJa: '美津の焼 (ミックス)', nameKo: '미즈노야키 (전통 믹스)' }
-    ]
+      { nameJa: '美津の焼 (ミックス)', nameKo: '미즈노야키 (전통 믹스)' },
+    ],
   },
   {
     id: 'negiyaki-yamamoto',
@@ -843,7 +803,7 @@ export const places: Place[] = [
     branchKo: '우메다 에스토점 (본점은 주소十三)',
     branchJa: '梅田エスト店',
     category: 'bento',
-    categoryLabel: '도시락·만두',
+    categoryLabel: '코나몬·오뎅·술집',
     area: 'umeda',
     areaLabel: '우메다',
     companions: ['family', 'youth', 'adult'],
@@ -851,7 +811,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '네기야키의 원조 (1965년)', type: 'notice', tooltip: '오사카 파전의 시초' },
       { label: '간장·레몬 소스 깔끔함', type: 'hack', tooltip: '돈카츠 소스 대신 간장 소스를 발라 느끼함 제로' },
-      { label: '테이블 철판석', type: 'seat', tooltip: '가족이 둘러앉아 따뜻하게 먹을 수 있음' }
+      { label: '테이블 철판석', type: 'seat', tooltip: '가족이 둘러앉아 따뜻하게 먹을 수 있음' },
     ],
     station: '우메다역 / 한큐 오사카우메다역 에스토(EST) 1층',
     rating: 4.5,
@@ -868,8 +828,8 @@ export const places: Place[] = [
     image: '/images/places/negiyaki-yamamoto.jpg',
     fingerOrderItems: [
       { nameJa: 'すじねぎ焼 (特製しょうゆ味)', nameKo: '스지 네기야키 (소힘줄 파전)' },
-      { nameJa: 'ハイボール', nameKo: '산토리 가쿠 하이볼' }
-    ]
+      { nameJa: 'ハイボール', nameKo: '산토리 가쿠 하이볼' },
+    ],
   },
   {
     id: 'takoyaki-wanaka',
@@ -879,33 +839,33 @@ export const places: Place[] = [
     branchKo: '센니치마에 본점',
     branchJa: '千日前本店',
     category: 'bento',
-    categoryLabel: '도시락·만두',
+    categoryLabel: '코나몬·오뎅·술집',
     area: 'namba',
     areaLabel: '난바·도톤보리',
     companions: ['family', 'youth', 'solo'],
     badges: ['名物', '老舗'],
     survivalBadges: [
       { label: '2층 에어컨 좌석 완비', type: 'seat', tooltip: '길거리에서 서서 먹지 않고 2층 홀에서 편하게 착석' },
-      { label: '오유(국물) 타코야키', type: 'hack', tooltip: '가쓰오 국물에 담가먹는 오유 타코야키 별미' },
-      { label: '갓 구운 뜨거움 주의!', type: 'notice', tooltip: '한 입에 넣으면 입천장 데이니 반으로 갈라 먹기' }
+      { label: '국물 타코야키 ‘완코타코(오츠유)’ 별미', type: 'hack', tooltip: '따뜻한 가쓰오·다시마 국물(오츠유)에 담가 먹는 시그니처 메뉴' },
+      { label: '갓 구운 뜨거움 주의!', type: 'notice', tooltip: '한 입에 넣으면 입천장 데이니 반으로 갈라 먹기' },
     ],
     station: '난바역 4번 출구 도보 4분 (난바 그랜드 카게츠 바로 옆)',
     rating: 4.6,
-    priceRange: '¥500 ~ ¥900',
+    priceRange: '¥600 ~ ¥1,000',
     signatureMenu: '타코야키 8개입 (소스마요 / 소금맛), 오이리(4가지 맛 세트)',
     story: '오사카 만담 코미디언들과 현지 주민들이 가장 사랑하는 타코야키 1순위 노포입니다. 겉은 얇고 바삭하며 속은 크림처럼 흘러내리는 나니와식 타코야키의 정석을 보여줍니다.',
-    tip: '길거리 포장 줄 옆 안쪽으로 들어가면 2층에 시원한 에어컨 좌석이 있습니다. 클래식 소스도 좋지만 현지인들은 소금(시오)맛을 최고로 칩니다.',
+    tip: '길거리 포장 줄 옆 안쪽으로 들어가면 2층에 시원한 좌석이 있습니다. 클래식 소스 외에 담백한 ‘소금(시오)’맛과, 따뜻한 다시 국물(오츠유)에 담가 먹는 ‘완코타코(わんこたこ)’도 현지인 추천 별미입니다.',
     addressJa: '大阪府大阪市中央区難波千日前11-19',
     addressKo: '오사카시 주오구 난바센니치마에 11-19',
     phone: '06-6631-0127',
     openHours: '10:00~22:00',
-    googleQuery: 'たこ焼道楽 わなか 千日前本店',
+    googleQuery: 'たこ焼道楽 わなか 千日前本店 大阪',
     officialUrl: 'https://takoyaki-wanaka.com/',
     image: '/images/places/takoyaki-wanaka.jpg',
     fingerOrderItems: [
       { nameJa: 'おおいり (4種の味盛り合わせ)', nameKo: '오이리 (4가지 맛 세트)' },
-      { nameJa: 'たこせん (たこ焼き2個挟み)', nameKo: '타코센 (전병 사이에 타코야키 샌드)' }
-    ]
+      { nameJa: 'たこせん (たこ焼き2個挟み)', nameKo: '타코센 (전병 사이에 타코야키 샌드)' },
+    ],
   },
   {
     id: 'bubutei',
@@ -915,31 +875,31 @@ export const places: Place[] = [
     branchKo: '우메다 한큐삼번가점',
     branchJa: '阪急三番街店',
     category: 'bento',
-    categoryLabel: '도시락·만두',
+    categoryLabel: '코나몬·오뎅·술집',
     area: 'umeda',
     areaLabel: '우메다',
     companions: ['family', 'youth', 'solo'],
-    badges: ['元祖', '名物'],
+    badges: ['名物'],
     survivalBadges: [
       { label: '타코야키의 원형 아카시야키', type: 'notice', tooltip: '계란 듬뿍 넣어 푸딩처럼 구워낸 원조 문어빵' },
       { label: '따뜻한 육수에 적셔먹기', type: 'hack', tooltip: '부드러운 다시 국물에 퐁당 담가 먹는 온화한 맛' },
-      { label: '부드럽고 속 편한 별미', type: 'age', tooltip: '자극적인 소스 없이 따뜻한 가쓰오 국물에 적셔 먹는 부드러운 맛' }
+      { label: '부드럽고 속 편한 별미', type: 'age', tooltip: '자극적인 소스 없이 따뜻한 가쓰오 국물에 적셔 먹는 부드러운 맛' },
     ],
     station: '우메다역 직결 한큐삼번가 지하 2층',
     rating: 4.4,
-    priceRange: '¥600 ~ ¥1,000',
+    priceRange: '¥700 ~ ¥1,100',
     signatureMenu: '아카시야키 (明石焼き, 국물에 찍어먹는 계란 문어빵)',
-    story: '타코야키가 탄생하기 전 효고현 아카시에서 유래한 원조 문어빵입니다. 밀가루 대신 계란을 듬뿍 넣어 노랗고 부드러운 알을 따뜻한 가쓰오부시 육수에 살짝 적셔 삼지구엽초 잎과 함께 먹습니다.',
+    story: '타코야키의 원형 중 하나로 꼽히는 효고현 아카시 명물 ‘아카시야키(다마고야키)’를 우메다에서 편하게 즐길 수 있는 인기 전문점입니다. 밀가루보다 달걀을 듬뿍 넣어 푸딩처럼 부드럽게 구운 문어빵을 따뜻한 가쓰오부시 육수에 적셔 향긋한 미츠바(三つ葉 · 일본 참나물) 잎과 함께 먹습니다.',
     tip: '기름지고 짠 간식에 지친 여행 중반, 따뜻하고 슴슴한 국물과 부드러운 계란 문어빵 한 알이 몸과 마음을 달래줍니다.',
     addressJa: '大阪府大阪市北区芝田1-1-3 阪急三番街 B2F',
     addressKo: '오사카시 기타구 시바타 1-1-3 한큐삼번가 B2F',
     phone: '06-6373-3563',
     openHours: '11:00~22:00 (L.O. 21:30)',
-    googleQuery: 'ぶぶ亭 阪急三番街店',
+    googleQuery: 'ぶぶ亭 阪急三番街店 大阪',
     image: '/images/places/bubutei.jpg',
     fingerOrderItems: [
-      { nameJa: '明石焼き (だし汁付き)', nameKo: '아카시야키 (가쓰오 육수 세트)' }
-    ]
+      { nameJa: '明石焼き (だし汁付き)', nameKo: '아카시야키 (가쓰오 육수 세트)' },
+    ],
   },
   {
     id: 'hanshin-ikayaki',
@@ -949,7 +909,7 @@ export const places: Place[] = [
     branchKo: '우메다 한신백화점 스낵파크',
     branchJa: '阪神梅田本店 B1F スナックパーク',
     category: 'bento',
-    categoryLabel: '도시락·만두',
+    categoryLabel: '코나몬·오뎅·술집',
     area: 'umeda',
     areaLabel: '우메다',
     companions: ['youth', 'solo', 'adult'],
@@ -957,61 +917,25 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '하루 1만 장 팔리는 명물', type: 'notice', tooltip: '1957년부터 이어진 오사카 서민의 압축 오징어전' },
       { label: '서서 먹는 스낵파크', type: 'seat', tooltip: '스탠딩 테이블에서 빠르고 가볍게 간식' },
-      { label: '초저렴 가성비 (200엔대)', type: 'hack', tooltip: '동전 몇 개로 즐기는 쫄깃한 별미' }
+      { label: '초저렴 가성비 (200엔대)', type: 'hack', tooltip: '동전 몇 개로 즐기는 쫄깃한 별미' },
     ],
     station: '한신 오사카우메다역 직결 한신백화점 지하 1층 스낵파크',
     rating: 4.4,
-    priceRange: '¥180 ~ ¥400',
+    priceRange: '¥200 ~ ¥450',
     signatureMenu: '이카야키 (쫄깃한 밀가루 반죽에 오징어를 넣고 전용 철판기로 압축해 구운 전)',
     story: '1957년부터 한신백화점 지하에서 하루 1만 장 이상 구워져 나가는 오사카의 불가사의한 명물입니다. 전용 상하 압축 철판으로 순식간에 구워내 오징어의 풍미와 반죽의 쫄깃함이 극대화됩니다.',
-    tip: '계란을 함께 넣어 구운 "데라판(デラパンス)" 메뉴가 가장 인기 있습니다. 지하 스낵파크에서 맥주 한 잔과 곁들이면 완벽합니다.',
+    tip: '달걀을 함께 넣어 한층 고소하게 구워낸 대표 메뉴 “데라반(デラバン)”이 가장 인기 있습니다. 지하 스낵파크 스탠딩 테이블에서 가볍게 한 장 맛보세요.',
     addressJa: '大阪府大阪市北区梅田1-13-13 阪神梅田本店 B1F',
     addressKo: '오사카시 기타구 우메다 1-13-13 한신백화점 B1F',
     phone: '06-6345-1201',
     openHours: '10:00~20:00',
-    googleQuery: '阪神名物 いか焼き',
+    googleQuery: '阪神名物 いか焼き 梅田 大阪',
     officialUrl: 'https://www.hanshin-dept.jp/',
     image: '/images/places/hanshin-ikayaki.jpg',
     fingerOrderItems: [
       { nameJa: 'いか焼き (定番)', nameKo: '원조 이카야키' },
-      { nameJa: 'デラパンス (玉子入り)', nameKo: '데라판 (달걀 추가 버전)' }
-    ]
-  },
-  {
-    id: 'hotto-motto-kamadoya',
-    nameKo: '홋토못토 & 혼케 카마도야',
-    nameJa: 'ほっともっと / 本家かまどや',
-    nameKana: '홋토못토 / 혼케 카마도야',
-    branchKo: '오사카 시내 전역 로컬 체인',
-    branchJa: '大阪市内店舗',
-    category: 'bento',
-    categoryLabel: '도시락·만두',
-    area: 'other',
-    areaLabel: '시내 전역',
-    companions: ['family', 'youth', 'solo'],
-    badges: ['名物'],
-    survivalBadges: [
-      { label: '주문 즉시 갓 튀겨줌', type: 'hack', tooltip: '편의점 식은 도시락과 차원이 다른 따끈한 밥과 튀김' },
-      { label: '노리벤(김 도시락) 강추', type: 'hack', tooltip: '가라아게와 생선까스가 얹어진 일본인의 영혼 도시락' },
-      { label: '테이크아웃 호텔 야식', type: 'seat', tooltip: '늦은 밤 호텔 방에서 편하게 먹기 최고' }
+      { nameJa: 'デラバン (玉子入り)', nameKo: '데라반 (달걀 추가 버전)' },
     ],
-    station: '숙소 인근 도보 5분 내 매장 검색',
-    rating: 4.3,
-    priceRange: '¥400 ~ ¥900',
-    signatureMenu: '특 노리벤 (김 도시락 + 흰살생선 튀김 + 치쿠와 튀김), 카라아게 벤또',
-    story: '일본인들이 "엄마가 싸준 도시락 다음으로 맛있다"고 꼽는 즉석 따끈 도시락 전문점입니다. 주문이 들어가면 즉시 햅쌀밥을 푸고 갓 튀긴 튀김과 갓 볶은 고기를 얹어줍니다.',
-    tip: '하루 일정을 마치고 다리가 아파 외식이 힘들 때, 숙소 근처 매장에서 노리벤과 생맥주를 사 와 호텔 방에서 가족끼리 나눠 먹는 소소한 행복을 꼭 느껴보세요.',
-    addressJa: '大阪府大阪市中央区各所',
-    addressKo: '오사카 시내 각지',
-    phone: '-',
-    openHours: '08:00~22:00 (점포별 상이)',
-    googleQuery: 'ほっともっと 大阪',
-    officialUrl: 'https://www.hottomotto.com/',
-    image: '/images/places/hotto-motto-kamadoya.jpg',
-    fingerOrderItems: [
-      { nameJa: '特のりタル弁当', nameKo: '특 노리 타르타르 벤또' },
-      { nameJa: 'から揚弁当 (4個入り)', nameKo: '가라아게 도시락' }
-    ]
   },
   {
     id: 'depachika-bento',
@@ -1021,7 +945,7 @@ export const places: Place[] = [
     branchKo: '난바 타카시마야 / 우메다 한신·한큐 B1',
     branchJa: '食品館',
     category: 'bento',
-    categoryLabel: '도시락·만두',
+    categoryLabel: '코나몬·오뎅·술집',
     area: 'namba',
     areaLabel: '난바·도톤보리',
     companions: ['family', 'adult', 'youth'],
@@ -1029,7 +953,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '하리쥬 비프카츠 벤또', type: 'hack', tooltip: '100년 와규 노포 하리쥬의 고급 도시락 직판' },
       { label: '저녁 7시 마감 세일', type: 'hack', tooltip: '19:00 이후 방문 시 20~40% 할인 스티커 찬스' },
-      { label: '교토 이동 에키벤 대용', type: 'notice', tooltip: '기차나 특급열차에서 먹을 최상의 식사' }
+      { label: '교토 이동 에키벤 대용', type: 'notice', tooltip: '기차나 특급열차에서 먹을 최상의 식사' },
     ],
     station: '난바역 타카시마야 B1 / 우메다 한신·한큐백화점 B1',
     rating: 4.8,
@@ -1046,8 +970,8 @@ export const places: Place[] = [
     image: '/images/places/depachika-bento.jpg',
     fingerOrderItems: [
       { nameJa: 'はり重 すき焼き弁当', nameKo: '하리쥬 스키야키 도시락' },
-      { nameJa: '特上海鮮ちらし寿司', nameKo: '특상 해선 지라시스시 도시락' }
-    ]
+      { nameJa: '特上海鮮ちらし寿司', nameKo: '특상 해선 지라시스시 도시락' },
+    ],
   },
   {
     id: 'kuromon-market',
@@ -1057,33 +981,33 @@ export const places: Place[] = [
     branchKo: '구로몬 시장 본거리',
     branchJa: '黒門市場',
     category: 'bento',
-    categoryLabel: '도시락·만두',
+    categoryLabel: '코나몬·오뎅·술집',
     area: 'namba',
     areaLabel: '난바·도톤보리',
     companions: ['family', 'youth'],
     badges: ['名物', '老舗'],
     survivalBadges: [
-      { label: '즉석 해산물 철판구이', type: 'hack', tooltip: '가리비 버터구이, 와규 꼬치, 성게알(우니) 즉석 섭취' },
-      { label: '오전 10시~오후 2시 활기', type: 'time', tooltip: '점심시간 전후로 가장 신선한 식자재 가득' },
-      { label: '길거리 미식 투어 성지', type: 'age', tooltip: '딸기 모찌, 멜론 주스, 킹크랩 구이 등 풍성' }
+      { label: '즉석 해산물 철판구이 체험', type: 'hack', tooltip: '가리비 버터구이, 와규 꼬치, 성게알(우니) 즉석 섭취' },
+      { label: '관광지화 고가 품목 주의! (가격표 필수 확인)', type: 'notice', tooltip: '인바운드 관광지화로 일부 점포의 대게·와규·성게알 가격이 매우 높으므로 주문 전 가격표와 중량을 반드시 확인하세요' },
+      { label: '오전 10시~오후 2시 활기 · 현금 위주', type: 'cash', tooltip: '점심 전후가 가장 활기차며 소액 현금 준비 권장' },
     ],
     station: '닛폰바시역 10번 출구 도보 2분 / 난바역 도보 8분',
     rating: 4.4,
-    priceRange: '¥500 ~ ¥4,000',
+    priceRange: '¥800 ~ ¥5,000+ (고가 해산물 주의)',
     signatureMenu: '즉석 통가리비 버터간장구이, 대왕 킹크랩 다리 구이, 생딸기 다이후쿠',
-    story: '190년 역사를 지닌 오사카의 대표 전통시장으로, 인근 사찰 묘엔지의 검은 문에서 유래해 "구로몬(검은 문)"이라 불립니다. 오사카 요리사들이 아침마다 최고급 식자재를 사러 오는 전문가들의 시장이기도 합니다.',
-    tip: '가게 앞에서 바로 구워주는 통가리비 버터구이에 간장 한 방울을 떨어뜨려 드셔보세요. 현금 결제 위주이니 1,000엔 지폐를 넉넉히 준비하세요.',
+    story: '1820년대 인근 사찰 엔묘지(圓明寺)의 검은 산문(山門)에서 이름이 붙은 200년 역사의 오사카 전통시장입니다. 예로부터 오사카 요리사들이 식자재를 구하던 시장이었으며, 현재는 즉석 길거리 해산물 체험 구역으로 널리 알려져 있습니다.',
+    tip: '최근 관광객 급증으로 일부 점포는 대게·성게알·와규 꼬치 가격이 시세보다 훨씬 비싼 경우가 많습니다. 구매 전 가격표와 크기를 반드시 확인하고, 합리적 현지 시세의 새벽 해산물을 원한다면 〈키즈 도매시장〉을 추천합니다.',
     addressJa: '大阪府大阪市中央区日本橋2-4-1',
     addressKo: '오사카시 주오구 닛폰바시 2-4-1',
     phone: '06-6631-0007',
     openHours: '09:00~18:00 (가게별 상이)',
-    googleQuery: '黒門市場',
+    googleQuery: '黒門市場 大阪',
     officialUrl: 'https://kuromon.com/',
     image: '/images/places/kuromon-market.jpg',
     fingerOrderItems: [
       { nameJa: 'ホタテ貝柱 バター醤油焼き', nameKo: '통가리비 버터간장 구이' },
-      { nameJa: '生ウニ (その場で殻割り)', nameKo: '생성게알 즉석 시식' }
-    ]
+      { nameJa: '生ウニ (その場で殻割り)', nameKo: '생성게알 즉석 시식' },
+    ],
   },
   {
     id: 'rikimaru-robatayaki',
@@ -1093,7 +1017,7 @@ export const places: Place[] = [
     branchKo: '호젠지 리키마루 찻집점',
     branchJa: '法善寺 力丸茶屋',
     category: 'bento',
-    categoryLabel: '도시락·만두',
+    categoryLabel: '코나몬·오뎅·술집',
     area: 'namba',
     areaLabel: '난바·도톤보리',
     companions: ['adult', 'youth', 'family'],
@@ -1101,7 +1025,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '거대 주걱 서빙 포토존', type: 'hack', tooltip: '요리사가 거대한 나무 주걱(샤모지)에 안주를 얹어 건네줌' },
       { label: '모든 안주 균일가 (300엔대~)', type: 'hack', tooltip: '가성비 폭발하는 숯불 화로구이 이자카야' },
-      { label: '저녁 예약 또는 오픈런', type: 'wait', tooltip: '18시 이전 입장 권장' }
+      { label: '저녁 예약 또는 오픈런', type: 'wait', tooltip: '18시 이전 입장 권장' },
     ],
     station: '난바역 도보 3분',
     rating: 4.6,
@@ -1118,11 +1042,9 @@ export const places: Place[] = [
     image: '/images/places/rikimaru-robatayaki.jpg',
     fingerOrderItems: [
       { nameJa: 'ホタテバター焼き', nameKo: '가리비 버터구이' },
-      { nameJa: '焼き鳥盛り合わせ', nameKo: '야키토리 모둠' }
-    ]
+      { nameJa: '焼き鳥盛り合わせ', nameKo: '야키토리 모둠' },
+    ],
   },
-
-  // 5. 찻집 & 베이커리·디저트 (교정 반영: 고조도, 몽셰르 도지마 본점)
   {
     id: 'rikuro-ojisan',
     nameKo: '리쿠로 오지상 치즈케이크',
@@ -1137,27 +1059,27 @@ export const places: Place[] = [
     companions: ['family', 'youth', 'solo'],
     badges: ['名物', '元祖'],
     survivalBadges: [
-      { label: '웨이팅 치트키: 2개 줄 구분!', type: 'hack', tooltip: '① 방금 구운 종 치는 줄(대기 20분) vs ② 이미 구워져 식은 포장 줄(대기 0분, 바로 구매 가능)'},
+      { label: '웨이팅 치트키: 2개 줄 구분!', type: 'hack', tooltip: '① 방금 구운 종 치는 줄(대기 20분) vs ② 이미 구워져 식은 포장 줄(대기 0분, 바로 구매 가능)' },
       { label: '1층 갓 구운 종 치는 쇼', type: 'notice', tooltip: '딸랑딸랑 종소리와 함께 리쿠로 아저씨 얼굴 인두 낙관 퍼포먼스' },
-      { label: '가성비 극강 (1판 ¥1,165)', type: 'hack', tooltip: '2026년 11월 24일 인상 후에도 6호 홀케이크 한 판이 1,165엔으로 압도적 가성비' }
+      { label: '가성비 극강 (1판 ¥1,165)', type: 'hack', tooltip: '2026년 11월 24일 인상 후에도 6호 홀케이크 한 판이 1,165엔으로 압도적 가성비' },
     ],
     station: '난바역 11번 출구 도보 2분 (에비스바시 상점가)',
     rating: 4.7,
     priceRange: '¥1,165 (케이크 1판 · 2026.11 개정)',
-    signatureMenu: '갓 구운 갓파 수플레 치즈케이크 (바닥 건포도 포함)',
+    signatureMenu: '갓 구운 수플레 치즈케이크 (바닥 건포도 포함)',
     story: '1984년 탄생해 오사카를 대표하는 국민 치즈케이크입니다. 덴마크산 크림치즈와 우유, 계란으로 거품을 올려 구름처럼 가볍고 촉촉하며, 바닥에 깔린 달콤한 건포도가 상큼한 포인트를 줍니다.',
     tip: '호텔에서 차갑게 먹을 거라면 굳이 갓 구운 긴 줄에 서지 마시고, 바로 옆 "포장 줄"에서 1초 만에 사세요! 갓 구운 따끈한 맛을 보려면 2층 살롱 카페에서 먹고 가셔도 좋습니다.',
     addressJa: '大阪府大阪市中央区難波3-2-28',
     addressKo: '오사카시 주오구 난바 3-2-28',
     phone: '0120-57-2132',
     openHours: '09:00~20:00',
-    googleQuery: 'りくろーおじさんの店 なんば本店',
+    googleQuery: 'りくろーおじさんの店 なんば本店 大阪',
     officialUrl: 'https://www.rikuro.co.jp/',
     image: '/images/places/rikuro-ojisan.jpg',
     fingerOrderItems: [
       { nameJa: '焼きたてチーズケーキ (ホール)', nameKo: '갓 구운 치즈케이크 1홀' },
-      { nameJa: 'あらかじめ焼かれたチーズケーキ', nameKo: '미리 구워진 치즈케이크 (바로 구매)' }
-    ]
+      { nameJa: 'あらかじめ焼かれたチーズケーキ', nameKo: '미리 구워진 치즈케이크 (바로 구매)' },
+    ],
   },
   {
     id: 'marufuku-coffee',
@@ -1175,7 +1097,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '1934년 창업 90년 노포', type: 'notice', tooltip: '쇼와 레트로 분위기의 가죽 소파와 스테인드글라스' },
       { label: '여유로운 테이블석 보유', type: 'seat', tooltip: '가족이 함께 아침 모닝구 세트 먹기 최고' },
-      { label: '구리 동판 팬케이크', type: 'hack', tooltip: '주문 즉시 구리 동판에서 굽는 클래식 핫케이크' }
+      { label: '구리 동판 팬케이크', type: 'hack', tooltip: '주문 즉시 구리 동판에서 굽는 클래식 핫케이크' },
     ],
     station: '난바역 14번 출구 / 닛폰바시역 도보 4분 (센니치마에 골목)',
     rating: 4.6,
@@ -1187,15 +1109,15 @@ export const places: Place[] = [
     addressKo: '오사카시 주오구 센니치마에 1-9-1',
     phone: '06-6211-3474',
     openHours: '08:00~23:00',
-    googleQuery: '丸福珈琲店 千日前本店',
+    googleQuery: '丸福珈琲店 千日前本店 大阪',
     officialUrl: 'https://marufukucoffeeten.com/',
     image: '/images/places/marufuku-coffee.jpg',
     fingerOrderItems: [
       { nameJa: 'ホットケーキ (ハチミツ添え)', nameKo: '핫케이크 (꿀 시럽 세트)' },
       { nameJa: 'ブレンド珈琲 (濃い口)', nameKo: '마루후쿠 블렌드 짙은 융드립 커피' },
       { nameJa: 'クリームソーダ (メロン)', nameKo: '메론 크림소다' },
-      { nameJa: 'こだわり卵のプリン', nameKo: '특제 커스터드 푸딩' }
-    ]
+      { nameJa: 'こだわり卵のプリン', nameKo: '특제 커스터드 푸딩' },
+    ],
   },
   {
     id: 'meoto-zenzai',
@@ -1213,7 +1135,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '1인분 주문 시 2그릇 나옴', type: 'notice', tooltip: '부부 화합·금슬을 상징하는 두 그릇 세트' },
       { label: '1883년 창업 140년 노포', type: 'notice', tooltip: '오다 사쿠노스케 소설의 실제 배경 무대' },
-      { label: '입가심 염장 다시마(시오콘부)', type: 'hack', tooltip: '단팥죽의 단맛을 짭조름한 다시마로 깔끔하게 정리' }
+      { label: '입가심 염장 다시마(시오콘부)', type: 'hack', tooltip: '단팥죽의 단맛을 짭조름한 다시마로 깔끔하게 정리' },
     ],
     station: '난바역 14번 출구 도보 4분 (호젠지 절 불상 바로 옆)',
     rating: 4.5,
@@ -1229,8 +1151,8 @@ export const places: Place[] = [
     image: '/images/places/meoto-zenzai.jpg',
     fingerOrderItems: [
       { nameJa: '夫婦善哉 (温かいぜんざい)', nameKo: '따뜻한 메오토 젠자이 (2그릇 세트)' },
-      { nameJa: '冷やし善哉', nameKo: '차가운 젠자이 (여름 한정)' }
-    ]
+      { nameJa: '冷やし善哉', nameKo: '차가운 젠자이 (여름 한정)' },
+    ],
   },
   {
     id: 'kiyasu-sohonpo',
@@ -1248,7 +1170,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '직화 직석 구이', type: 'hack', tooltip: '주문 즉시 숯불 직화로 떡을 그을려 비법 조청 소스 투하' },
       { label: '원통형 특수 당고', type: 'notice', tooltip: '둥근 구슬형이 아닌 원통형이라 소스가 골고루 듬뿍 묻음' },
-      { label: '식기 전에 당일 섭취', type: 'notice', tooltip: '따뜻할 때 먹어야 최고의 말랑함 유지' }
+      { label: '식기 전에 당일 섭취', type: 'notice', tooltip: '따뜻할 때 먹어야 최고의 말랑함 유지' },
     ],
     station: '우메다 한큐백화점 B1F 식품관 / 한큐 주소역 본점',
     rating: 4.7,
@@ -1260,12 +1182,12 @@ export const places: Place[] = [
     addressKo: '오사카시 기타구 가쿠다초 8-7 한큐우메다본점 B1F',
     phone: '06-6361-1381',
     openHours: '10:00~20:00',
-    googleQuery: '喜八洲総本舗 阪急うめだ本店',
+    googleQuery: '喜八洲総本舗 阪急うめだ本店 大阪',
     officialUrl: 'http://www.kiyasu.jp/',
     image: '/images/places/kiyasu-sohonpo.jpg',
     fingerOrderItems: [
-      { nameJa: 'みたらし団子 (5本入り・焦げ目多め)', nameKo: '미타라시단고 5개 (불향 바짝 구움)' }
-    ]
+      { nameJa: 'みたらし団子 (5本入り・焦げ目多め)', nameKo: '미타라시단고 5개 (불향 바짝 구움)' },
+    ],
   },
   {
     id: 'taneya',
@@ -1283,7 +1205,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '직접 합체해 먹는 모나카', type: 'hack', tooltip: '개별 포장된 찹쌀 과자에 팥 앙금을 즉석에서 짜 넣어 바삭함 극대화' },
       { label: '격식 있는 선물 1순위', type: 'notice', tooltip: '우아한 포장과 최고급 홋카이도 팥 앙금' },
-      { label: '상온 보관 가능 (유통기한 3주+)', type: 'hack', tooltip: '한국 귀국용 최고급 디저트 선물' }
+      { label: '상온 보관 가능 (유통기한 3주+)', type: 'hack', tooltip: '한국 귀국용 최고급 디저트 선물' },
     ],
     station: '우메다 한큐백화점 B1F / 난바 타카시마야 B1F',
     rating: 4.8,
@@ -1295,47 +1217,47 @@ export const places: Place[] = [
     addressKo: '오사카시 기타구 가쿠다초 8-7 한큐우메다본점 B1F',
     phone: '06-6361-1381',
     openHours: '10:00~20:00',
-    googleQuery: 'たねや 阪急うめだ本店',
+    googleQuery: 'たねや 阪急うめだ本店 大阪',
     officialUrl: 'https://taneya.jp/',
     image: '/images/places/taneya.jpg',
     fingerOrderItems: [
-      { nameJa: 'ふくみ天平 (6個入り箱)', nameKo: '후쿠미텐빈 수제 모나카 (6개 상자)' }
-    ]
+      { nameJa: 'ふくみ天平 (6個入り箱)', nameKo: '후쿠미텐빈 수제 모나카 (6개 상자)' },
+    ],
   },
   {
     id: 'gojodo',
-    nameKo: '고조도 (五條堂)',
-    nameJa: '五條堂',
-    nameKana: '고조도',
-    branchKo: '다이마루 신사이바시점 / 한신백화점 B1',
-    branchJa: '大丸心斎橋店 / 阪神梅田本店',
+    nameKo: '고조도 (ittan 五條堂 · 과일 다이후쿠)',
+    nameJa: 'ittan 五條堂 京町堀店',
+    nameKana: '잇탄 고조도 교마치보리텐',
+    branchKo: '교마치보리점 (시내 상설) / 히가시오사카 본점 (백화점은 팝업 출점)',
+    branchJa: '京町堀店 (常設) / 東大阪本店',
     category: 'cafe',
     categoryLabel: '찻집·빵·디저트',
-    area: 'shinsaibashi',
-    areaLabel: '신사이바시',
+    area: 'other',
+    areaLabel: '교마치보리·히고바시',
     companions: ['family', 'youth'],
     badges: ['名物', '匠人'],
     survivalBadges: [
       { label: '보석 같은 5종 과일 다이후쿠', type: 'hack', tooltip: '파인애플·바나나·오렌지·블루베리·산딸기가 한 알에 든 코노이케 하나비(鴻池花火)' },
-      { label: 'SNS 비주얼 최강', type: 'notice', tooltip: '반으로 가르면 밤하늘 불꽃놀이처럼 터지는 단면' },
-      { label: '당일 냉장 섭취', type: 'notice', tooltip: '신선한 생크림과 생과일이 들어있어 호텔 냉장 보관 필수' }
+      { label: '백화점 상설점 없음! 교마치보리점 방문', type: 'notice', tooltip: '다이마루·한신 백화점은 기간 한정 팝업으로만 출점하므로 시내 상설점인 교마치보리점(ittan)으로 방문하세요' },
+      { label: '일·월 휴무 · 당일 냉장 섭취', type: 'wait', tooltip: '조기 품절이 잦아 전화 예약·확인 권장 (신선 생과일이라 당일 섭취 필수)' },
     ],
-    station: '신사이바시역 직결 다이마루 신사이바시 본관 지하 1층',
+    station: '오사카메트로 요츠바시선 히고바시역 7번 출구 도보 6분 (우츠보 공원 인근)',
     rating: 4.7,
-    priceRange: '¥420 (1개) / 세트 ¥2,000~¥3,500',
+    priceRange: '¥480 전후 (1개) / 세트 ¥2,000~¥3,800',
     signatureMenu: '코노이케 하나비 (鴻池花火, 5가지 과일과 크림이 든 불꽃 다이후쿠)',
-    story: '오사카 히가시오사카에서 탄생해 백화점 팝업마다 완판을 기록하는 신흥 화과자 명가입니다. 전통 찹쌀떡 안에 5가지 생과일(파인애플, 바나나, 오렌지, 블루베리, 프랑보와즈)과 생크림, 팥앙금을 환상적인 밸런스로 담아냈습니다.',
-    tip: '실로 떡 가운데를 묶어 쓱 당기면 단면이 밤하늘 불꽃놀이처럼 화려하게 펼쳐집니다. 보는 순간 누구나 탄성을 지르는 예술적인 과일 모찌입니다.',
-    addressJa: '大阪府大阪市中央区心斎橋筋1-7-1 大丸心斎橋店 本館 B1F',
-    addressKo: '오사카시 주오구 신사이바시스지 1-7-1 다이마루 B1F',
-    phone: '06-6271-1231',
-    openHours: '10:00~20:00',
-    googleQuery: '五條堂 大丸心斎橋店',
+    story: '오사카 히가시오사카 본점에서 탄생해 백화점 기간 한정 팝업마다 완판을 기록하는 과일 화과자 명가입니다. 쫀득한 찹쌀떡 안에 5가지 생과일(파인애플·바나나·오렌지·블루베리·프랑보와즈)과 생크림, 팥앙금을 담아 반으로 가르면 밤하늘 불꽃처럼 펼쳐집니다.',
+    tip: '주의: 다이마루 신사이바시나 한신백화점에는 상설 매장이 없고 비정기 팝업만 열립니다. 오사카 시내에서 확실하게 구매하려면 우츠보 공원 인근의 상설 매장 〈ittan 五條堂 교마치보리점〉(일·월 휴무)을 방문하고, 출발 전 공식 인스타그램에서 휴무와 재고를 확인하세요.',
+    addressJa: '大阪府大阪市西区京町堀1-4-4',
+    addressKo: '오사카시 니시구 교마치보리 1-4-4',
+    phone: '080-3809-1138',
+    openHours: '10:30~18:30 (일·월 휴무 · 부정기 휴무 있음)',
+    googleQuery: 'ittan 五條堂 京町堀店 大阪',
     officialUrl: 'https://gojodosweets.com/',
     image: '/images/places/gojodo.jpg',
     fingerOrderItems: [
-      { nameJa: '鴻池花火 (4個入り)', nameKo: '코노이케 하나비 불꽃 다이후쿠 (4개입)' }
-    ]
+      { nameJa: '鴻池花火 (4個入り)', nameKo: '코노이케 하나비 불꽃 다이후쿠 (4개입)' },
+    ],
   },
   {
     id: 'moncher-dojima',
@@ -1353,7 +1275,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '도지마롤의 발상지 본점', type: 'notice', tooltip: '2003년 오사카 비즈니스 중심가 도지마에서 탄생' },
       { label: '홋카이도산 생우유 크림', type: 'hack', tooltip: '빵보다 크림이 80%를 차지하는 궁극의 부드러움' },
-      { label: '호텔 야식 테이크아웃', type: 'seat', tooltip: '냉장 보관 후 커피나 홍차와 함께 즐기기' }
+      { label: '호텔 야식 테이크아웃', type: 'seat', tooltip: '냉장 보관 후 커피나 홍차와 함께 즐기기' },
     ],
     station: '우메다역 도보 10분 / 키타신치역 도보 4분 (도지마 강변 인근)',
     rating: 4.7,
@@ -1365,13 +1287,13 @@ export const places: Place[] = [
     addressKo: '오사카시 기타구 도지마하마 2-1-2',
     phone: '06-6136-8003',
     openHours: '10:00~19:00',
-    googleQuery: 'パティスリー モンシェール 堂島本店',
+    googleQuery: 'パティスリー モンシェール 堂島本店 大阪',
     officialUrl: 'https://www.mon-cher.com/',
     image: '/images/places/moncher-dojima.jpg',
     fingerOrderItems: [
       { nameJa: '堂島ロール (1本)', nameKo: '도지마롤 (1줄 완제품)' },
-      { nameJa: '季節の堂島ロール (カット)', nameKo: '계절 과일 도지마롤 (조각)' }
-    ]
+      { nameJa: '季節の堂島ロール (カット)', nameKo: '계절 과일 도지마롤 (조각)' },
+    ],
   },
   {
     id: 'gokan-kitahama',
@@ -1385,11 +1307,11 @@ export const places: Place[] = [
     area: 'other',
     areaLabel: '주오·혼마치',
     companions: ['family', 'youth', 'adult'],
-    badges: ['名物', '匠人', '老舗'],
+    badges: ['名物', '匠人'],
     survivalBadges: [
       { label: '등록문화재 1923년 근대 석조 건물', type: 'notice', tooltip: '옛 은행 건물을 개조한 웅장하고 클래식한 2층 살롱' },
       { label: '에에몬치이 (검은콩 쌀 마들렌)', type: 'hack', tooltip: '오사카 공항·역 매진 1위 최고급 기념품' },
-      { label: '2층 찻집 살롱 테이블석', type: 'seat', tooltip: '테이블에서 실물 디저트 쟁반을 보고 고르는 유럽식 서비스' }
+      { label: '2층 찻집 살롱 테이블석', type: 'seat', tooltip: '테이블에서 실물 디저트 쟁반을 보고 고르는 유럽식 서비스' },
     ],
     station: '기타하마역 2번 출구 바로 앞',
     rating: 4.8,
@@ -1401,13 +1323,13 @@ export const places: Place[] = [
     addressKo: '오사카시 주오구 이마바시 2-1-1 아라이 빌딩',
     phone: '06-4706-5160',
     openHours: '10:00~19:00',
-    googleQuery: '五感 北浜本館',
+    googleQuery: '五感 北浜本館 大阪',
     officialUrl: 'https://www.patisserie-gokan.co.jp/',
     image: '/images/places/gokan-kitahama.jpg',
     fingerOrderItems: [
       { nameJa: 'ええもんちぃ (10個入り箱)', nameKo: '에에몬치이 검은콩 마들렌 (10개 상자)' },
-      { nameJa: '季節のショートケーキセット', nameKo: '계절 쇼트케이크 & 티 세트' }
-    ]
+      { nameJa: '季節のショートケーキセット', nameKo: '계절 쇼트케이크 & 티 세트' },
+    ],
   },
   {
     id: 'wad-cafe',
@@ -1425,7 +1347,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '도자기 갤러리 겸 다실', type: 'notice', tooltip: '직접 작가의 찻잔을 골라 차를 우려 마심' },
       { label: '미니 화로 떡구이(야키모찌)', type: 'hack', tooltip: '자기 앞 미니 화로에서 떡을 직접 구워 간장/김에 싸 먹음' },
-      { label: '조용하고 감각적인 힐링', type: 'seat', tooltip: '번화가 신사이바시 속 극강의 고요함' }
+      { label: '조용하고 감각적인 힐링', type: 'seat', tooltip: '번화가 신사이바시 속 극강의 고요함' },
     ],
     station: '신사이바시역 1번 출구 도보 5분',
     rating: 4.7,
@@ -1437,49 +1359,13 @@ export const places: Place[] = [
     addressKo: '오사카시 주오구 미나미센바 4-9-3 2F',
     phone: '06-4704-1800',
     openHours: '12:00~19:00',
-    googleQuery: 'wad omotenashi cafe 大阪 新町',
+    googleQuery: 'wad omotenashi cafe 南船場 大阪',
     officialUrl: 'https://wad-cafe.com/',
     image: '/images/places/wad-cafe.jpg',
     fingerOrderItems: [
       { nameJa: '焼き餅セット (醤油・海苔)', nameKo: '야키모찌 화로 구이 세트' },
-      { nameJa: '特選 宇治抹茶 & ほうじ茶', nameKo: '특선 우지 말차 & 호지차' }
-    ]
-  },
-  {
-    id: 'tsujirihei',
-    nameKo: '츠지리헤이 본점 (말차·호지차)',
-    nameJa: '辻利兵衛本店',
-    nameKana: '츠지리헤이 혼텐',
-    branchKo: '우메다 한큐백화점 지하 1층',
-    branchJa: '阪急うめだ本店',
-    category: 'cafe',
-    categoryLabel: '찻집·빵·디저트',
-    area: 'umeda',
-    areaLabel: '우메다',
-    companions: ['family', 'youth', 'solo'],
-    badges: ['元祖', '老舗', '匠人'],
-    survivalBadges: [
-      { label: '1860년 창업 160년 말차 명가', type: 'notice', tooltip: '우지 최고급 옥로차와 말차의 진수' },
-      { label: '진한 말차 파르페 & 바움쿠헨', type: 'hack', tooltip: '녹차 아이스크림, 젤리, 팥의 완벽한 앙상블' },
-      { label: '선물용 캔 찻잎 추천', type: 'hack', tooltip: '가정용 고급 호지차·말차 분말' }
+      { nameJa: '特選 宇治抹茶 & ほうじ茶', nameKo: '특선 우지 말차 & 호지차' },
     ],
-    station: '우메다 한큐백화점 B1F',
-    rating: 4.6,
-    priceRange: '¥600 ~ ¥1,800',
-    signatureMenu: '우지 말차 소프트아이스크림, 옥로차 파르페, 말차 바움쿠헨',
-    story: '1860년 교토 우지에서 창업해 황실에 차를 헌상하던 최고급 녹차 명점입니다. 한큐백화점 지하 매장에서 테이크아웃이나 선물용으로 간사이 정통 말차의 깊이를 맛볼 수 있습니다.',
-    tip: '쌉싸름하면서도 달콤한 진한 녹색의 말차 소프트아이스크림 콘은 우메다 쇼핑 중 최고의 에너지 충전제입니다.',
-    addressJa: '大阪府大阪市北区角田町8-7 阪急うめだ本店 B1F',
-    addressKo: '오사카시 기타구 가쿠다초 8-7 한큐우메다본점 B1F',
-    phone: '06-6361-1381',
-    openHours: '10:00~20:00',
-    googleQuery: '辻利兵衛本店 阪急うめだ本店',
-    officialUrl: 'https://www.tsujirihei.co.jp/',
-    image: '/images/places/tsujirihei.jpg',
-    fingerOrderItems: [
-      { nameJa: 'お濃い茶パフェ', nameKo: '진한 말차 파르페' },
-      { nameJa: '抹茶ソフトクリーム', nameKo: '우지 말차 소프트아이스크림' }
-    ]
   },
   {
     id: 'le-croissant',
@@ -1497,7 +1383,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '5분마다 구워 나오는 미니 크루아상', type: 'hack', tooltip: '시럽이 반짝이는 겉바속촉 미니 크루아상 100엔대' },
       { label: '명란 바게트 & 소금빵', type: 'hack', tooltip: '간사이 빵집 특유의 짭짤 고소한 조리빵' },
-      { label: '아침 이동 중 핑거푸드', type: 'seat', tooltip: '길거리나 이동 중 봉지째 먹기 최적' }
+      { label: '아침 이동 중 핑거푸드', type: 'seat', tooltip: '길거리나 이동 중 봉지째 먹기 최적' },
     ],
     station: '신사이바시역 6번 출구 도보 3분 (상점가 골목)',
     rating: 4.5,
@@ -1514,8 +1400,8 @@ export const places: Place[] = [
     image: '/images/places/le-croissant.jpg',
     fingerOrderItems: [
       { nameJa: 'プチクロ (ミニクロワッサン 10個)', nameKo: '미니 크루아상 10개입' },
-      { nameJa: '明太フランス', nameKo: '명란 프랑스 바게트' }
-    ]
+      { nameJa: '明太フランス', nameKo: '명란 프랑스 바게트' },
+    ],
   },
   {
     id: 'grenier',
@@ -1533,7 +1419,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '즉석 토치 크렘브륄레 쇼', type: 'notice', tooltip: '주문 즉시 커스터드 크림을 채우고 설탕을 토치로 그을려줌' },
       { label: '우메다 최고 인기 디저트', type: 'age', tooltip: 'SNS 비주얼과 식감 모두 완벽' },
-      { label: '테이크아웃 전용', type: 'seat', tooltip: '한큐백화점 앞 벤치나 광장에서 섭취' }
+      { label: '테이크아웃 전용', type: 'seat', tooltip: '한큐백화점 앞 벤치나 광장에서 섭취' },
     ],
     station: '우메다역 / 한큐 오사카우메다역 도보 1분 (한큐그랜드빌딩 1층)',
     rating: 4.6,
@@ -1550,11 +1436,9 @@ export const places: Place[] = [
     image: '/images/places/grenier.jpg',
     fingerOrderItems: [
       { nameJa: 'ブリュレミルフィーユ', nameKo: '브륄레 밀푀유' },
-      { nameJa: '季節のフルーツミルフィーユ', nameKo: '계절 과일 밀푀유' }
-    ]
+      { nameJa: '季節のフルーツミルフィーユ', nameKo: '계절 과일 밀푀유' },
+    ],
   },
-
-  // 6. 로컬 명소 & 온천·가이세키
   {
     id: 'soraniwa-onsen',
     nameKo: '소라니와 온천 (천공 정원 온천 테마파크)',
@@ -1571,25 +1455,25 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '유카타 입고 천공 정원 인생샷', type: 'hack', tooltip: '수십 종의 예쁜 유카타를 골라 입고 옥상 천공 정원 산책' },
       { label: '목욕 후 병우유 로망', type: 'hack', tooltip: '자판기에서 차가운 유리병 커피우유·흰우유 원샷' },
-      { label: '지하철역 직결', type: 'seat', tooltip: 'JR/지하철 벤텐초역 연결로 비 오는 날도 안심' }
+      { label: '지하철역 직결', type: 'seat', tooltip: 'JR/지하철 벤텐초역 연결로 비 오는 날도 안심' },
     ],
     station: 'JR 환상선 / 오사카메트로 주오선 벤텐초역 직결 (난바에서 15분)',
     rating: 4.6,
     priceRange: '¥2,600 ~ ¥3,300 (성인 입장료)',
     signatureMenu: '천연온천 노천탕, 옥상 족욕 천공정원, 목욕 후 병 커피우유',
-    story: '아즈치모모야마 시대(16세기 도요토미 히데요시 시절)의 화려한 오사카 거리를 거대한 실내에 재현한 간사이 최대급 온천 테마파크입니다. 화려한 유카타를 골라 입고 에도 시대 골목길과 1,000평 규모의 루프탑 일본식 정원에서 족욕을 즐깁니다.',
+    story: '아즈치모모야마 시대(16세기 도요토미 히데요시 시절)의 화려한 오사카 거리를 거대한 실내에 재현한 간사이 최대급 온천 테마파크입니다. 화려한 유카타를 골라 입고 아즈치모모야마 풍 골목길과 약 1,000평 규모의 루프탑 일본식 정원에서 족욕을 즐깁니다.',
     tip: '온천을 마치고 나오면 자판기에서 파는 차가운 유리병 커피우유를 허리에 한 손을 올리고 들이켜는 일본 온천의 전통 로망을 온 가족이 꼭 해보세요.',
     addressJa: '大阪府大阪市港区弁天1-2-3 大阪ベイタワー',
     addressKo: '오사카시 미나토구 벤텐 1-2-3 오사카 베이 타워',
     phone: '06-7670-5126',
     openHours: '11:00~23:00 (입장 마감 22:00)',
-    googleQuery: '空庭温泉 OSAKA BAY TOWER',
+    googleQuery: '空庭温泉 OSAKA BAY TOWER 大阪',
     officialUrl: 'https://solaniwa.com/',
     image: '/images/places/soraniwa-onsen.jpg',
     fingerOrderItems: [
       { nameJa: '入館料 (大人○名)', nameKo: '입관료 (성인 인원수는 손가락으로 표시)' },
-      { nameJa: 'ビン牛乳 (コーヒー / フルーツ)', nameKo: '유리병 우유 (커피우유 / 과일우유)' }
-    ]
+      { nameJa: 'ビン牛乳 (コーヒー / フルーツ)', nameKo: '유리병 우유 (커피우유 / 과일우유)' },
+    ],
   },
   {
     id: 'minoh-waterfall',
@@ -1607,14 +1491,14 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '1,300년 전통 단풍잎 튀김', type: 'notice', tooltip: '1년간 소금에 절인 진짜 단풍잎을 달콤하게 튀긴 세계 유일 과자' },
       { label: '완만한 평지 계곡 산책로 (40분)', type: 'seat', tooltip: '경사가 완만해 누구나 편하게 걷는 숲속 피톤치드 힐링' },
-      { label: '우메다에서 전철 30분 직결', type: 'hack', tooltip: '한큐 다카라즈카선 타고 이시바시한다이마에역 환승 후 미노오역 하차' }
+      { label: '우메다에서 전철 30분 직결', type: 'hack', tooltip: '한큐 다카라즈카선 타고 이시바시한다이마에역 환승 후 미노오역 하차' },
     ],
     station: '한큐 미노오선 미노오역 도보 40분 (완만한 계곡 산책길)',
     rating: 4.8,
     priceRange: '입장료 무료 / 단풍잎 튀김 1봉 ¥500',
     signatureMenu: '모미지 덴푸라 (바삭하고 달콤한 단풍잎 튀김 과자), 미노오 필스너 로컬 맥주',
-    story: '1,300년 전 슈겐도 수련승들이 계곡의 단풍잎 아름다움에 감탄해 유채 기름에 튀겨 나그네에게 대접한 데서 시작된 전통 간식입니다. 폭포로 향하는 길가에서 할머니들이 큰 가마솥에 단풍잎을 직접 튀기는 정겨운 풍경을 만납니다.',
-    tip: '붉은 주홍빛 다리(단풍교) 위에서 노란 단풍잎 튀김 봉투를 손에 들고 찍는 전신 인증샷은 한국인 관광객 99%가 모르는 숨은 인생샷입니다.',
+    story: '약 1,300년 전 슈겐도 수련승이 폭포에 비친 단풍의 아름다움에 감탄해 유채 기름에 튀겨 나그네에게 대접했다는 전설이 전해지는 전통 간식 ‘모미지 덴푸라’의 고장입니다. 폭포로 향하는 길가에서 1년간 소금에 절인 식용 단풍잎을 달콤한 반죽에 튀겨내는 정겨운 풍경을 만납니다.',
+    tip: '폭포 앞 주홍빛 다리 ‘타키미바시(滝見橋)’ 위에서 노란 단풍잎 튀김 봉투를 손에 들고 찍는 전신 인증샷이 최고의 인생샷 포인트입니다.',
     addressJa: '大阪府箕面市箕面公園2-2',
     addressKo: '오사카부 미노오시 미노오공원 2-2',
     phone: '072-721-3014',
@@ -1623,8 +1507,8 @@ export const places: Place[] = [
     officialUrl: 'https://www.mino-park.jp/',
     image: '/images/places/minoh-waterfall.jpg',
     fingerOrderItems: [
-      { nameJa: 'もみじの天ぷら (大袋)', nameKo: '모미지 덴푸라 (단풍잎 튀김 큰 봉지)' }
-    ]
+      { nameJa: 'もみじの天ぷら (大袋)', nameKo: '모미지 덴푸라 (단풍잎 튀김 큰 봉지)' },
+    ],
   },
   {
     id: 'nakazakicho',
@@ -1642,7 +1526,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '전쟁을 견딘 1920년대 목조 주택', type: 'notice', tooltip: '우메다 빌딩숲 도보 10분, 대공습에서 살아남은 기적의 골목' },
       { label: '레트로 골목 감성 포토존 1위', type: 'age', tooltip: '골목마다 작은 공방, 독립 책방, 레트로 찻집 즐비' },
-      { label: '골목 소음 예절 필수', type: 'notice', tooltip: '실제 주민이 거주하는 주택가이므로 조용히 산책' }
+      { label: '골목 소음 예절 필수', type: 'notice', tooltip: '실제 주민이 거주하는 주택가이므로 조용히 산책' },
     ],
     station: '오사카메트로 다니마치선 나카자키초역 도보 1분 / 우메다역 도보 10분',
     rating: 4.7,
@@ -1657,8 +1541,8 @@ export const places: Place[] = [
     googleQuery: '中崎町 カフェ',
     image: '/images/places/nakazakicho.jpg',
     fingerOrderItems: [
-      { nameJa: 'ドリップコーヒー & チーズケーキ', nameKo: '핸드드립 커피 & 수제 치즈케이크' }
-    ]
+      { nameJa: 'ドリップコーヒー & チーズケーキ', nameKo: '핸드드립 커피 & 수제 치즈케이크' },
+    ],
   },
   {
     id: 'nakanoshima-culture',
@@ -1674,15 +1558,15 @@ export const places: Place[] = [
     companions: ['family', 'adult', 'solo'],
     badges: ['名物', '老舗'],
     survivalBadges: [
-      { label: '동양도자미술관 장기 휴관 (2026.08~2027.04)', type: 'notice', tooltip: '설비 개수 공사로 2026년 8월 3일~2027년 4월경 장기 휴관 중(중앙공회당·공원·어린이 책의 숲은 정상 운영)'},
+      { label: '동양도자미술관 장기 휴관 (2026.08~2027.04)', type: 'notice', tooltip: '설비 개수 공사로 2026년 8월 3일~2027년 4월경 장기 휴관 중(중앙공회당·공원·어린이 책의 숲은 정상 운영)' },
       { label: '1918년 붉은 벽돌 네오르네상스 건물', type: 'hack', tooltip: '강물에 비치는 야경이 환상적인 포토존' },
-      { label: '안도 다다오 어린이 책의 숲', type: 'hack', tooltip: '공회당 바로 옆 푸른 사과 조형물과 건축미' }
+      { label: '안도 다다오 어린이 책의 숲', type: 'hack', tooltip: '공회당 바로 옆 푸른 사과 조형물과 건축미' },
     ],
     station: '기타하마역 또는 요도야바시역 도보 5분',
     rating: 4.8,
     priceRange: '공원·공회당 외관 무료 / 미술관 특별전 ¥1,600 (2026.08~2027.04 휴관)',
     signatureMenu: '강변 산책 야경, 안도 다다오 푸른 사과 포토존, 고려청자 순백 전시실(재개관 후)',
-    story: '두 개의 강 사이에 떠 있는 섬 나카노시마는 오사카 문화와 역사의 심장부입니다. 오사카 주식 거물 이와모토 에이노스케가 시민을 위해 전 재산을 기부해 세운 붉은 벽돌 중앙공회당과 세계적인 고려청자 컬렉션을 소장한 동양도자미술관이 나란히 자리합니다.',
+    story: '두 개의 강 사이에 떠 있는 섬 나카노시마는 오사카 문화와 역사의 심장부입니다. 오사카의 젊은 주식 중개인 이와모토 에이노스케가 미국 여행에서 시민 기부에 감명받아 1911년 전 재산 100만 엔을 쾌척했으나, 완공을 보지 못한 채 1916년 주식 폭락으로 비극적 생을 마감한 뒤 1918년 시민들의 손으로 완공된 붉은 벽돌 〈중앙공회당〉과, 세계적 고려청자 컬렉션을 소장한 동양도자미술관, 안도 다다오의 ‘어린이 책의 숲’이 나란히 자리합니다.',
     tip: '오사카 시립 동양도자미술관은 설비 개수 공사로 2026년 8월 3일부터 2027년 4월경까지 장기 휴관 중입니다. 해당 기간에는 중앙공회당 야경, 안도 다다오의 ‘어린이 책의 숲’, 그리고 강변 테라스 카페 산책 코스로 즐기세요.',
     addressJa: '大阪府大阪市北区中之島1-1-27',
     addressKo: '오사카시 기타구 나카노시마 1-1-27',
@@ -1692,8 +1576,8 @@ export const places: Place[] = [
     officialUrl: 'https://www.moco.or.jp/',
     image: '/images/places/nakanoshima-culture.jpg',
     fingerOrderItems: [
-      { nameJa: '観覧券 (大人○名)', nameKo: '전시 관람권 (성인 인원수는 손가락으로 표시)' }
-    ]
+      { nameJa: '観覧券 (大人○名)', nameKo: '전시 관람권 (성인 인원수는 손가락으로 표시)' },
+    ],
   },
   {
     id: 'karahori-len',
@@ -1711,7 +1595,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '에쿠추아 수제 초콜릿 본점', type: 'hack', tooltip: '100년 된 목조 창고(쿠라)를 개조한 일본식 초콜릿 명소' },
       { label: '오사카 원래의 언덕 지형 보존', type: 'notice', tooltip: '평지 오사카에서 유일하게 입체적인 계단과 비탈길 골목' },
-      { label: '영화 <조제, 호랑이 그리고 물고기들> 배경', type: 'notice', tooltip: '작품 속 서정적인 정취가 고스란히 남아있는 거리' }
+      { label: '영화 <조제, 호랑이 그리고 물고기들> 배경', type: 'notice', tooltip: '작품 속 서정적인 정취가 고스란히 남아있는 거리' },
     ],
     station: '마츠야마치역 3번 출구 도보 2분 / 다니마치6초메역 도보 5분',
     rating: 4.6,
@@ -1723,87 +1607,16 @@ export const places: Place[] = [
     addressKo: '오사카시 주오구 다니마치 6-17-43 렌',
     phone: '06-4304-8077',
     openHours: '11:00~19:00 (수요일 휴무)',
-    googleQuery: 'エクチュア からほり「蔵」本店',
+    googleQuery: 'エクチュア からほり「蔵」本店 大阪',
     officialUrl: 'https://len21.com/',
     image: '/images/places/karahori-len.jpg',
     fingerOrderItems: [
-      { nameJa: '塩チョコレート & ホットチョコレート', nameKo: '소금 초콜릿 & 진한 핫쇼콜라 세트' }
-    ]
-  },
-  {
-    id: 'umeno-hana',
-    nameKo: '우메노하나 (두부·유바 가이세키)',
-    nameJa: '梅の花',
-    nameKana: '우메노하나',
-    branchKo: '난바 / 우메다 지점',
-    branchJa: 'なんば / 西梅田店',
-    category: 'noodle',
-    categoryLabel: '우동·초밥·장어',
-    area: 'namba',
-    areaLabel: '난바·도톤보리',
-    companions: ['family', 'adult'],
-    badges: ['名物', '老舗'],
-    survivalBadges: [
-      { label: '프라이빗 다다미 개별실', type: 'seat', tooltip: '일행 단독 개별실에서 조용하고 격조 높은 식사' },
-      { label: '정갈하고 속 편한 웰빙 가이세키', type: 'age', tooltip: '신선한 콩으로 만든 갓 걷어낸 유바와 두부 요리' },
-      { label: '사전 예약 필수', type: 'wait', tooltip: '룸 예약은 2주 전 권장' }
+      { nameJa: '塩チョコレート & ホットチョコレート', nameKo: '소금 초콜릿 & 진한 핫쇼콜라 세트' },
     ],
-    station: '난바역 도보 3분 / 니시우메다역 도보 2분',
-    rating: 4.7,
-    priceRange: '¥4,500 ~ ¥9,000',
-    signatureMenu: '두부·유바 가이세키 코스 (즉석 유바 건져먹기, 두부 슈마이, 유바 그라탕)',
-    story: '일본 정통 사찰 요리와 맑은 물의 유산인 콩 요리를 현대적인 코스 요리로 승화시킨 명가입니다. 냄비에서 김이 피어오를 때 얇게 생기는 두유 막(유바)을 젓가락으로 직접 건져 양념장에 찍어 먹는 체험이 특별합니다.',
-    tip: '여행 중 고기와 기름진 음식에 지쳤을 때 방문하면 속이 편안해지고 정성껏 대접받는 기분을 만끽할 수 있는 코스입니다.',
-    addressJa: '大阪府大阪市中央区難波5-1-60 なんばスカイオ 10F',
-    addressKo: '오사카시 주오구 난바 5-1-60 난바 스카이오 10F',
-    phone: '06-6644-8833',
-    openHours: '11:00~15:00 / 17:00~21:30',
-    googleQuery: '梅の花 なんば',
-    officialUrl: 'https://umenohana-restaurant.co.jp/',
-    image: '/images/places/umeno-hana.jpg',
-    fingerOrderItems: [
-      { nameJa: '梅の花膳 (極み)', nameKo: '우메노하나젠 (키와미 코스)' },
-      { nameJa: '引き上げ湯葉', nameKo: '즉석 걷어먹는 유바' }
-    ]
-  },
-  {
-    id: 'tempura-makino',
-    nameKo: '덴푸라 마키노',
-    nameJa: '天ぷら まきの',
-    nameKana: '텐푸라 마키노',
-    branchKo: '난바 센니치마에점',
-    branchJa: '難波千日前店',
-    category: 'curry',
-    categoryLabel: '카레·경양식',
-    area: 'namba',
-    areaLabel: '난바·도톤보리',
-    companions: ['family', 'youth', 'solo'],
-    badges: ['名物'],
-    survivalBadges: [
-      { label: '갓 튀겨 한 점씩 서빙', type: 'hack', tooltip: '튀김망에 뜨거운 튀김을 순서대로 바로바로 올려줌' },
-      { label: '가성비 극강 오마카세', type: 'hack', tooltip: '1,000엔대에 즐기는 즉석 덴푸라 코스' },
-      { label: '반숙란 튀김 밥 비비기', type: 'hack', tooltip: '타마고 텐푸라를 밥 위에 터뜨려 흑후추 소스 비빔' }
-    ],
-    station: '난바역 도보 4분 (센니치마에 상점가)',
-    rating: 4.6,
-    priceRange: '¥1,100 ~ ¥1,900',
-    signatureMenu: '마키노 정식 (대왕 새우, 오징어, 보리멸, 제철 채소, 반숙란 튀김)',
-    story: '비싼 오마카세 고급 덴푸라야에서만 보던 "눈앞에서 갓 튀겨 따끈한 튀김을 한 점씩 쇠망 위에 올려주는 방식"을 대중적인 가격으로 실현한 오사카의 줄 서는 맛집입니다.',
-    tip: '밥 위에 얹어주는 반숙 계란 튀김을 톡 터뜨려 테이블에 비치된 특제 간장과 흑후추를 뿌려 비벼 먹으면 감탄사가 절로 나옵니다.',
-    addressJa: '大阪府大阪市中央区難波千日前14-24',
-    addressKo: '오사카시 주오구 난바센니치마에 14-24',
-    phone: '06-6630-6230',
-    openHours: '11:00~21:30',
-    googleQuery: '天ぷら まきの 難波千日前店',
-    officialUrl: 'https://tempura-makino.com/',
-    image: '/images/places/tempura-makino.jpg',
-    fingerOrderItems: [
-      { nameJa: 'まきの定食 (玉子天付き)', nameKo: '마키노 정식 (반숙란 튀김 포함)' }
-    ]
   },
   {
     id: 'epais-kitashinchi',
-    nameKo: '에페 (키타신치 미슐랭 돈카츠)',
+    nameKo: '에페 (키타신치 브랜드 돼지 저온 돈카츠)',
     nameJa: 'epais',
     nameKana: '에페',
     branchKo: '키타신치 본점',
@@ -1815,28 +1628,26 @@ export const places: Place[] = [
     companions: ['adult', 'youth', 'solo'],
     badges: ['名物', '匠人'],
     survivalBadges: [
-      { label: '미슐랭 빕구르망 돈카츠', type: 'notice', tooltip: '저온 조리로 핑크빛 육즙을 가둔 명품 돈카츠' },
-      { label: '전 12석 · TableCheck 사전 예약 필수', type: 'wait', tooltip: '카운터·테이블 합계 12석으로 협소해 점심·저녁 모두 TableCheck 사전 예약 필수'},
-      { label: '트러플 소금 곁들임', type: 'hack', tooltip: '소스 대신 고급 소금에 찍어 고기 본연의 풍미 음미' }
+      { label: '과거 미슐랭 빕구르망(2016~2018) 선정 이력', type: 'notice', tooltip: '타베로그 백명점 단골이자 저온 조리 핑크빛 돈카츠로 유명한 브랜드 돼지 전문점' },
+      { label: '디너는 코스 위주(정식 불가) · 사전 예약 권장', type: 'wait', tooltip: '런치는 정식(¥2,000~¥4,000), 디너는 코스(¥5,000~¥10,000) 중심으로 운영' },
+      { label: '포르치니·트러플 소금 곁들임', type: 'hack', tooltip: '소스 대신 특제 소금에 찍어 브랜드 돼지 본연의 풍미 음미' },
     ],
     station: '키타신치역 도보 3분 / 우메다역 도보 8분',
     rating: 4.8,
-    priceRange: '¥1,800 ~ ¥3,500',
+    priceRange: '런치 ¥2,000 ~ ¥4,000 / 디너 ¥5,000 ~ ¥10,000',
     signatureMenu: '야마가타 돼지 로스카츠 & 특선 히레카츠, 샤토브리앙 비프카츠',
-    story: '오사카 최고급 유흥가이자 미식의 격전지 키타신치에서 핑크빛 저온 조리 돈카츠의 신기원을 연 미슐랭 빕구르망 노포입니다. 고기 본연의 감칠맛을 끌어올리기 위해 전 세계 고급 소금을 함께 냅니다.',
-    tip: '성인 동행자나 미식에 관심이 많은 가족에게 추천합니다. 돈카츠 소스보다 트러플 소금과 와사비를 얹어 드시면 돼지고기가 소고기처럼 부드럽게 녹아내립니다.',
+    story: '오사카 미식의 격전지 키타신치에서 저온으로 천천히 튀겨 속살의 촉촉한 육즙을 가둔 돈카츠로 2016~2018년 미슐랭 빕구르망에 이름을 올렸던 현대식 돈카츠 명점입니다. 차미돈·야마가타돈·TOKYO X 등 엄선한 브랜드 돼지를 포르치니 소금·허브 소금과 함께 즐길 수 있습니다.',
+    tip: '가성비 좋게 단품 정식을 즐기려면 점심(런치) 방문을 추천하며, 저녁(디너)은 코스 위주(¥4,950~¥9,900)로 운영되어 일반 정식 주문이 불가하므로 미리 예산을 확인하고 예약하세요.',
     addressJa: '大阪府大阪市北区曽根崎新地1-9-3 ニュー華ビル 3F',
     addressKo: '오사카시 기타구 소네자키신치 1-9-3 3F',
     phone: '06-6347-6262',
     openHours: '11:00~15:00 / 18:00~21:00 (일·공휴일 휴무)',
-    googleQuery: 'epais 北新地',
+    googleQuery: 'epais 北新地 とんかつ 大阪',
     image: '/images/places/epais-kitashinchi.jpg',
     fingerOrderItems: [
-      { nameJa: '山形豚 特選ヒレカツ定食', nameKo: '야마가타 돼지 특선 히레카츠 정식' }
-    ]
+      { nameJa: '山形豚 特選ヒレカツ定食', nameKo: '야마가타 돼지 특선 히레카츠 정식' },
+    ],
   },
-
-  // 7. 장인의 명품 & 특급 기념품
   {
     id: 'sakai-knives',
     nameKo: '사카이 600년 수제 주방칼 & 타워 나이프',
@@ -1851,27 +1662,27 @@ export const places: Place[] = [
     companions: ['family', 'adult'],
     badges: ['匠人', '元祖', '老舗'],
     survivalBadges: [
-      { label: '위탁수하물 필수 (기내 반입 절대 불가)', type: 'notice', tooltip: '주방칼은 공항 보안 검색 시 기내 반입 금지 품목! 캐리어에 넣어 위탁 수하물로 부칠 것'},
+      { label: '위탁수하물 필수 (기내 반입 절대 불가)', type: 'notice', tooltip: '주방칼은 공항 보안 검색 시 기내 반입 금지 품목! 캐리어에 넣어 위탁 수하물로 부칠 것' },
       { label: '현장 이름 즉석 각인 무료', type: 'hack', tooltip: '칼날에 원하는 이름을 한글/영문/한자로 즉석 무료 각인' },
-      { label: '일본 프로 셰프 90% 사용', type: 'notice', tooltip: '600년 전 사무라이 칼 담금질 기술에서 유래한 평생 소장 명품' }
+      { label: '일본 프로 셰프 90% 사용', type: 'notice', tooltip: '600년 전 사무라이 칼 담금질 기술에서 유래한 평생 소장 명품' },
     ],
     station: '에비스초역 3번 출구 바로 앞 (츠텐카쿠 타워 옆) / 난바 도구야스지',
     rating: 4.9,
     priceRange: '¥8,000 ~ ¥35,000',
     signatureMenu: '산토쿠 식도 (다목적 가정용 칼), 규토 (셰프 나이프), 페티 나이프 (과도)',
-    story: '5세기 고훈(거대 고분)을 축조하던 대장장이들이 16세기 총포와 사무라이 검을 만들던 기술을 바탕으로 완성한 세계 최고봉의 주방칼입니다. 일본 전문 일식 조리사의 90% 이상이 사카이 칼을 씁니다.',
+    story: '5세기 거대 고분(고훈)을 축조하던 대장장이들이 16세기 자유 자치 도시 사카이의 조총·일본도 단조 기술을 바탕으로 완성한 세계 최고봉의 주방칼입니다. 일본 프로 일식 셰프가 사용하는 전통 수제 단조 화식도(和包丁) 시장의 약 90%를 사카이 칼이 점유합니다.',
     tip: '가정에서 쓰기 가장 좋은 칼은 육류·생선·채소 모두 다듬는 "산토쿠(三徳, 170~180mm)"입니다. 구매 즉시 장인이 칼날에 이름을 새겨주어 평생 간직할 세상에 단 하나뿐인 기념품이 됩니다.',
     addressJa: '大阪府大阪市浪速区恵美須東1-4-7 (タワーナイフ大阪)',
     addressKo: '오사카시 나니와구 에비스히가시 1-4-7',
     phone: '06-4301-7860',
     openHours: '10:00~18:00',
-    googleQuery: 'Tower Knives Osaka',
+    googleQuery: 'Tower Knives Osaka 大阪',
     officialUrl: 'https://www.towerknives.com/',
     image: '/images/places/sakai-knives.jpg',
     fingerOrderItems: [
       { nameJa: '三徳包丁 (サントク、家庭用万能)', nameKo: '산토쿠 다목적 가정용 주방칼' },
-      { nameJa: '名入れをお願いします', nameKo: '칼날에 이름 각인 부탁드립니다' }
-    ]
+      { nameJa: '名入れをお願いします', nameKo: '칼날에 이름 각인 부탁드립니다' },
+    ],
   },
   {
     id: 'doguyasuji-street',
@@ -1889,7 +1700,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '오사카 주방도구 150m 아케이드', type: 'notice', tooltip: '1888년부터 형성된 천하의 부엌 뒷받침 거리' },
       { label: '진짜 같은 음식 모형 굿즈', type: 'hack', tooltip: '초밥, 타코야키 마그넷과 키링 1020 선물 최고' },
-      { label: '가정용 타코야키 무쇠 팬', type: 'hack', tooltip: '집에서 타코야키를 구워 먹을 수 있는 전통 무쇠 틀' }
+      { label: '가정용 타코야키 무쇠 팬', type: 'hack', tooltip: '집에서 타코야키를 구워 먹을 수 있는 전통 무쇠 틀' },
     ],
     station: '난바역 4번 출구 도보 3분 (난바 그랜드 카게츠 바로 옆 골목)',
     rating: 4.7,
@@ -1906,8 +1717,8 @@ export const places: Place[] = [
     image: '/images/places/doguyasuji-street.jpg',
     fingerOrderItems: [
       { nameJa: '食品サンプルのお土産', nameKo: '정밀 음식 모형 기념품' },
-      { nameJa: 'たこ焼き器 (南部鉄器)', nameKo: '타코야키 주물 철판' }
-    ]
+      { nameJa: 'たこ焼き器 (南部鉄器)', nameKo: '타코야키 주물 철판' },
+    ],
   },
   {
     id: 'naniwa-suzuki',
@@ -1925,7 +1736,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '국가 지정 전통공예품', type: 'notice', tooltip: '에도 시대부터 이어진 오사카 주석 공예 300년' },
       { label: '술의 잡미를 없애는 이온 정화', type: 'hack', tooltip: '사케나 맥주, 소주를 따르면 쓴맛이 사라지고 부드러워짐' },
-      { label: '평생 쓰는 차가운 보온력', type: 'hack', tooltip: '차가운 맥주를 끝까지 시원하게 유지' }
+      { label: '평생 쓰는 차가운 보온력', type: 'hack', tooltip: '차가운 맥주를 끝까지 시원하게 유지' },
     ],
     station: '우메다 한큐백화점 7층 리빙·공예관 / 난바 타카시마야',
     rating: 4.9,
@@ -1942,8 +1753,8 @@ export const places: Place[] = [
     image: '/images/places/naniwa-suzuki.jpg',
     fingerOrderItems: [
       { nameJa: '錫製 ビアタンブラー', nameKo: '주석 맥주 텀블러' },
-      { nameJa: 'ぐい呑み (冷酒用)', nameKo: '주석 사케잔' }
-    ]
+      { nameJa: 'ぐい呑み (冷酒用)', nameKo: '주석 사케잔' },
+    ],
   },
   {
     id: 'tenma-kiriko',
@@ -1960,24 +1771,24 @@ export const places: Place[] = [
     badges: ['匠人', '名物'],
     survivalBadges: [
       { label: '만화경처럼 피어나는 빛의 굴절', type: 'hack', tooltip: '술을 채우면 바닥 문양이 잔 옆면 전체로 피어오름' },
-      { label: 'U자형 수제 연마 기술', type: 'notice', tooltip: '도쿄 에도키리코의 날카로운 V자 컷과 달리 손에 닿는 촉감이 부드러움' }
+      { label: 'U자형 수제 연마 기술', type: 'notice', tooltip: '도쿄 에도키리코의 날카로운 V자 컷과 달리 손에 닿는 촉감이 부드러움' },
     ],
-    station: '오사카텐만구역 도보 5분 / 한큐 우메다 본점 7층',
+    station: '오사카메트로 다니마치선·게이한선 텐마바시역(天満橋駅) 도보 5분 / 한큐 우메다 본점 7층',
     rating: 4.8,
     priceRange: '¥15,000 ~ ¥40,000',
     signatureMenu: '덴마 키리코 록글라스, 사케 잔',
     story: '에도 시대 유리 산업의 중심지였던 오사카 덴마에서 부활한 공예품입니다. 도쿄의 컷글라스가 표면의 날카로운 선을 뽐낸다면, 덴마 키리코는 U자형 곡선 컷팅을 통해 액체를 채웠을 때 렌즈처럼 빛을 모아 만화경 같은 환상적인 반사를 일으킵니다.',
     tip: '물이나 술을 따랐을 때 일어나는 시각적 감동은 예술 작품 그 자체입니다.',
-    addressJa: '大阪府大阪市北区天神橋1-10-8',
-    addressKo: '오사카시 기타구 덴진바시 1-10-8',
-    phone: '06-6882-6288',
-    openHours: '10:00~18:00',
-    googleQuery: '天満切子 ギャラリー',
+    addressJa: '大阪府大阪市北区天満2-2-19 サンナカノビル 1F',
+    addressKo: '오사카시 기타구 덴마 2-2-19 산나카노 빌딩 1F',
+    phone: '06-6926-4443',
+    openHours: '11:00~19:00 (월요일 정기휴무)',
+    googleQuery: '天満切子Gallery 大阪市北区天満2-2-19',
     officialUrl: 'https://temmakiriko.com/',
     image: '/images/places/tenma-kiriko.jpg',
     fingerOrderItems: [
-      { nameJa: '天満切子 ロックグラス', nameKo: '덴마 키리코 온더락 크리스탈 잔' }
-    ]
+      { nameJa: '天満切子 ロックグラス', nameKo: '덴마 키리코 온더락 크리스탈 잔' },
+    ],
   },
   {
     id: 'senshu-towel',
@@ -1995,7 +1806,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '1초 만에 물기 흡수', type: 'hack', tooltip: '이즈미 산맥 천연수로 풀기를 씻어내는 후표백(아토자라시) 공법' },
       { label: '빨지 않고 바로 써도 무해', type: 'hack', tooltip: '형광증백제와 불순물이 완전히 제거된 아기 안심 수건' },
-      { label: '130년 전 일본 최초의 직조 수건', type: 'notice', tooltip: '오사카 남부 센슈 지방의 대표 특산품' }
+      { label: '130년 전 일본 최초의 직조 수건', type: 'notice', tooltip: '오사카 남부 센슈 지방의 대표 특산품' },
     ],
     station: '난바 타카시마야 7층 리빙관 / 우메다 한큐백화점 7층',
     rating: 4.8,
@@ -2010,8 +1821,8 @@ export const places: Place[] = [
     googleQuery: '泉州タオル 髙島屋大阪店',
     image: '/images/places/senshu-towel.jpg',
     fingerOrderItems: [
-      { nameJa: '後晒しフェイスタオル (3枚セット)', nameKo: '아토자라시 세안 수건 (3장 세트)' }
-    ]
+      { nameJa: '後晒しフェイスタオル (3枚セット)', nameKo: '아토자라시 세안 수건 (3장 세트)' },
+    ],
   },
   {
     id: 'baton-dor',
@@ -2029,7 +1840,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '발효버터 흠뻑 머금은 황금의 스틱', type: 'hack', tooltip: '프랑스산 발효버터와 맑은 버터오일로 구워낸 최고급 과자' },
       { label: '오사카 백화점 한정 판매', type: 'notice', tooltip: '편의점 빼빼로와 완전히 다른 차원의 풍미' },
-      { label: '가벼워서 선물용으로 최적', type: 'hack', tooltip: '패키지가 슬림하고 예뻐 친구·직장 선물 1위' }
+      { label: '가벼워서 선물용으로 최적', type: 'hack', tooltip: '패키지가 슬림하고 예뻐 친구·직장 선물 1위' },
     ],
     station: '우메다 한큐백화점 B1F / 난바 타카시마야 B1F',
     rating: 4.7,
@@ -2041,13 +1852,13 @@ export const places: Place[] = [
     addressKo: '오사카시 기타구 가쿠다초 8-7 한큐우메다본점 B1F',
     phone: '0120-917-111',
     openHours: '10:00~20:00',
-    googleQuery: 'バトンドール 阪急うめだ本店',
+    googleQuery: 'バトンドール 阪急うめだ本店 大阪',
     officialUrl: 'https://www.glico.com/jp/batondor/',
     image: '/images/places/baton-dor.jpg',
     fingerOrderItems: [
       { nameJa: 'シュガーバター (一番人気)', nameKo: '슈가 버터 (베스트셀러 1위)' },
-      { nameJa: '宇治抹茶 / ミルクショコラ', nameKo: '우지 말차 / 밀크 쇼콜라' }
-    ]
+      { nameJa: '宇治抹茶 / ミルクショコラ', nameKo: '우지 말차 / 밀크 쇼콜라' },
+    ],
   },
   {
     id: 'oguraya-yamamoto',
@@ -2065,7 +1876,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '1848년 창업 다시마의 제왕', type: 'notice', tooltip: '홋카이도 천연 다시마를 오사카 간장으로 졸여낸 시오콘부 원조' },
       { label: '밥도둑 1순위 (천연 조미료)', type: 'hack', tooltip: '따뜻한 흰밥 위에 얹거나 오차즈케, 나물 무침에 만능' },
-      { label: '천연 다시팩 선물 최고', type: 'hack', tooltip: '가정에서 손쉽게 오사카 우동 국물을 낼 수 있는 티백' }
+      { label: '천연 다시팩 선물 최고', type: 'hack', tooltip: '가정에서 손쉽게 오사카 우동 국물을 낼 수 있는 티백' },
     ],
     station: '신사이바시역 3번 출구 도보 5분',
     rating: 4.8,
@@ -2082,14 +1893,14 @@ export const places: Place[] = [
     image: '/images/places/oguraya-yamamoto.jpg',
     fingerOrderItems: [
       { nameJa: 'えびすめ (木箱入り・ご贈答)', nameKo: '에비스메 원조 시오콘부 (목함 선물세트)' },
-      { nameJa: 'おだしパック (家庭用)', nameKo: '천연 다시마 육수팩 (가정용)' }
-    ]
+      { nameJa: 'おだしパック (家庭用)', nameKo: '천연 다시마 육수팩 (가정용)' },
+    ],
   },
   {
     id: 'osaka-sake-jizake',
-    nameKo: '오사카 전통 명주 (아키시카 & 고슈)',
+    nameKo: '오사카 전통 명주 (아키시카 & 고슌)',
     nameJa: '大阪の地酒 (秋鹿 & 呉春)',
-    nameKana: '오사카노 지자케 (아키시카 & 고슈)',
+    nameKana: '오사카노 지자케 (아키시카 & 고슌)',
     branchKo: '타카시마야·한큐 백화점 사케 코너 & 사케 전문점',
     branchJa: '百貨店 和酒売場',
     category: 'craft',
@@ -2099,26 +1910,26 @@ export const places: Place[] = [
     companions: ['adult', 'family'],
     badges: ['名物', '匠人', '老舗'],
     survivalBadges: [
-      { label: '오사카 대표 사케 2대장', type: 'notice', tooltip: '① 북부 노세 쌀로 빚는 아키시카(秋鹿) + ② 이케다 부드러운 고슈(呉春)' },
-      { label: '부드러운 목넘김의 명주', type: 'hack', tooltip: '고슈 특긴조는 향이 은은하고 목넘김이 비단처럼 부드러운 오사카 명주' },
-      { label: '주류 면세 2병 혜택', type: 'hack', tooltip: '한국 입국 시 1인당 주류 2병(합계 2L, $400 이하) 면세' }
+      { label: '오사카 대표 사케 2대장', type: 'notice', tooltip: '① 북부 노세 쌀로 빚는 아키시카(秋鹿) + ② 이케다시 명주 고슌(呉春)' },
+      { label: '‘고슌 특긴조’는 수량 한정·입고 유동적', type: 'hack', tooltip: '인기 할당주라 상시 정가 진열이 보장되지 않으므로 일반 혼조조·이케다사케와 함께 확인 권장' },
+      { label: '한국 입국 주류 면세 (병수 무관 총 2L · $400)', type: 'hack', tooltip: '2025.3.21 병수 제한 폐지! 720ml 사케 2병 + 소용량 1병 등 합계 2L·$400 이하 면세' },
     ],
     station: '난바 타카시마야 B1F 사케 매장 / 우메다 한큐백화점 B1F 주류 코너',
     rating: 4.8,
     priceRange: '¥1,500 ~ ¥4,500 (720ml 1병)',
-    signatureMenu: '아키시카 준마이다이긴조(秋鹿), 고슈 특긴조(呉春 特吟)',
-    story: '오사카 북부 산간 지방의 맑은 지하수와 자체 재배한 주조호적미로 빚는 전통 사케입니다. 아키시카는 깊은 산미와 감칠맛으로 와규·일식에 찰떡이며, 고슈는 온화하고 비단결 같은 질감으로 긴 역사를 이어왔습니다.',
-    tip: '백화점 지하 주류 코너에 가면 무료 시음도 가능합니다. 고슈 특긴조를 사서 호텔에서 저녁에 마츠사카규나 회와 곁들이면 완벽한 오사카의 밤이 됩니다.',
+    signatureMenu: '아키시카 준마이다이긴조(秋鹿), 고슌(呉春 · 본마루/특긴조)',
+    story: '오사카 북부 산간 지방의 맑은 물과 양조용 쌀로 빚는 로컬 명주입니다. 노세의 〈아키시카(秋鹿)〉는 탄탄한 산미와 감칠맛으로 일식·와규와 찰떡궁합이며, 이케다시에서 빚는 〈고슌(呉春)〉은 에도 시대부터 ‘쿠다리자케(에도로 내려보내는 명주)’의 계보를 잇는 부드러운 명주입니다.',
+    tip: '〈고슌 특긴조〉 같은 인기 라인업은 특약점 수량 할당주라 백화점에 상시 비치되지 않을 수 있습니다. 직원에게 오사카 지자케 추천을 물어보고, 2025년 개정 규정(병수 무관 총 2L · $400 이하)에 맞춰 720ml 2병과 300ml 소병을 조합해 면세로 챙겨 오세요.',
     addressJa: '大阪府大阪市中央区難波5-1-5 髙島屋大阪店 B1F 和酒売場',
     addressKo: '오사카시 주오구 난바 5-1-5 타카시마야 B1F 주류매장',
     phone: '06-6631-1101',
     openHours: '10:00~20:00',
-    googleQuery: '髙島屋 大阪店 和酒',
+    googleQuery: '髙島屋 大阪店 和酒売場 難波',
     image: '/images/places/osaka-sake-jizake.jpg',
     fingerOrderItems: [
-      { nameJa: '呉春 特吟 (720ml)', nameKo: '고슈 특긴조 (720ml)' },
-      { nameJa: '秋鹿 純米大吟醸 (720ml)', nameKo: '아키시카 준마이다이긴조 (720ml)' }
-    ]
+      { nameJa: '呉春 (ごしゅん・720ml)', nameKo: '고슌 (720ml)' },
+      { nameJa: '秋鹿 純米大吟醸 (720ml)', nameKo: '아키시카 준마이다이긴조 (720ml)' },
+    ],
   },
   {
     id: 'mugi-shochu',
@@ -2134,28 +1945,27 @@ export const places: Place[] = [
     companions: ['adult'],
     badges: ['名物', '匠人'],
     survivalBadges: [
-      { label: '보리 특유의 구수한 풍미', type: 'hack', tooltip: '볶은 보리의 구수한 향이 위스키나 초콜릿처럼 진하게 올라옴' },
-      { label: '온더락 / 탄산수(소다와리)', type: 'hack', tooltip: '얼음 띄워 마시거나 탄산수와 1:3으로 타서 하이볼처럼 즐기기' },
-      { label: '한국 가격의 1/3', type: 'hack', tooltip: '현지 백화점/주류점에서 1,000엔~3,000엔대에 득템' }
+      { label: '보리 특유의 구수한 로스팅 풍미', type: 'hack', tooltip: '볶은 보리의 구수한 향이 위스키·카카오처럼 진하게 올라옴' },
+      { label: '할당 희소주 주의 (‘백년의 고독’·‘카네하치’)', type: 'notice', tooltip: '인기 할당주는 정가 상시 구매가 어렵고 프리미엄가·추첨 판매가 많아 ‘나카나카’ 등 대안과 함께 확인 권장' },
+      { label: '한국 입국 주류 면세 (병수 무관 총 2L · $400)', type: 'hack', tooltip: '2025.3.21 병수 제한 폐지! 합계 용량 2L · 미화 $400 이하 면세' },
     ],
     station: '난바역 빅카메라 난바점 2층 주류 코너 / 타카시마야 B1F',
     rating: 4.8,
-    priceRange: '¥1,300 ~ ¥3,500 (720ml)',
+    priceRange: '¥1,500 ~ ¥4,000+ (할당 희소주는 시세 변동)',
     signatureMenu: '카네하치(兼八), 나카나카(中々), 백년의 고독(百年の孤独)',
     story: '오사카 항구를 통해 규슈에서 올라온 보리소주는 오사카 상인들의 기름진 음식(쿠시카츠, 오코노미야키)과 함께하며 발전했습니다. 특히 "카네하치"는 볶은 보리의 구수한 보리차 향과 쌉싸름한 카카오 향이 어우러져 위스키 애호가들도 열광합니다.',
-    tip: '빅카메라 난바점 주류 코너에서 여권을 제시하면 면세 10% 혜택을 받을 수 있습니다. 위스키나 증류주를 좋아하는 애주가를 위한 최고의 선물입니다.',
+    tip: '〈나카나카〉는 대형 주류 코너에서 비교적 쉽게 구할 수 있지만, 〈카네하치〉나 〈백년의 고독〉 같은 특약 할당주는 정가 상시 진열이 드물고 프리미엄 가격이나 추첨 판매인 경우가 많습니다. 2026년 11월 1일부터 일본 면세는 매장 세금 포함 결제 후 출국 공항 확인 뒤 환급받는 ‘리펀드 방식’으로 전환되었으니 출국 수속 시 잊지 말고 처리하세요.',
     addressJa: '大阪府大阪市中央区難波千日前12-35 ビックカメラなんば店 2F',
     addressKo: '오사카시 주오구 난바센니치마에 12-35 빅카메라 2F',
     phone: '06-6634-1111',
     openHours: '10:00~21:00',
-    googleQuery: 'ビックカメラ なんば店 お酒',
+    googleQuery: 'ビックカメラ なんば店 お酒 大阪',
     image: '/images/places/mugi-shochu.jpg',
     fingerOrderItems: [
       { nameJa: '麦焼酎 兼八 (720ml)', nameKo: '보리소주 카네하치 (720ml)' },
-      { nameJa: '中々 (720ml)', nameKo: '보리소주 나카나카 (720ml)' }
-    ]
+      { nameJa: '中々 (720ml)', nameKo: '보리소주 나카나카 (720ml)' },
+    ],
   },
-  // 추가 엄선 오사카 전통 명물 현역 노포 (키츠네우동·유부초밥 / 180년 오뎅·도테야키 / 모던야키 / 카스우동)
   {
     id: 'matsubaya',
     nameKo: '우사미테이 마츠바야 (세계 최초 키츠네 우동 발상지)',
@@ -2164,7 +1974,7 @@ export const places: Place[] = [
     branchKo: '미나미센바 본점',
     branchJa: '本店',
     category: 'noodle',
-    categoryLabel: '우동·초밥·장어',
+    categoryLabel: '라멘·우동·초밥',
     area: 'shinsaibashi',
     areaLabel: '신사이바시',
     companions: ['family', 'adult', 'solo'],
@@ -2172,7 +1982,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '1893년 창업 키츠네 우동 원조', type: 'notice', tooltip: '전 세계 최초로 유부를 올린 키츠네 우동을 탄생시킨 본점' },
       { label: '뚝배기 오지야(죽) 우동 발상지', type: 'hack', tooltip: '전골냄비에 우동과 밥·계란·유부를 함께 끓여낸 명물' },
-      { label: '테이블석 완비', type: 'seat', tooltip: '가족 단위 착석이 편한 1·2층 전통 매장' }
+      { label: '테이블석 완비', type: 'seat', tooltip: '가족 단위 착석이 편한 1·2층 전통 매장' },
     ],
     station: '신사이바시역 또는 나가호리바시역 도보 6분 (미나미센바)',
     rating: 4.5,
@@ -2188,8 +1998,8 @@ export const places: Place[] = [
     image: '/images/places/matsubaya.jpg',
     fingerOrderItems: [
       { nameJa: '元祖 きつねうどん', nameKo: '원조 키츠네 우동 (유부 우동)' },
-      { nameJa: '名物 おじやうどん (うどん+ご飯)', nameKo: '명물 오지야 우동 (뚝배기 우동+죽)' }
-    ]
+      { nameJa: '名物 おじやうどん (うどん+ご飯)', nameKo: '명물 오지야 우동 (뚝배기 우동+죽)' },
+    ],
   },
   {
     id: 'mameda-inari',
@@ -2199,14 +2009,14 @@ export const places: Place[] = [
     branchKo: '우메다 한큐백화점 본점',
     branchJa: '阪急うめだ本店',
     category: 'noodle',
-    categoryLabel: '우동·초밥·장어',
+    categoryLabel: '라멘·우동·초밥',
     area: 'umeda',
     areaLabel: '우메다',
     companions: ['family', 'youth', 'solo'],
-    badges: ['元祖', '名物'],
+    badges: ['名物'],
     survivalBadges: [
       { label: '오사카 유부초밥 대표 명가', type: 'notice', tooltip: '1972년 오사카 우메다에서 탄생해 전국을 제패한 유부초밥 전문점' },
-      { label: '즉석 수제 테이크아웃', type: 'hack', tooltip: '장인이 매장 안에서 직접 유부를 빚어 담아주는 따끈한 유부초밥' }
+      { label: '즉석 수제 테이크아웃', type: 'hack', tooltip: '장인이 매장 안에서 직접 유부를 빚어 담아주는 따끈한 유부초밥' },
     ],
     station: '우메다역 도보 2분 (한큐백화점 우메다 본점 지하 1층)',
     rating: 4.6,
@@ -2218,13 +2028,13 @@ export const places: Place[] = [
     addressKo: '오사카시 기타구 가쿠다초 8-7 한큐우메다본점 지하 1층',
     phone: '06-6361-1381',
     openHours: '10:00~20:00',
-    googleQuery: '豆狸 阪急うめだ本店',
+    googleQuery: '豆狸 阪急うめだ本店 大阪',
     officialUrl: 'https://www.hankyu-delica.co.jp/mameda/',
     image: '/images/places/mameda-inari.jpg',
     fingerOrderItems: [
       { nameJa: '豆狸いなり・わさびいなり 詰合せ', nameKo: '마메다·와사비 유부초밥 모둠 세트' },
-      { nameJa: '五目いなり / 蟹いなり', nameKo: '오목(다섯 가지 재료) / 게살 유부초밥' }
-    ]
+      { nameJa: '五目いなり / 蟹いなり', nameKo: '오목(다섯 가지 재료) / 게살 유부초밥' },
+    ],
   },
   {
     id: 'kasuya-hozenji',
@@ -2234,14 +2044,14 @@ export const places: Place[] = [
     branchKo: '호젠지점 / 난바점',
     branchJa: '法善寺店',
     category: 'noodle',
-    categoryLabel: '우동·초밥·장어',
+    categoryLabel: '라멘·우동·초밥',
     area: 'namba',
     areaLabel: '난바·도톤보리',
     companions: ['family', 'youth', 'adult', 'solo'],
-    badges: ['名物', '元祖'],
+    badges: ['名物'],
     survivalBadges: [
       { label: '오사카 미나미 소울푸드 ‘카스 우동’', type: 'notice', tooltip: '저온에서 바삭하게 튀긴 소 곱창(아부라카스)을 얹은 오사카 고유 우동' },
-      { label: '테이블석 & 카운터 완비', type: 'seat', tooltip: '호젠지 골목에서 가족·친구와 편하게 식사 가능' }
+      { label: '테이블석 & 카운터 완비', type: 'seat', tooltip: '호젠지 골목에서 가족·친구와 편하게 식사 가능' },
     ],
     station: '난바역 14번 출구 도보 4분 (호젠지 요코초 입구)',
     rating: 4.5,
@@ -2258,43 +2068,8 @@ export const places: Place[] = [
     image: '/images/places/kasuya-hozenji.jpg',
     fingerOrderItems: [
       { nameJa: '名物 かすうどん', nameKo: '명물 카스 우동 (소 곱창 튀김 우동)' },
-      { nameJa: 'すじかすうどん', nameKo: '스지 카스 우동 (소힘줄 조림 + 카스 우동)' }
-    ]
-  },
-  {
-    id: 'ryunosu-namba',
-    nameKo: '류노스 (A5 와규 아부라카스 우동 전문점)',
-    nameJa: 'かすうどん 龍の巣',
-    nameKana: '류노스',
-    branchKo: '신사이바시 모토미세 본점',
-    branchJa: '心斎橋モトミセ (本店)',
-    category: 'noodle',
-    categoryLabel: '우동·초밥·장어',
-    area: 'shinsaibashi',
-    areaLabel: '신사이바시',
-    companions: ['adult', 'youth', 'solo'],
-    badges: ['名物'],
-    survivalBadges: [
-      { label: '최고급 와규 아부라카스 사용', type: 'hack', tooltip: '정육·야키니쿠 전문점이 직접 만드는 고소한 와규 곱창 튀김' },
-      { label: '심야·새벽까지 영업', type: 'time', tooltip: '저녁 식사부터 밤늦은 야식까지 언제든 방문 가능' }
+      { nameJa: 'すじかすうどん', nameKo: '스지 카스 우동 (소힘줄 조림 + 카스 우동)' },
     ],
-    station: '난바역 도보 5분 / 신사이바시역 도보 7분 (신사이바시스지 2초메)',
-    rating: 4.5,
-    priceRange: '¥950 ~ ¥2,000',
-    signatureMenu: '특선 카스 우동 (かすうどん), 카스 카레우동 (かすカレーうどん)',
-    story: '와규 야키니쿠와 호르몬(내장) 전문점이 직영하는 신사이바시 본점의 카스 우동 명소입니다. 최고급 소 곱창만을 엄선해 매일 직접 튀겨낸 아부라카스는 잡내가 전혀 없고 고소한 육즙이 폭발합니다.',
-    tip: '기본 맑은 국물의 카스 우동과 오사카식 매콤한 카레 국물에 아부라카스를 얹은 "카스 카레우동"을 하나씩 시켜 비교해 드시면 환상적입니다.',
-    addressJa: '大阪府大阪市中央区心斎橋筋2-7-11 日宝ロイヤルビル 1F',
-    addressKo: '오사카시 주오구 신사이바시스지 2-7-11 닛포 로열빌딩 1F',
-    phone: '06-6212-6131',
-    openHours: '17:00~익일 03:00 (L.O. 02:30, 연중무휴)',
-    googleQuery: 'かすうどん 龍の巣 心斎橋モトミセ',
-    officialUrl: 'https://www.ryu-nosu.co.jp/',
-    image: '/images/places/ryunosu-namba.jpg',
-    fingerOrderItems: [
-      { nameJa: '名物 かすうどん', nameKo: '명물 카스 우동' },
-      { nameJa: 'かすカレーうどん', nameKo: '카스 카레우동' }
-    ]
   },
   {
     id: 'takoume-honten',
@@ -2304,7 +2079,7 @@ export const places: Place[] = [
     branchKo: '도톤보리 본점 / 우메다 분점',
     branchJa: '道頓堀本店',
     category: 'bento',
-    categoryLabel: '도시락·만두',
+    categoryLabel: '코나몬·오뎅·술집',
     area: 'namba',
     areaLabel: '난바·도톤보리',
     companions: ['adult', 'family', 'solo'],
@@ -2312,25 +2087,25 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '1844년 창업 (180년 씨육수)', type: 'notice', tooltip: '에도 시대 홍화 원년부터 이어온 일본 최고령 오뎅·도테야키 노포' },
       { label: '소설 《부부 단팥죽》에도 등장', type: 'hack', tooltip: '오다 사쿠노스케의 문학 작품 속 주인공이 찾던 바로 그 가게' },
-      { label: '우메다 신우메다식도가 분점도 운영', type: 'seat', tooltip: '도톤보리 본점 외에 우메다역 분점에서도 동일하게 맛볼 수 있음' }
+      { label: '우메다 신우메다식도가 분점도 운영', type: 'seat', tooltip: '도톤보리 본점 외에 우메다역 분점에서도 동일하게 맛볼 수 있음' },
     ],
     station: '닛폰바시역 또는 난바역 도보 5분 (도톤보리 메인 거리 동쪽)',
     rating: 4.6,
     priceRange: '¥2,000 ~ ¥4,000',
-    signatureMenu: '원조 도테야키(백된장 스지 조림), 아카시 참문어 감자조림(타코 칸로니), 무·유바 관서풍 오뎅(칸토다키)',
+    signatureMenu: '원조 도테야키(백된장 스지 조림), 아카시 참문어 감로조림(타코 칸로니 · 상온/냉제), 무·유바 관서풍 오뎅(칸토다키)',
     story: '1844년(에도 시대 고카 원년) 창업해 180년 동안 단 하루도 불을 끄지 않고 씨육수를 이어온 일본 최고령 오뎅(오사카에서는 "칸토다키"라 부름)·도테야키 노포입니다. 제2차 세계대전 공습 때조차 주인이 육수 항아리만 품에 안고 피난해 지켜낸 전설의 국물입니다.',
-    tip: '오사카 명물인 달콤한 백된장(시로미소) 소힘줄 꼬치 "도테야키"와 상호의 유래가 된 부드러운 "참문어 조림(타코 칸로니)", 육수가 속까지 배어든 무 오뎅에 주석 술잔(스즈)으로 데운 사케 한 잔을 곁들이면 180년 시간 여행이 완성됩니다.',
+    tip: '오사카 명물인 달콤한 백된장(시로미소) 소힘줄 꼬치 “도테야키”와 상호의 유래가 된 달콤짭짤한 참문어 감로조림 “타코 칸로니(甘露煮 · 차갑거나 상온으로 제공)”, 육수가 속까지 배어든 무 오뎅에 주석 잔 사케를 곁들이면 180년 시간 여행이 완성됩니다.',
     addressJa: '大阪府大阪市中央区道頓堀1-1-8',
     addressKo: '오사카시 주오구 도톤보리 1-1-8',
     phone: '06-6211-6201',
     openHours: '16:00~22:30 (연중무휴·연말연시 12/31~1/1 휴무, 우메다 분점은 낮부터 영업)',
-    googleQuery: 'たこ梅 本店 道頓堀',
+    googleQuery: 'たこ梅 本店 道頓堀 大阪',
     officialUrl: 'https://takoume.jp/',
     image: '/images/places/takoume-honten.jpg',
     fingerOrderItems: [
-      { nameJa: '名物 たこ甘露煮 & どて焼き', nameKo: '명물 참문어 조림 & 소힘줄 도테야키' },
-      { nameJa: '大根・厚揚げ・湯葉 (関東煮おでん)', nameKo: '무·두부튀김·유바 오뎅' }
-    ]
+      { nameJa: '名物 たこ甘露煮 & どて焼き', nameKo: '명물 참문어 감로조림 & 소힘줄 도테야키' },
+      { nameJa: '大根・厚揚げ・湯葉 (関東煮おでん)', nameKo: '무·두부튀김·유바 오뎅' },
+    ],
   },
   {
     id: 'hanakujira',
@@ -2340,15 +2115,15 @@ export const places: Place[] = [
     branchKo: '후쿠시마 본점 / 아유미점',
     branchJa: '本店',
     category: 'bento',
-    categoryLabel: '도시락·만두',
+    categoryLabel: '코나몬·오뎅·술집',
     area: 'umeda',
     areaLabel: '우메다',
     companions: ['family', 'youth', 'adult', 'solo'],
-    badges: ['名物', '百名'],
+    badges: ['名物', '老舗'],
     survivalBadges: [
-      { label: '오사카 현지인 오뎅 랭킹 1위', type: 'notice', tooltip: '황금빛 다시마·가쓰오 육수로 끓여내는 관서풍 오뎅의 절대 강자' },
-      { label: '가성비 최고 (개당 ¥150~¥300)', type: 'hack', tooltip: '최상급 오뎅을 배불리 먹어도 1인당 1,500~2,500엔 수준' },
-      { label: '테이크아웃 전용 줄(대기 3분) 운영', type: 'wait', tooltip: '매장 대기 줄이 길면 옆 포장 창구에서 바로 사서 호텔에서 파티 가능!' }
+      { label: '오사카 현지인 오뎅 대표 성지', type: 'notice', tooltip: '황금빛 다시마·가쓰오 육수로 끓여내는 관서풍 오뎅의 절대 강자' },
+      { label: '매년 8월 한 달 본점 하계 휴업 주의!', type: 'time', tooltip: '여름철(8월)에는 본점이 장기 휴업하므로 계절 방문 시 공식 일정 확인 필수' },
+      { label: '테이크아웃 전용 줄(대기 3분) 운영', type: 'wait', tooltip: '매장 대기 줄이 길면 옆 포장 창구에서 바로 사서 호텔에서 즐길 수 있음' },
     ],
     station: 'JR 후쿠시마역 도보 5분 (우메다에서 1정거장 또는 도보 15분)',
     rating: 4.7,
@@ -2359,13 +2134,13 @@ export const places: Place[] = [
     addressJa: '大阪府大阪市福島区福島2-8-2',
     addressKo: '오사카시 후쿠시마구 후쿠시마 2-8-2',
     phone: '06-6453-7486',
-    openHours: '16:00~23:00',
-    googleQuery: '花くじら 本店 福島 おでん',
+    openHours: '16:00~23:00 (매년 8월 본점 하계 휴업 · 연말연시 변동)',
+    googleQuery: '花くじら 本店 福島 大阪',
     image: '/images/places/hanakujira.jpg',
     fingerOrderItems: [
       { nameJa: 'ねぎ袋・大根・すじ・チーズロールキャベツ', nameKo: '파 유부주머니 · 무 · 소힘줄 · 치즈롤양배추' },
-      { nameJa: 'はんぺん・たまご・春菊', nameKo: '한펜(어묵) · 계란 · 쑥갓 오뎅' }
-    ]
+      { nameJa: 'はんぺん・たまご・春菊', nameKo: '한펜(어묵) · 계란 · 쑥갓 오뎅' },
+    ],
   },
   {
     id: 'botejyu-honten',
@@ -2375,7 +2150,7 @@ export const places: Place[] = [
     branchKo: '도톤보리 총본점',
     branchJa: '道頓堀総本店',
     category: 'bento',
-    categoryLabel: '도시락·만두',
+    categoryLabel: '코나몬·오뎅·술집',
     area: 'namba',
     areaLabel: '난바·도톤보리',
     companions: ['family', 'youth', 'adult'],
@@ -2383,7 +2158,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '1946년 창업 모던야키 원조', type: 'notice', tooltip: '오코노미야키에 마요네즈와 야키소바 면(모던야키)을 최초로 도입한 발상지' },
       { label: '넓고 쾌적한 테이블석 완비', type: 'seat', tooltip: '대형 매장으로 여럿이 방문해도 한 테이블에 편하게 착석 가능' },
-      { label: '단짠 마요네즈와 쫄깃한 생면', type: 'age', tooltip: '달콤 고소한 특제 화이트 마요네즈와 쫄깃한 생면 야키소바 조합' }
+      { label: '단짠 마요네즈와 쫄깃한 생면', type: 'age', tooltip: '달콤 고소한 특제 화이트 마요네즈와 쫄깃한 생면 야키소바 조합' },
     ],
     station: '난바역 14번 출구 도보 4분 (도톤보리 메인 거리)',
     rating: 4.5,
@@ -2400,8 +2175,8 @@ export const places: Place[] = [
     image: '/images/places/botejyu-honten.jpg',
     fingerOrderItems: [
       { nameJa: '元祖 豚モダン焼', nameKo: '원조 부타 모던야키 (돼지고기+야키소바 오코노미야키)' },
-      { nameJa: '二代目 プレミアム月見玉', nameKo: '프리미엄 츠키미 오코노미야키' }
-    ]
+      { nameJa: '二代目 プレミアム月見玉', nameKo: '프리미엄 츠키미 오코노미야키' },
+    ],
   },
   {
     id: 'chibo-dotonbori',
@@ -2411,14 +2186,14 @@ export const places: Place[] = [
     branchKo: '도톤보리 빌딩점',
     branchJa: '道頓堀ビル店',
     category: 'bento',
-    categoryLabel: '도시락·만두',
+    categoryLabel: '코나몬·오뎅·술집',
     area: 'namba',
     areaLabel: '난바·도톤보리',
     companions: ['family', 'youth', 'adult'],
     badges: ['名物', '老舗'],
     survivalBadges: [
       { label: '대형 철판 테이블석 & 사전 예약 가능', type: 'seat', tooltip: '7층 규모 전용 빌딩으로 가족석 및 사전 예약층 운영' },
-      { label: '화려한 마요네즈 빔 퍼포먼스', type: 'hack', tooltip: '직원이 눈앞에서 높은 공중에서 마요네즈를 격자무늬로 뿌려주는 쇼맨십' }
+      { label: '화려한 마요네즈 빔 퍼포먼스', type: 'hack', tooltip: '직원이 눈앞에서 높은 공중에서 마요네즈를 격자무늬로 뿌려주는 쇼맨십' },
     ],
     station: '난바역 14번 출구 도보 5분 (도톤보리 상점가 중앙)',
     rating: 4.5,
@@ -2435,10 +2210,9 @@ export const places: Place[] = [
     image: '/images/places/chibo-dotonbori.jpg',
     fingerOrderItems: [
       { nameJa: '道頓堀焼 (一番人気)', nameKo: '도톤보리야키 (베스트셀러 1위)' },
-      { nameJa: '千房焼 / モダン焼', nameKo: '치보야키 (왕새우) / 모던야키' }
-    ]
+      { nameJa: '千房焼 / モダン焼', nameKo: '치보야키 (왕새우) / 모던야키' },
+    ],
   },
-  // 추가 엄선: 다도의 아버지 센노 리큐의 고향 차·다기 / 340년 오사카 양갱 총본산 / 220년 오사카 전통과자 오코시
   {
     id: 'tsuboichi-tea',
     nameKo: '츠보이치 제차 본포 (1850년 창업 센노 리큐 고향 차·다실)',
@@ -2455,7 +2229,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '1850년 창업 (다도 성인 센노 리큐의 고향)', type: 'notice', tooltip: '일본 다도를 완성한 센노 리큐의 고향 오사카 사카이에서 175년간 이어온 제차 명가' },
       { label: '난바역 직결 (난바 스카이오 5F)', type: 'seat', tooltip: '난카이 난바역과 바로 연결되어 이동 중 여유롭게 차를 즐기기 최적' },
-      { label: '최고급 찻잎 & 다기(큐스·다완) 판매', type: 'hack', tooltip: '차 감별사가 고른 우지 말차·호지차 찻잎과 수제 찻주전자를 함께 구입 가능' }
+      { label: '최고급 찻잎 & 다기(큐스·다완) 판매', type: 'hack', tooltip: '차 감별사가 고른 우지 말차·호지차 찻잎과 수제 찻주전자를 함께 구입 가능' },
     ],
     station: '난카이 난바역 직결 (난바 스카이오 5층) / 사카이 본점',
     rating: 4.7,
@@ -2472,8 +2246,8 @@ export const places: Place[] = [
     image: '/images/places/tsuboichi-tea.jpg',
     fingerOrderItems: [
       { nameJa: '利休抹茶パフェ / 特選煎茶セット', nameKo: '리큐 말차 파르페 / 특선 센차 다기 세트' },
-      { nameJa: '香利休 ほうじ茶 (茶葉・お土産用)', nameKo: '코리큐 호지차 (선물용 찻잎)' }
-    ]
+      { nameJa: '香利休 ほうじ茶 (茶葉・お土産用)', nameKo: '코리큐 호지차 (선물용 찻잎)' },
+    ],
   },
   {
     id: 'osaka-tea-ware',
@@ -2491,7 +2265,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '뚜껑이 스스로 스르륵 닫히는 주석 차통', type: 'notice', tooltip: '1/100mm 오차 없는 장인의 정밀 가공으로 공기와 습기를 100% 차단하는 차통' },
       { label: '전국 명장 수제 급수(큐스)·말차 다완 총집결', type: 'hack', tooltip: '도코나메야키·시가라키야키·쿄야키 찻주전자와 찻잔을 한자리에서 비교' },
-      { label: '백화점 면세 & 안전 포장', type: 'hack', tooltip: '깨지지 않는 기내용/위탁용 이중 완충 포장 및 면세 혜택' }
+      { label: '백화점 면세 & 안전 포장', type: 'hack', tooltip: '깨지지 않는 기내용/위탁용 이중 완충 포장 및 면세 혜택' },
     ],
     station: '우메다역 도보 2분 (한큐백화점 우메다 본점 7층 리빙·전통공예관)',
     rating: 4.8,
@@ -2503,13 +2277,13 @@ export const places: Place[] = [
     addressKo: '오사카시 기타구 가쿠다초 8-7 한큐우메다본점 7층',
     phone: '06-6361-1381',
     openHours: '10:00~20:00',
-    googleQuery: '阪急うめだ本店 7階 和食器 茶器',
+    googleQuery: '阪急うめだ本店 7階 和食器 茶器 大阪',
     officialUrl: 'https://www.hankyu-dept.co.jp/',
     image: '/images/places/osaka-tea-ware.jpg',
     fingerOrderItems: [
       { nameJa: '大阪浪華錫器 茶筒 (ちゃづつ)', nameKo: '오사카 나니와 주석 차통' },
-      { nameJa: '常滑焼 急須 (きゅうす) & 抹茶茶碗', nameKo: '도코나메야키 찻주전자(큐스) & 말차 다완' }
-    ]
+      { nameJa: '常滑焼 急須 (きゅうす) & 抹茶茶碗', nameKo: '도코나메야키 찻주전자(큐스) & 말차 다완' },
+    ],
   },
   {
     id: 'tsuruya-hachiman',
@@ -2527,25 +2301,25 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '340년 역사를 잇는 오사카 양갱 대표 명가', type: 'notice', tooltip: '1685년 오사카 고라이바시 노포에서 출발해 1863년 독립한 오사카 화과자의 자존심' },
       { label: '우메다 한큐·난바 타카시마야 지하 1층 입점', type: 'hack', tooltip: '본점뿐만 아니라 주요 백화점 지하 식품관에서 편리하게 구매 가능' },
-      { label: '유통기한 길어 귀국 선물 최적', type: 'hack', tooltip: '정통 연양갱은 상온 유통기한이 길어 격식 있는 귀국 선물 1순위' }
+      { label: '유통기한 길어 귀국 선물 최적', type: 'hack', tooltip: '정통 연양갱은 상온 유통기한이 길어 격식 있는 귀국 선물 1순위' },
     ],
     station: '요도야바시역 도보 3분 (본점) / 우메다 한큐 B1F / 난바 타카시마야 B1F',
     rating: 4.7,
     priceRange: '¥1,500 ~ ¥5,000',
-    signatureMenu: '오사카 본연양갱(本煉羊羹), 요도노 아케보노(밤 양갱), 히카리(소형 양갱 세트), 수제 모나카 ‘모모야마’',
-    story: '에도 시대 원록 연간(1685년경) 오사카 상인 거리에 문을 연 전설의 과자점 계보를 이어받은 오사카 양갱·화과자의 종가입니다. 최상급 단바 다이니곤 붉은 팥과 한천을 장인이 가마에서 오랜 시간 정성껏 조려낸 양갱은 단면이 거울처럼 매끄럽고, 입안에서 설탕의 잡미 없이 깊고 우아한 팥의 풍미만 남기고 사르르 녹아내립니다.',
-    tip: '한 줄 통양갱이 부담스럽다면 한 입 크기로 개별 포장된 소형 양갱 모둠(본연·말차·흑설탕)과 황실 헌상 과자 "모모야마", 푹신한 도라야키 "마이즈루"를 세트로 구매해 보세요.',
+    signatureMenu: '오사카 본연양갱(本煉羊羹), 요도노 아케보노(밤 양갱), 수제 모나카 ‘햐쿠라쿠(百楽)’, 구움 화과자 ‘모모야마(桃山)’',
+    story: '에도 시대 겐로쿠 연간(1685년경) 오사카 상인 거리에 문을 연 전설의 과자점 계보를 이어받은 오사카 양갱·화과자의 종가입니다. 최상급 단바 다이나곤(丹波大納言) 붉은 팥과 한천을 장인이 가마에서 정성껏 조려낸 양갱은 단면이 매끄럽고, 입안에서 잡미 없이 우아한 팥의 풍미만 남기고 녹아내립니다.',
+    tip: '통양갱이 부담스럽다면 한 입 크기 소형 양갱 모둠과 바삭한 수제 모나카 “햐쿠라쿠(百楽)”, 부드러운 흰 앙금 구움과자 “모모야마(桃山)”, 도라야키 “마이즈루”를 세트로 구매해 보세요.',
     addressJa: '大阪府大阪市中央区今橋4-4-9 (淀屋橋本店)',
     addressKo: '오사카시 주오구 이마바시 4-4-9 (및 한큐우메다·난바타카시마야 B1F)',
     phone: '06-6203-7281',
     openHours: '10:00~18:00 (백화점 매장은 10:00~20:00)',
-    googleQuery: '鶴屋八幡 本店 大阪',
+    googleQuery: '鶴屋八幡 本店 淀屋橋 大阪',
     officialUrl: 'https://www.tsuruyahachiman.co.jp/',
     image: '/images/places/tsuruya-hachiman.jpg',
     fingerOrderItems: [
       { nameJa: '一口羊羹 詰合せ (本煉・抹茶・夜の梅)', nameKo: '한입 양갱 모둠 선물세트 (팥·말차·통팥)' },
-      { nameJa: '栗羊羹 / 百楽 (最中)', nameKo: '통밤 양갱 / 햐쿠라쿠 수제 모나카' }
-    ]
+      { nameJa: '栗羊羹 / 百楽 (最中)', nameKo: '통밤 양갱 / 햐쿠라쿠 수제 모나카' },
+    ],
   },
   {
     id: 'toraya-yokan',
@@ -2562,25 +2336,25 @@ export const places: Place[] = [
     badges: ['元祖', '老舗', '匠人'],
     survivalBadges: [
       { label: '1500년대 창업 (500년 양갱의 절대 기준)', type: 'notice', tooltip: '일본인들에게 "최고의 감사 인사 선물"로 통하는 양갱의 대명사' },
-      { label: '상온 유통기한 1년 (보관 최강)', type: 'hack', tooltip: '전통 제법으로 밀봉되어 냉장 보관 없이 1년간 최상의 맛 유지' }
+      { label: '상온 유통기한 1년 (보관 최강)', type: 'hack', tooltip: '전통 제법으로 밀봉되어 냉장 보관 없이 1년간 최상의 맛 유지' },
     ],
     station: '우메다 한큐백화점 지하 1층 / 난바 타카시마야 지하 1층',
     rating: 4.8,
     priceRange: '¥1,600 ~ ¥6,000',
-    signatureMenu: '소형 양갱 5본 세트 — 요루노 우매(夜の梅, 통팥), 오모카게(흑설탕), 니이도리(말차)',
-    story: '16세기 무로마치 시대 후기에 창업해 500년 동안 일본 황실에 과자를 진상해 온 일본 양갱의 상징입니다. 대표작 "요루노 우매(밤의 매화)"는 양갱을 잘랐을 때 콕콕 박혀 있는 팥알의 단면이 캄캄한 밤하늘에 피어난 하얀 매화꽃을 닮았다 하여 붙여진 시적인 이름을 가지고 있습니다.',
+    signatureMenu: '소형 양갱 5본 세트 — 요루노 우메(夜の梅, 통팥), 오모카게(흑설탕), 신료쿠(新緑, 말차)',
+    story: '16세기 무로마치 시대 후기에 창업해 500년 동안 일본 황실에 과자를 진상해 온 일본 양갱의 상징입니다. 대표작 “요루노 우메(밤의 매화)”는 양갱을 잘랐을 때 팥알의 단면이 밤하늘에 피어난 매화꽃을 닮았다 하여 붙여진 이름이며, 말차 향을 담은 “신료쿠(しんりょく · 新緑)”도 인기가 높습니다.',
     tip: '오사카의 명주나 말차를 마실 때 얇게 한 조각 썰어 곁들이면 최고의 다과상이 됩니다. 한국 백화점에는 입점해 있지 않아 일본 현지 백화점 지하에서 꼭 사 와야 할 어른 선물 1순위입니다.',
     addressJa: '大阪府大阪市北区角田町8-7 阪急うめだ本店 B1F',
     addressKo: '오사카시 기타구 가쿠다초 8-7 한큐우메다본점 지하 1층',
     phone: '06-6361-1381',
     openHours: '10:00~20:00',
-    googleQuery: 'とらや 阪急うめだ本店',
+    googleQuery: 'とらや 阪急うめだ本店 大阪',
     officialUrl: 'https://www.toraya-group.co.jp/',
     image: '/images/places/toraya-yokan.jpg',
     fingerOrderItems: [
       { nameJa: '小形羊羹 5本入 (夜の梅・おもかげ・新緑)', nameKo: '소형 양갱 5개들이 선물세트 (통팥·흑당·말차)' },
-      { nameJa: '季節の羊羹 (栗蒸羊羹など)', nameKo: '계절 한정 양갱 (밤 찐양갱 등)' }
-    ]
+      { nameJa: '季節の羊羹 (栗蒸羊羹など)', nameKo: '계절 한정 양갱 (밤 찐양갱 등)' },
+    ],
   },
   {
     id: 'amidaike-daikoku',
@@ -2598,7 +2372,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '1805년 창업 오사카 제1의 전통 명과', type: 'notice', tooltip: '천하의 쌀 시장 오사카가 탄생시킨 220년 역사의 대표 전통 과자' },
       { label: '“집안과 사업을 일으킨다(興す)” 행운의 선물', type: 'hack', tooltip: '오코시(おこし)는 출세·번창을 뜻해 거래처·가족 선물로 최고의 의미' },
-      { label: '젊은 층 열광 모던 오코시 ‘폰폰 자포네’', type: 'age', tooltip: '전통 생강 강정부터 딸기·초코·치즈 크런치 오코시까지 전 세대 취향 저격' }
+      { label: '젊은 층 열광 모던 오코시 ‘폰폰 자포네’', type: 'age', tooltip: '전통 생강 강정부터 딸기·초코·치즈 크런치 오코시까지 전 세대 취향 저격' },
     ],
     station: '난바역 지하 난바워크 직결 / 우메다 한큐백화점 B1F / 타카시마야 B1F',
     rating: 4.6,
@@ -2615,8 +2389,8 @@ export const places: Place[] = [
     image: '/images/places/amidaike-daikoku.jpg',
     fingerOrderItems: [
       { nameJa: '岩おこし・粟おこし 詰合せ', nameKo: '전통 이와오코시·아와오코시 모둠' },
-      { nameJa: 'pon pon JaPon (ポンポンジャポン)', nameKo: '폰폰 자포네 (모던 과일·초코 쌀강정)' }
-    ]
+      { nameJa: 'pon pon JaPon (ポンポンジャポン)', nameKo: '폰폰 자포네 (모던 과일·초코 쌀강정)' },
+    ],
   },
   {
     id: 'awagen-wayo',
@@ -2633,14 +2407,14 @@ export const places: Place[] = [
     badges: ['名物', '老舗', '匠人'],
     survivalBadges: [
       { label: '오사카 G20 정상회의 각국 정상 공식 선물', type: 'notice', tooltip: '일본 총리가 세계 정상들에게 오사카 대표 명과로 선물한 전설의 과자' },
-      { label: '오직 오사카 본점에서만 구매 가능', type: 'hack', tooltip: '백화점 체인에 잘 입점하지 않는 희소성 높은 명품 수제 과자' }
+      { label: '오직 오사카 본점에서만 구매 가능', type: 'hack', tooltip: '백화점 체인에 잘 입점하지 않는 희소성 높은 명품 수제 과자' },
     ],
     station: '난카이 본선 스미요시타이샤역 또는 한카이 노면전차 스미요시토리이마에역 도보 3분',
     rating: 4.7,
     priceRange: '¥1,000 ~ ¥3,500',
     signatureMenu: '명물 와요 (和洋 — 통아몬드 & 퍼프 쌀 생크림 커피 캐러멜 오코시)',
     story: '1950년 창업해 오사카 전통 쌀과자(오코시)를 세계적인 명품 디저트로 승화시킨 노포입니다. 오사카 G20 정상회의 공식 다과 및 선물로 선정된 대표작 "와요(和洋)"는 고소한 통아몬드와 바삭한 쌀 퍼프를 신선한 홋카이도 생크림과 은은한 원두커피 향으로 얇게 감싸 구워내어, 한 번 입에 대면 멈출 수 없는 중독성을 자랑합니다.',
-    tip: '오사카에서 가장 오래된 신사인 스미요시 타이샤 바로 옆에 본점이 있으며, 커피나 녹차, 위스키 안주로도 기가 막히게 어울려 소중한 분을 위한 품격 있는 선물로 최고입니다.',
+    tip: '스미요시 타이샤 바로 옆에 본점이 있어 평일 참배 시 함께 들르기 완벽합니다. 단, 토·일·공휴일과 1월 1일 연초에는 휴무이므로 1월 1일 하츠모데 일정에는 묶을 수 없으니 평일 영업시간(09:30~16:30)에 맞춰 방문하세요.',
     addressJa: '大阪府大阪市住吉区上住吉1-2-3',
     addressKo: '오사카시 스미요시구 가미스미요시 1-2-3',
     phone: '06-6671-0246',
@@ -2650,10 +2424,9 @@ export const places: Place[] = [
     image: '/images/places/awagen-wayo.jpg',
     fingerOrderItems: [
       { nameJa: '名物 和洋 (わよう・G20採用銘菓)', nameKo: '명물 와요 (통아몬드 생크림 커피 오코시)' },
-      { nameJa: '金の森・抹茶 (おこし詰合せ)', nameKo: '킨노모리·말차 전통 오코시 세트' }
-    ]
+      { nameJa: '金の森・抹茶 (おこし詰合せ)', nameKo: '킨노모리·말차 전통 오코시 세트' },
+    ],
   },
-  // 추가 엄선: 오사카 캐릭터·초대형 가챠샵 성지 / 140년 문구·만년필 백화점 / Made in Osaka 로컬 가방·가죽지갑 브랜드
   {
     id: 'shinsaibashi-parco-character',
     nameKo: '신사이바시 파르코 6F & 다이마루 9F (오사카 최대 캐릭터 왕국)',
@@ -2666,11 +2439,11 @@ export const places: Place[] = [
     area: 'shinsaibashi',
     areaLabel: '신사이바시',
     companions: ['youth', 'family', 'solo'],
-    badges: ['名物', '絶景'],
+    badges: ['名物'],
     survivalBadges: [
       { label: '지브리·치이카와·포켓몬·점프샵 총집결', type: 'notice', tooltip: '두 백화점이 구름다리로 연결되어 일본 대표 캐릭터 공식 숍을 한 번에 순회' },
       { label: '신사이바시역 지하 직결 (우천 무관)', type: 'hack', tooltip: '비 오는 날이나 더운 날에도 실내에서 쾌적하게 쇼핑 가능' },
-      { label: '오사카 한정 타코야키·한신 굿즈', type: 'hack', tooltip: '오사카 지점에서만 파는 타코야키 피카츄, 치이카와 오사카 키링 판매' }
+      { label: '오사카 한정 타코야키·한신 굿즈', type: 'hack', tooltip: '오사카 지점에서만 파는 타코야키 피카츄, 치이카와 오사카 키링 판매' },
     ],
     station: '신사이바시역 4-B 출구 지하 직결',
     rating: 4.8,
@@ -2682,13 +2455,13 @@ export const places: Place[] = [
     addressKo: '오사카시 주오구 신사이바시스지 1-8-3 신사이바시 파르코 6층 & 다이마루 9층',
     phone: '06-7711-7400',
     openHours: '10:00~20:00',
-    googleQuery: '心斎橋PARCO 6F キャラクター',
+    googleQuery: '心斎橋PARCO 6F 大阪',
     officialUrl: 'https://shinsaibashi.parco.jp/',
     image: '/images/places/shinsaibashi-parco-character.jpg',
     fingerOrderItems: [
       { nameJa: '大阪限定グッズはどれですか？', nameKo: '오사카 한정 굿즈는 어느 것인가요?' },
-      { nameJa: '免税（Tax Free）の手続きはどこですか？', nameKo: '면세(Tax Free) 수속 카운터는 어디인가요?' }
-    ]
+      { nameJa: '免税（Tax Free）の手続きはどこですか？', nameKo: '면세(Tax Free) 수속 카운터는 어디인가요?' },
+    ],
   },
   {
     id: 'hepfive-gacha-forest',
@@ -2706,7 +2479,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '캡슐토이 머신 2,400대+ 압도적 규모', type: 'notice', tooltip: '미로처럼 끝없이 펼쳐진 일본 최대급 가챠(캡슐토이) 전문 매장' },
       { label: '오사카 로컬 맛집 실사 미니어처 가챠', type: 'hack', tooltip: '551 호라이 만두, 리쿠로 오지상, 카니도라쿠 간판 등 오사카 명물 가챠 인기' },
-      { label: '1,000엔권 지폐 동전교환기 다수 구비', type: 'cash', tooltip: '100엔 동전이 없어도 매장 곳곳의 교환기에서 즉시 환전 가능' }
+      { label: '1,000엔권 지폐 동전교환기 다수 구비', type: 'cash', tooltip: '100엔 동전이 없어도 매장 곳곳의 교환기에서 즉시 환전 가능' },
     ],
     station: '우메다역 도보 3분 (HEP FIVE 8층·9층 가샤폰의 백화점 / 인근 차야마치 가챠가챠노 모리 · 난바 마루이 7층)',
     rating: 4.6,
@@ -2718,13 +2491,13 @@ export const places: Place[] = [
     addressKo: '오사카시 기타구 가쿠다초 5-15 햅파이브 8·9층 (및 우메다 차야마치·난바 마루이 7층)',
     phone: '06-6313-8101',
     openHours: '11:00~21:00',
-    googleQuery: 'ガシャポンのデパート HEP FIVE',
+    googleQuery: 'ガシャポンのデパート HEP FIVE 大阪',
     officialUrl: 'https://www.gachagachanomori.com/',
     image: '/images/places/hepfive-gacha-forest.jpg',
     fingerOrderItems: [
       { nameJa: '大阪限定のガチャガチャはありますか？', nameKo: '오사카 한정 가챠가 있나요?' },
-      { nameJa: '両替機（100円玉）はどこですか？', nameKo: '100엔 동전 교환기는 어디에 있나요?' }
-    ]
+      { nameJa: '両替機（100円玉）はどこですか？', nameKo: '100엔 동전 교환기는 어디에 있나요?' },
+    ],
   },
   {
     id: 'nagasawa-stationery',
@@ -2742,7 +2515,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '1882년 창업 (140년 간사이 문구의 정점)', type: 'notice', tooltip: '전 세계 문구·다이어리·만년필 애호가들이 성지순례하는 명소' },
       { label: '80색 수제 만년필 잉크 ‘Kobe INK物語’', type: 'hack', tooltip: '간사이의 바다·거리·역사를 색으로 조색한 전설의 오리지널 잉크 시필 가능' },
-      { label: '킵 가죽 펜케이스 & 트래블러스 노트', type: 'hack', tooltip: '평생 쓰는 자체 제작 가죽 롤펜케이스와 일본 최고급 종이 노트 완비' }
+      { label: '킵 가죽 펜케이스 & 트래블러스 노트', type: 'hack', tooltip: '평생 쓰는 자체 제작 가죽 롤펜케이스와 일본 최고급 종이 노트 완비' },
     ],
     station: '한큐 우메다역 차야마치 출구 도보 4분 (마루젠&준쿠도 서점 빌딩 2층)',
     rating: 4.8,
@@ -2759,8 +2532,8 @@ export const places: Place[] = [
     image: '/images/places/nagasawa-stationery.jpg',
     fingerOrderItems: [
       { nameJa: 'Kobe INK物語 (オリジナル万年筆インク)', nameKo: '고베 잉크 이야기 (오리지널 만년필 잉크)' },
-      { nameJa: 'キップレザー ペンケース (革製筆箱)', nameKo: '킵 레더 가죽 펜케이스' }
-    ]
+      { nameJa: 'キップレザー ペンケース (革製筆箱)', nameKo: '킵 레더 가죽 펜케이스' },
+    ],
   },
   {
     id: 'shimojima-hands-osaka',
@@ -2774,11 +2547,11 @@ export const places: Place[] = [
     area: 'shinsaibashi',
     areaLabel: '신사이바시',
     companions: ['youth', 'family', 'solo'],
-    badges: ['元祖', '名物'],
+    badges: ['名物'],
     survivalBadges: [
       { label: '오사카는 ‘고쿠요·사쿠라 크레파스’의 고향!', type: 'notice', tooltip: '캠퍼스 노트(고쿠요)와 사쿠라 크레파스는 모두 오사카에서 창업한 로컬 기업' },
       { label: '6층 규모 도매가 문구·스탬프·레트로 지류 천국', type: 'hack', tooltip: '1920년 창업 시모지마 빌딩에서 시중가보다 저렴하게 일본 문구 대량 득템' },
-      { label: '쇼와 레트로 ‘스톱페일’ 오리지널 굿즈', type: 'hack', tooltip: '70년대 일본 문방구 감성의 고양이·백조 포장지 및 문구 시리즈 원조' }
+      { label: '쇼와 레트로 ‘스톱페일’ 오리지널 굿즈', type: 'hack', tooltip: '70년대 일본 문방구 감성의 고양이·백조 포장지 및 문구 시리즈 원조' },
     ],
     station: '신사이바시역 1번 출구 또는 혼마치역 12번 출구 도보 5분',
     rating: 4.6,
@@ -2795,8 +2568,8 @@ export const places: Place[] = [
     image: '/images/places/shimojima-hands-osaka.jpg',
     fingerOrderItems: [
       { nameJa: 'サクラクレパス 大阪限定グッズ', nameKo: '사쿠라 크레파스 오사카 한정 문구 굿즈' },
-      { nameJa: 'ストップペイル (レトロ文具)・コクヨノート', nameKo: '스톱페일 레트로 문구 · 고쿠요 노트' }
-    ]
+      { nameJa: 'ストップペイル (レトロ文具)・コクヨノート', nameKo: '스톱페일 레트로 문구 · 고쿠요 노트' },
+    ],
   },
   {
     id: 'masterpiece-osaka',
@@ -2810,11 +2583,11 @@ export const places: Place[] = [
     area: 'shinsaibashi',
     areaLabel: '신사이바시',
     companions: ['youth', 'adult', 'solo'],
-    badges: ['元祖', '匠人', '名物'],
+    badges: ['匠人', '名物'],
     survivalBadges: [
       { label: '1994년 오사카 창업 & 오사카 자체 공장 제작', type: 'notice', tooltip: '도쿄에 포터(Porter)가 있다면 오사카에는 마스터피스(MSPC)가 있다는 자부심!' },
       { label: '발리스틱 나일론 + 최고급 일본산 통가죽 결합', type: 'hack', tooltip: '방수 기능성 원단에 베지터블 가죽과 황동 버클을 매치한 독보적 디자인' },
-      { label: '오사카 본점 한정 모델 & 여권 면세(Tax Free)', type: 'hack', tooltip: '오사카 플래그십 스토어 전용 리미티드 가방·지갑 라인업 보유' }
+      { label: '오사카 본점 한정 모델 & 여권 면세(Tax Free)', type: 'hack', tooltip: '오사카 플래그십 스토어 전용 리미티드 가방·지갑 라인업 보유' },
     ],
     station: '신사이바시역 도보 6분 / 요츠바시역 도보 5분 (및 JR 오사카역 루쿠아 7층)',
     rating: 4.8,
@@ -2826,13 +2599,13 @@ export const places: Place[] = [
     addressKo: '오사카시 주오구 미나미센바 4-13-14 (및 우메다 루쿠아 7F)',
     phone: '06-6251-6696',
     openHours: '11:00~20:00',
-    googleQuery: 'master-piece OSAKA FLAGSHIP STORE',
+    googleQuery: 'master-piece OSAKA FLAGSHIP STORE 大阪',
     officialUrl: 'https://mspc.jp/',
     image: '/images/places/masterpiece-osaka.jpg',
     fingerOrderItems: [
       { nameJa: '大阪店限定のバッグ・財布はありますか？', nameKo: '오사카 본점 한정 가방이나 지갑이 있나요?' },
-      { nameJa: 'Potential / Link シリーズを見せてください', nameKo: '포텐셜 / 링크 시리즈를 보여주세요' }
-    ]
+      { nameJa: 'Potential / Link シリーズを見せてください', nameKo: '포텐셜 / 링크 시리즈를 보여주세요' },
+    ],
   },
   {
     id: 'munekawa-leather',
@@ -2846,17 +2619,17 @@ export const places: Place[] = [
     area: 'namba',
     areaLabel: '난바·도톤보리',
     companions: ['adult', 'youth', 'solo'],
-    badges: ['匠人', '老舗', '名物'],
+    badges: ['匠人', '名物'],
     survivalBadges: [
       { label: '100% Made in Osaka 수제 가죽 지갑', type: 'notice', tooltip: '에도 시대부터 이어진 오사카 피혁 공예의 전통을 잇는 로컬 가죽 브랜드' },
-      { label: '주머니에 쏙 들어가는 초소형 지갑 ‘Cram’ & ‘치이사히 후’', type: 'hack', tooltip: '동전·지폐·카드가 한 손 안에 완벽히 수납되는 천재적인 구조 설계' },
-      { label: '쓸수록 깊어지는 에이징(Aging) & 이니셜 각인', type: 'hack', tooltip: '최고급 부테로 베지터블 가죽을 사용해 세월이 흐를수록 광택이 살아남' }
+      { label: '주머니에 쏙 들어가는 초소형 지갑 ‘Cram’ & ‘치이사이후’', type: 'hack', tooltip: '동전·지폐·카드가 한 손 안에 완벽히 수납되는 정교한 구조 설계' },
+      { label: '쓸수록 깊어지는 에이징(Aging) & 이니셜 각인', type: 'hack', tooltip: '최고급 부테로 베지터블 가죽을 사용해 세월이 흐를수록 광택이 살아남' },
     ],
     station: '다이코쿠초역 도보 2분 (난바에서 1정거장) / 우메다 루쿠아 1100 8층',
     rating: 4.9,
     priceRange: '¥11,000 ~ ¥38,000',
-    signatureMenu: '무네카와 L자 지퍼 미니 지갑 ‘Cram(크램)’ & 초박형 머니클립, 쿠아트로 가츠 명물 작은 지갑 ‘치이사히 후(小さいふ)’',
-    story: '오사카는 에도 시대 상인들의 돈주머니와 마구를 만들던 일본 최대의 피혁(가죽) 공예 도시였습니다. 1998년 오사카에서 창업한 〈무네카와(Munekawa)〉는 매장 뒤편 공방에서 장인이 직접 재단·바느질·단면 광택(코바 칠)까지 마감하는 수제 지갑 공방이며, 오사카 이바라키 공방의 〈쿠아트로 가츠〉는 손바닥 절반 크기에 동전·지폐·카드를 모두 품는 "치이사히 후(작은 지갑)"로 일본 전국적인 열풍을 일으켰습니다.',
+    signatureMenu: '무네카와 L자 지퍼 미니 지갑 ‘Cram(크램)’ & 초박형 머니클립, 쿠아트로 가츠 명물 작은 지갑 ‘치이사이후(小さいふ)’',
+    story: '오사카는 에도 시대 상인들의 돈주머니와 마구를 만들던 일본 최대의 피혁(가죽) 공예 도시였습니다. 1999년 오사카에서 창업한 〈무네카와(Munekawa)〉는 매장 뒤편 공방에서 장인이 직접 재단·바느질·단면 마감까지 완성하는 수제 지갑 브랜드이며, 오사카 이바라키 공방의 〈쿠아트로 가츠〉는 손바닥 절반 크기에 동전·지폐·카드를 모두 품는 “치이사이후(小さいふ · 작은 지갑)”로 전국적인 인기를 얻었습니다.',
     tip: '백화점 명품 로고 지갑보다 "오사카 가죽 장인이 손으로 꿰맨 평생 지갑"을 찾는 분들에게 최고의 보물창고입니다. 동전이 많이 생기는 일본 여행에서 L자 미니 지갑 "Cram"은 실용성과 품격을 동시에 만족시킵니다.',
     addressJa: '大阪府大阪市浪速区大国2-8-26 (Munekawa直営店 アトリエ2F)',
     addressKo: '오사카시 나니와구 다이코쿠 2-8-26 (및 우메다 루쿠아 1100)',
@@ -2867,10 +2640,9 @@ export const places: Place[] = [
     image: '/images/places/munekawa-leather.jpg',
     fingerOrderItems: [
       { nameJa: 'L字ファスナー財布「Cram」(クラム)', nameKo: 'L자 지퍼 미니 가죽 지갑 크램(Cram)' },
-      { nameJa: '名入れ（イニシャル刻印）はできますか？', nameKo: '이니셜 각인이 가능한가요?' }
-    ]
+      { nameJa: '名入れ（イニシャル刻印）はできますか？', nameKo: '이니셜 각인이 가능한가요?' },
+    ],
   },
-  // 추가 엄선: 12월 31일~1월 3일 연말연시 하츠모데 축제 / 일본 맥도날드 겨울 한정판(그라코로) / 한국 미진출 일본·오사카 명문 체인 4대장
   {
     id: 'sumiyoshi-taisha-hatsumode',
     nameKo: '스미요시 타이샤 & 오사카 텐만구 (연말연시 하츠모데·신년 포장마차 축제)',
@@ -2887,14 +2659,14 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '12/31 밤~1/3 신년 참배(하츠모데) 대축제', type: 'time', tooltip: '연말연시 사흘간 230만 명이 찾는 간사이 최대의 새해맞이 명소' },
       { label: '수백 개의 신년 마츠리 야타이(포장마차) 거리', type: 'hack', tooltip: '베이비 카스테라, 사과사탕(링고아메), 야키소바, 따뜻한 감주(아마자케) 노점 즐비' },
-      { label: '오사카 유일 노면전차(한카이 전차) 탑승 재미', type: 'hack', tooltip: '텐노지·에비스초에서 100년 역사의 노면전차를 타고 신사 정문 앞 하차' }
+      { label: '오사카 유일 노면전차(한카이 전차) 탑승 재미', type: 'hack', tooltip: '텐노지·에비스초에서 100년 역사의 노면전차를 타고 신사 정문 앞 하차' },
     ],
     station: '난카이 본선 스미요시타이샤역 도보 3분 / 한카이 노면전차 스미요시토리이마에역 바로 앞',
     rating: 4.8,
     priceRange: '입장 무료 (오미쿠지 운세 뽑기 ¥200 / 야타이 먹거리 ¥500~¥1,000)',
     signatureMenu: '붉은 반원형 다리(타이코바시) 야경, 신년 오미쿠지(운세 제비뽑기), 축제 포장마차 베이비 카스테라·하시마키·감주(아마자케)',
     story: '12월 31일 밤부터 1월 3일 사이에 오사카를 방문한다면 절대 놓쳐서는 안 될 1년에 단 한 번뿐인 장관입니다! 서기 211년에 창건된 1,800년 역사의 오사카 수호 신사 〈스미요시 타이샤(すみよっさん)〉와 학문의 신 〈오사카 텐만구〉에는 새해 첫 참배(하츠모데, 初詣)를 하려는 현지인들과 수백 개의 전통 축제 포장마차(야타이)가 불을 밝혀 영화나 애니메이션 속 신년 마츠리 풍경이 눈앞에 펼쳐집니다.',
-    tip: '1월 1일에는 백화점들이 문을 닫으므로, 1월 1일 오전이나 해 질 녘에 한카이 노면전차를 타고 스미요시 타이샤에 가서 붉은 무지개다리(타이코바시)를 건너고 신년 운세(오미쿠지)를 뽑은 뒤 포장마차 거리를 즐기는 코스가 최고입니다! 바로 옆 전통 과자 노포 〈아와겐〉도 함께 묶어보세요.',
+    tip: '1월 1일~2일에는 오사카 주요 백화점이 휴무이므로, 한카이 노면전차를 타고 스미요시 타이샤에 가서 붉은 무지개다리(타이코바시)를 건너고 신년 운세(오미쿠지)와 포장마차 거리를 즐기는 코스가 최고입니다! (※ 바로 옆 전통 과자 노포 〈아와겐〉은 토·일·공휴일 및 1월 1일 휴무이므로 평일 참배 시에만 연계 가능합니다.)',
     addressJa: '大阪府大阪市住吉区住吉2-9-89',
     addressKo: '오사카시 스미요시구 스미요시 2-9-89',
     phone: '06-6672-0753',
@@ -2904,8 +2676,8 @@ export const places: Place[] = [
     image: '/images/places/sumiyoshi-taisha-hatsumode.jpg',
     fingerOrderItems: [
       { nameJa: 'おみくじ (新年の運勢くじ)', nameKo: '오미쿠지 (새해 운세 뽑기)' },
-      { nameJa: 'ベビーカステラ / 甘酒 (あまざけ)', nameKo: '포장마차 베이비 카스테라 / 따뜻한 감주' }
-    ]
+      { nameJa: 'ベビーカステラ / 甘酒 (あまざけ)', nameKo: '포장마차 베이비 카스테라 / 따뜻한 감주' },
+    ],
   },
   {
     id: 'kamukura-ramen',
@@ -2915,33 +2687,33 @@ export const places: Place[] = [
     branchKo: '도톤보리 본점 / 난바·우메다 루쿠아점 (12/31·1/1 연중무휴)',
     branchJa: '道頓堀店 / 千日前店 / ルクア大阪店',
     category: 'noodle',
-    categoryLabel: '우동·초밥·장어',
+    categoryLabel: '라멘·우동·초밥',
     area: 'namba',
     areaLabel: '난바·도톤보리',
     companions: ['family', 'youth', 'adult', 'solo'],
     badges: ['元祖', '名物'],
     survivalBadges: [
       { label: '한국 미진출 · 오사카 발상 1위 라멘 체인', type: 'notice', tooltip: '1986년 도톤보리 9석 가게에서 출발해 간사이를 제패한 소울푸드' },
-      { label: '12월 31일 밤 ~ 1월 1일 새벽에도 영업!', type: 'time', tooltip: '연말연시 개인 노포들이 문 닫을 때 든든하게 열려 있는 구원투수' },
-      { label: '느끼함 0% 황금빛 배추·소고기 육수', type: 'hack', tooltip: '돼지뼈(돈코츠) 냄새를 싫어하는 사람도 국물까지 다 마시는 깔끔한 맛' }
+      { label: '연말연시 도심 주요 지점 영업!', type: 'time', tooltip: '연말연시 개인 노포들이 문 닫을 때 든든하게 열려 있는 구원투수 (지점별 단축 영업 확인)' },
+      { label: '느끼함 0% 황금빛 배추·돼지고기 콘소메 육수', type: 'hack', tooltip: '진한 돈코츠 냄새 없이 배추의 달큰함과 돼지고기 감칠맛이 어우러진 깔끔한 간장 국물' },
     ],
     station: '난바역 14번 출구 도보 4분 (도톤보리·센니치마에 골목 내 다수)',
     rating: 4.5,
     priceRange: '¥850 ~ ¥1,400',
     signatureMenu: '오이시이 라멘 (おいしいラーメン — 배추 듬뿍 비법 육수), 반숙 계란·차슈 토핑 추가, 교자 세트',
-    story: '유명 호텔 프렌치 레스토랑 총주방장이던 창업주가 1986년 도톤보리 골목에 문을 연 오사카 대표 로컬 라멘 체인입니다. 무거운 돈코츠(돼지뼈) 육수 대신 프렌치 콘소메 수프 기법을 응용해 볶은 배추의 달큰한 채즙과 소고기 감칠맛을 뽑아낸 "오이시이 라멘(맛있는 라멘)"은 오사카 사람들 사이에서 "세 번 먹으면 평생 못 끊는 마약 국물"로 불립니다.',
+    story: '유명 호텔 프렌치 레스토랑 셰프 출신 창업주가 1986년 도톤보리 골목에 문을 연 오사카 대표 로컬 라멘 체인입니다. 무거운 돈코츠(돼지뼈) 대신 프렌치 콘소메 수프 기법을 응용해 볶은 배추의 달큰한 채즙과 돼지고기 감칠맛을 뽑아낸 맑은 간장 베이스의 “오이시이 라멘”은 오사카 사람들 사이에서 “세 번 먹으면 평생 못 끊는 중독 국물”로 불립니다.',
     tip: '처음에는 국물 본연의 시원하고 달콤한 맛을 즐기다가, 절반쯤 먹었을 때 테이블 위에 놓인 매콤한 "부추 다대기(니라)"를 한 스푼 넣으면 한국인이 열광하는 칼칼한 해장 라멘으로 변신합니다!',
     addressJa: '大阪府大阪市中央区道頓堀1-7-25',
     addressKo: '오사카시 주오구 도톤보리 1-7-25 (및 난바·우메다 전역)',
     phone: '06-6211-3790',
     openHours: '10:00~익일 07:00 (연말연시 연중무휴)',
-    googleQuery: 'どうとんぼり神座 道頓堀店',
+    googleQuery: 'どうとんぼり神座 道頓堀店 大阪',
     officialUrl: 'https://kamukura.co.jp/',
     image: '/images/places/kamukura-ramen.jpg',
     fingerOrderItems: [
       { nameJa: 'おいしいラーメン (半熟煮玉子入り)', nameKo: '오이시이 라멘 (반숙 맛계란 추가)' },
-      { nameJa: '小チャーシュー煮玉子ラーメン & 餃子セット', nameKo: '차슈 계란 라멘 & 군만두 세트' }
-    ]
+      { nameJa: '小チャーシュー煮玉子ラーメン & 餃子セット', nameKo: '차슈 계란 라멘 & 군만두 세트' },
+    ],
   },
   {
     id: 'osaka-ohsho-gyoza',
@@ -2951,15 +2723,15 @@ export const places: Place[] = [
     branchKo: '도톤보리 본점 / 난바·우메다 (연말연시 정상 영업)',
     branchJa: '道頓堀本店 / 難波南海通り店',
     category: 'bento',
-    categoryLabel: '도시락·만두',
+    categoryLabel: '코나몬·오뎅·술집',
     area: 'namba',
     areaLabel: '난바·도톤보리',
     companions: ['family', 'youth', 'adult', 'solo'],
-    badges: ['元祖', '名物'],
+    badges: ['名物'],
     survivalBadges: [
       { label: '1969년 오사카 창업 원조 야키교자(군만두)', type: 'notice', tooltip: '거대한 만두 간판으로 유명한 도톤보리의 살아있는 랜드마크 본점' },
       { label: '폭신한 계란 폭탄 ‘텐신항(천진반)’ 명물', type: 'hack', tooltip: '한국 중식당에는 없는 일본식 중화요리의 꽃 — 게살 계란 덮밥' },
-      { label: '12/31·1/1 연말연시에도 문 여는 든든한 식당', type: 'time', tooltip: '예약 없이 언제 가도 빠르고 푸짐하게 식사 및 생맥주 한 잔 가능' }
+      { label: '12/31·1/1 연말연시에도 문 여는 든든한 식당', type: 'time', tooltip: '예약 없이 언제 가도 빠르고 푸짐하게 식사 및 생맥주 한 잔 가능' },
     ],
     station: '난바역 도보 4분 (도톤보리 메인 거리 거대 만두 간판 빌딩)',
     rating: 4.4,
@@ -2976,8 +2748,8 @@ export const places: Place[] = [
     image: '/images/places/osaka-ohsho-gyoza.jpg',
     fingerOrderItems: [
       { nameJa: '元祖焼餃子 (2人前)', nameKo: '원조 야키교자 군만두 (2인분)' },
-      { nameJa: 'ふわとろ天津飯 & 五目炒飯', nameKo: '후와토로 텐신항(계란덮밥) & 오목 볶음밥' }
-    ]
+      { nameJa: 'ふわとろ天津飯 & 五目炒飯', nameKo: '후와토로 텐신항(계란덮밥) & 오목 볶음밥' },
+    ],
   },
   {
     id: 'yayoiken-kyk-teishoku',
@@ -2995,98 +2767,25 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '한국 미진출 · 일본 정식(테이쇼쿠) & 간사이 돈카츠 대표 체인', type: 'notice', tooltip: '실패 확률 0%! 현지 직장인과 가족들이 매일 찾는 고품질 정식당' },
       { label: '야요이켄: 햅쌀밥 & 따뜻한 다시 오차즈케 육수 무한리필!', type: 'hack', tooltip: '자동 밥 로봇에서 따끈한 밥을 리필해 특제 다시 국물에 말아 먹는 재미' },
-      { label: '돈카츠 KYK: 1965년 오사카 탄생 프리미엄 흑돼지 돈카츠', type: 'hack', tooltip: '오사카 사람이라면 누구나 아는 간사이 대표 돈카츠 명가 (밥·양배추·미소국 리필)' }
+      { label: '돈카츠 KYK: 1965년 오사카 탄생 프리미엄 흑돼지 돈카츠', type: 'hack', tooltip: '오사카 사람이라면 누구나 아는 간사이 대표 돈카츠 명가 (밥·양배추·미소국 리필)' },
     ],
     station: '난바역·우메다역 도보 3분 내 다수 지점 위치',
     rating: 4.5,
     priceRange: '¥950 ~ ¥2,200',
     signatureMenu: '야요이켄: 치킨남반·사바(고등어) 소금구이·겨울 한정 스키야키 정식 / KYK: 카고시마 흑돼지 로스·헤레 돈카츠 정식',
-    story: '한국에는 진출하지 않았지만 일본 여행 고수들이 아침·점심·저녁으로 가장 아끼는 두 체인입니다. 〈야요이켄(やよい軒)〉은 1886년 메이지 시대 서양 요리점 "야요이켄"에 뿌리를 둔 정식 전문점으로, 갓 지은 일본 쌀밥과 구수한 다시 육수를 무제한으로 제공합니다. 〈돈카츠 KYK〉는 1965년 오사카·고베에서 탄생해 "마음(Kokoro)·기술(Yuki)·감격(Kangeki)"을 슬로건으로 내건 간사이 넘버원 돈카츠 체인입니다.',
+    story: '한국에는 진출하지 않았지만 일본 여행 고수들이 아침·점심·저녁으로 가장 아끼는 두 체인입니다. 〈야요이켄(やよい軒)〉은 1886년 메이지 시대 서양 요리점 “야요이켄”에 뿌리를 둔 정식 전문점으로, 갓 지은 일본 쌀밥과 구수한 다시 육수를 무제한으로 제공합니다. 〈돈카츠 KYK〉는 1946년 전신 ‘카와라마치 양재연구소’에서 출발해 1965년 간사이 돈카츠 전문점으로 자리 잡았으며, 현재 공식 기업 이념인 “Keep You Kindly(진심 어린 친절)”를 내걸고 사랑받는 간사이 대표 돈카츠 명가입니다.',
     tip: '야요이켄에서는 식사 마지막에 밥을 조금 리필한 뒤 무료 코너의 "따뜻한 다시(出汁) 국물"을 부어 시래기 절임(츠케모노)을 얹어 오차즈케로 마무리하세요! 12월 겨울에는 보글보글 끓는 "스키야키 정식"이 시즌 한정으로 나와 더욱 인기입니다.',
     addressJa: '大阪府大阪市中央区難波千日前12-33 (やよい軒 難波千日前店) / なんばCITY B1F (とんかつKYK)',
     addressKo: '오사카시 주오구 난바 센니치마에 12-33 (및 난바시티·한큐삼번가)',
     phone: '06-6644-2960',
-    openHours: '야요이켄 24시간 또는 07:00~23:00 (연말연시 영업) / KYK 11:00~22:00',
-    googleQuery: 'やよい軒 難波千日前店',
+    openHours: '야요이켄 07:00~23:00 (지점별 24시간·연말연시 단축/휴무 확인) / KYK 11:00~22:00 (입점 시설 휴무 준수)',
+    googleQuery: 'やよい軒 難波千日前店 大阪',
     officialUrl: 'https://www.yayoiken.com/',
     image: '/images/places/yayoiken-kyk-teishoku.jpg',
     fingerOrderItems: [
       { nameJa: 'チキン南蛮としょうが焼の人気コンビ定食', nameKo: '치킨남반 & 돼지생강구이 인기 콤비 정식 (야요이켄)' },
-      { nameJa: '鹿児島黒豚 ロースとんかつ膳', nameKo: '가고시마 흑돼지 등심 돈카츠 정식 (돈카츠 KYK)' }
-    ]
-  },
-  {
-    id: 'komeda-royalhost',
-    nameKo: '코메다 커피 & 로얄호스트 (일본 대표 모닝구 다방 & 명문 패밀리 레스토랑)',
-    nameJa: 'コメダ珈琲店 & ロイヤルホスト (Royal Host)',
-    nameKana: '코메다 코-히-텐 & 로이야루 호스토',
-    branchKo: '난바·신사이바시·우메다 전역 (연말연시 아침~심야 영업)',
-    branchJa: 'なんばCITY店 / 道頓堀店 / 梅田店',
-    category: 'cafe',
-    categoryLabel: '찻집·빵·디저트',
-    area: 'namba',
-    areaLabel: '난바·도톤보리',
-    companions: ['family', 'youth', 'adult', 'solo'],
-    badges: ['名物', '老舗'],
-    survivalBadges: [
-      { label: '코메다: 오전 11시까지 음료 주문 시 토스트+달걀/단팥 무료!', type: 'hack', tooltip: '커피 가격만으로 두툼한 산쇼쿠(식빵) 버터 토스트 세트가 공짜로 제공' },
-      { label: '로얄호스트: 마릴린 먼로가 극찬한 어니언 그라탕 수프', type: 'notice', tooltip: '저가형 패밀리 레스토랑과 차원이 다른 호텔급 요쇼쿠(경양식) 체인' },
-      { label: '1월 1일 아침 조식·브런치 구원투수', type: 'time', tooltip: '새해 첫날 개인 카페가 문을 닫아도 아침 일찍부터 따뜻한 식사 가능' }
+      { nameJa: '鹿児島黒豚 ロースとんかつ膳', nameKo: '가고시마 흑돼지 등심 돈카츠 정식 (돈카츠 KYK)' },
     ],
-    station: '난바역·신사이바시역·우메다역 도보 3분 내 다수 위치',
-    rating: 4.5,
-    priceRange: '¥600 ~ ¥2,500',
-    signatureMenu: '코메다: 무료 모닝구 토스트 세트, 시로노와루(데니쉬+소프트아이스크림), 미소카츠 산도 / 로얄호스트: 로얄 어니언 그라탕 수프, 흑우 함박스테이크',
-    story: '한국에 진출하지 않은 일본 외식 프랜차이즈 중 현지인 충성도가 가장 높은 두 곳입니다. 〈코메다 커피〉는 붉은 벨벳 소파에 앉아 오전 11시 전 커피를 시키면 두툼한 버터·단팥 토스트를 무료로 주는 "모닝구 서비스"와 압도적인 크기의 "미소카츠 판(돈카츠 샌드위치)"으로 유명하며, 1971년 탄생한 〈로얄호스트〉는 전문 셰프가 조리하는 정통 어니언 그라탕 수프와 오므라이스로 사랑받는 하이엔드 패밀리 레스토랑입니다.',
-    tip: '12월 31일이나 1월 1일 아침, 호텔 조식을 신청하지 않았을 때 코메다 커피의 무료 모닝구 서비스나 로얄호스트의 모닝 플레이트를 이용하면 하루를 가장 든든하고 행복하게 시작할 수 있습니다.',
-    addressJa: '大阪府大阪市中央区道頓堀1-9-19 (ロイヤルホスト道頓堀店) / なんばCITY (コメダ珈琲店)',
-    addressKo: '오사카시 주오구 도톤보리 1-9-19 (및 난바·우메다 전역)',
-    phone: '06-6212-9064',
-    openHours: '07:00~23:00 (지점별 상이, 연말연시 영업)',
-    googleQuery: 'コメダ珈琲店 なんば',
-    officialUrl: 'https://www.komeda.co.jp/',
-    image: '/images/places/komeda-royalhost.jpg',
-    fingerOrderItems: [
-      { nameJa: '選べるモーニング (山食パン・特製おぐらあん・バター)', nameKo: '모닝구 무료 토스트 세트 (단팥 앙금 + 버터)' },
-      { nameJa: 'シロノワール & みそカツパン / ロイヤルオニオングラタンスープ', nameKo: '시로노와루 & 미소카츠산도 / 어니언 그라탕 수프' }
-    ]
-  },
-  {
-    id: 'mcdonalds-japan-gracoro',
-    nameKo: '일본 맥도날드 (12월 말 겨울 한정판 ‘그라코로’ & 삼각초코파이·맥그리들)',
-    nameJa: 'マクドナルド (冬季限定 グラコロ & マックグリドル)',
-    nameKana: '마쿠도나루도 (후유 기간테이 그라코로)',
-    branchKo: '난바·도톤보리·우메다 전 매장 (12월 말~1월 초 겨울 한정 판매!)',
-    branchJa: '難波・道頓堀・梅田 各店舗',
-    category: 'bento',
-    categoryLabel: '도시락·만두',
-    area: 'namba',
-    areaLabel: '난바·도톤보리',
-    companions: ['youth', 'family', 'solo'],
-    badges: ['名物'],
-    survivalBadges: [
-      { label: '12월 말 방문자 특권! 겨울 한정 ‘그라코로(グラコロ)’', type: 'time', tooltip: '매년 11월 말~1월 초에만 딱 팔고 사라지는 일본 맥도날드 겨울의 상징!'},
-      { label: '통새우 화이트 크림 그라탕 고로케 + 스팀 버터번', type: 'hack', tooltip: '한국 맥도날드에는 절대 없는 겉바속촉 크림 고로케 버거' },
-      { label: '아침 한정 단짠 메이플 팬케이크 ‘맥그리들’ & 삼각초코파이', type: 'hack', tooltip: '아침 10:30까지만 파는 맥그리들과 바삭한 겨울 한정 삼각초코파이도 필수' }
-    ],
-    station: '오사카 시내 전역 (에비스바시남점, 난바워크점, 한큐우메다점 등)',
-    rating: 4.5,
-    priceRange: '¥420 ~ ¥850',
-    signatureMenu: '겨울 한정 그라코로(グラコロ — 그라탕 고로케 버거) & 농후 데미글라스 그라코로, 겨울 삼각 초코파이, 아침 한정 맥그리들 소시지 에그',
-    story: '오사카 사람들은 맥도날드를 "마쿠도(マクド)"라는 애칭으로 부릅니다. 특히 12월 31일 전후 겨울 시즌에 일본에 간다면 무조건 먹어봐야 할 전설의 한정판이 바로 1993년 탄생한 "그라코로(グラコロ)"입니다! 겉은 바삭하고 속은 뜨거운 화이트 크림소스와 통새우·마카로니가 녹아 나오는 그라탕 고로케 패티를 스팀으로 쪄낸 구름 같은 버터 번 사이에 끼워 넣어, 일본인들에게 "그라코로를 먹어야 비로소 연말 겨울이 실감 난다"는 말을 듣는 국민 겨울 메뉴입니다.',
-    tip: '12월 말에는 기본 "그라코로"와 함께 진한 비프 스튜·데미글라스 소스를 얹은 스페셜 그라코로, 수십 겹 페이스트리 속에 따뜻한 크림이 든 "삼각 초코파이(三角チョコパイ)", 그리고 아침 10시 30분 이전 매장에서만 파는 메이플 시럽 팬케이크 번 "맥그리들(マックグリドル)"까지 꼭 경험해 보세요!',
-    addressJa: '大阪府大阪市中央区難波3-6-2 ホウライビル (マクドナルド 戎橋南店 ほか市内各所)',
-    addressKo: '오사카시 주오구 난바 3-6-2 호라이빌딩 (에비스바시남점 외 시내 전역)',
-    phone: '06-6643-3844',
-    openHours: '24시간 영업 (월 00:00~05:00 점검 휴무, 점포별 상이 · 12/31·1/1 정상 영업)',
-    googleQuery: 'マクドナルド 戎橋南店 難波',
-    officialUrl: 'https://www.mcdonalds.co.jp/',
-    image: '/images/places/mcdonalds-japan-gracoro.jpg',
-    fingerOrderItems: [
-      { nameJa: 'グラコロ セット (冬季限定・ポテト・ドリンク)', nameKo: '겨울 한정 그라코로 버거 세트' },
-      { nameJa: '三角チョコパイ & シャカシャカポテト', nameKo: '겨울 한정 삼각 초코파이 & 샤카샤카 포테이토' },
-      { nameJa: 'マックグリドル ソーセージエッグ (朝マック 10:30まで)', nameKo: '맥그리들 소시지 에그 (아침 10:30까지 한정)' }
-    ]
   },
   {
     id: 'tsutenkaku-billiken',
@@ -3104,13 +2803,13 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '발바닥을 긁어주면 소원을 들어주는 빌리켄 신상', type: 'hack', tooltip: '1912년 미국에서 건너와 오사카의 수호신이 된 황금 빌리켄의 발바닥을 쓰다듬으며 소원 빌기' },
       { label: '탑 꼭대기 네온 색깔로 내일 날씨 예보 표시', type: 'notice', tooltip: '흰색=맑음, 주황색=흐림, 파란색=비! 오사카 시민들이 하늘을 올려다보며 내일 날씨를 읽는 등대' },
-      { label: '지상 22m에서 10초 만에 내려오는 타워 슬라이더', type: 'hack', tooltip: '중간 전망대에서 지하 1층까지 나선형 미끄럼틀을 타고 내려오는 짜릿한 액티비티' }
+      { label: '지상 22m에서 10초 만에 내려오는 타워 슬라이더', type: 'hack', tooltip: '중간 전망대에서 지하 1층까지 나선형 미끄럼틀을 타고 내려오는 짜릿한 액티비티' },
     ],
     station: '오사카메트로 사카이스지선 에비스초역 3번 출구 도보 3분 / 도부츠엔마에역 1번 출구 도보 6분',
     rating: 4.3,
     priceRange: '전망대 성인 ¥1,500 (연말연시 ¥1,800) / 타워 슬라이더 ¥1,100 (전망대 별도)',
     signatureMenu: '황금 빌리켄 발바닥 소원 빌기, 야외 돌출 전망대(팁 더 츠텐카쿠), 쇼와 레트로 아케이드 잔잔요코초 산책',
-    story: '1912년 “하늘에 닿는 높은 누각(通天閣)”이라는 이름으로 파리의 개선문 위에 에펠탑을 얹은 형태로 세워진 오사카 남부(신세카이)의 상징입니다. 탑 전망대에는 뾰족한 머리에 익살스러운 미소를 짓고 다리를 뻗고 앉은 황금 동상 ‘빌리켄(Billiken)’이 모셔져 있는데, 원래 1908년 미국 여성 일러스트레이터 플로렌스 프레츠가 꿈에서 본 행운의 캐릭터였으나 신세카이 유원지(루나파크)에 들어온 뒤 오사카 상인들의 열렬한 사랑을 받아 완전히 오사카 토박이 수호신으로 귀화했습니다. “팔이 짧아 자기 발바닥을 못 긁으니 대신 발바닥을 간지럽혀 주면 기분이 좋아져 소원을 들어준다”는 전설 때문에 수백만 명이 문질러 나무 발바닥이 움푹 파였을 정도입니다.',
+    story: '1912년 “하늘에 닿는 높은 누각(通天閣)”이라는 이름으로 파리의 개선문 위에 에펠탑을 얹은 형태로 세워진 신세카이의 상징입니다. 초대 탑은 1943년 화재와 태평양전쟁 철재 공출로 해체되는 아픔을 겪었으나, 오사카 시민과 상인들의 모금으로 1956년 2대 탑(설계 나이토 타추)이 부활했습니다. 전망대에 앉은 황금 복신 ‘빌리켄(Billiken)’은 1908년 미국 화가 플로렌스 프레츠가 그린 캐릭터로 1912년 신세카이 유원지에 들어온 뒤 “발바닥을 간지럽히면 소원을 들어준다”는 이야기로 사랑받는 오사카 토박이 수호신이 되었습니다.',
     tip: '츠텐카쿠 남쪽의 좁은 아케이드인 ‘잔잔요코초(난요도리 상점가)’는 전후 샤미센 소리가 잔잔~ 울려 퍼지던 거리로, 유리창 너머로 노인들이 진지하게 일본 장기(쇼기)를 두는 기원과 믹스주스 발상지 다방(센나리야 커피)이 남아 있어 쇼와 시대 영화 세트장 같은 풍경을 만날 수 있습니다.',
     addressJa: '大阪府大阪市浪速区恵美須東1-18-6',
     addressKo: '오사카시 나니와구 에비스히가시 1-18-6',
@@ -3121,8 +2820,8 @@ export const places: Place[] = [
     image: '/images/places/tsutenkaku-billiken.jpg',
     fingerOrderItems: [
       { nameJa: '一般展望台 入場券 (ビリケンさん参拝)', nameKo: '일반 전망대 입장권 (황금 빌리켄 소원 빌기)' },
-      { nameJa: 'タワースライダー 体験チケット', nameKo: '60m 나선형 타워 슬라이더 탑승권' }
-    ]
+      { nameJa: 'タワースライダー 体験チケット', nameKo: '60m 나선형 타워 슬라이더 탑승권' },
+    ],
   },
   {
     id: 'hozenji-bunraku',
@@ -3140,13 +2839,13 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '공습 불바다에서 홀로 살아남은 초록 이끼 불상', type: 'notice', tooltip: '1945년 오사카 대공습 때 절이 전소되는 와중에 유일하게 남은 부동명왕 석상' },
       { label: '국자로 물을 끼얹으며 소원을 비는 특별한 의식', type: 'hack', tooltip: '불상 앞 우물에서 긴 국자로 물을 떠 부동명왕 어깨 위로 끼얹으며 건강과 번창 기원' },
-      { label: '유네스코 세계무형유산 3인 조종 인형극 ‘분라쿠’', type: 'hack', tooltip: '오사카에서 탄생해 300년 역사를 이어온 세계 최고 수준의 전통 인형극 감상' }
+      { label: '유네스코 세계무형유산 3인 조종 인형극 ‘분라쿠’', type: 'hack', tooltip: '오사카에서 탄생해 300년 역사를 이어온 세계 최고 수준의 전통 인형극 감상' },
     ],
     station: '난바역 14번 출구 도보 3분 (호젠지) / 닛폰바시역 7번 출구 도보 1분 (분라쿠 극장)',
     rating: 4.6,
     priceRange: '호젠지 참배 무료 (24시간) / 분라쿠 극장 전시실 무료·공연 관람 유료',
     signatureMenu: '미즈카케 후도손(물뿌리기 이끼 불상) 국자 헌수 & 유네스코 인류무형문화유산 오사카 인형극 분라쿠 관람',
-    story: '화려한 네온사인이 번쩍이는 도톤보리에서 좁은 돌바닥 골목으로 딱 열 걸음만 들어가면, 향 연기와 주황빛 초롱불이 일렁이는 1637년 창건 고찰 〈호젠지(法善寺)〉가 나타납니다. 이곳의 주인공은 바위가 아니라 머리부터 발끝까지 두툼한 초록빛 융단 이끼로 뒤덮인 불상 ‘미즈카케 후도손(물뿌리기 부동명왕)’입니다. 1945년 제2차 세계대전 공습으로 사찰 건물이 모두 불타 잿더미가 되었을 때 오직 이 불상 하나만 우뚝 살아남았고, 전쟁 직후 한 여인이 공양할 음식이 없어 “목마르실 테니 깨끗한 물이라도 한 모금 드십시오”라며 우물물을 끼얹고 소원을 빈 것이 시작되어, 80년간 수천만 명이 끼얹은 물줄기에 온몸이 신비로운 초록 이끼 갑옷으로 피어났습니다.',
+    story: '화려한 네온사인이 번쩍이는 도톤보리에서 좁은 돌바닥 골목으로 딱 열 걸음만 들어가면, 향 연기와 초롱불이 일렁이는 1637년 창건 고찰 〈호젠지(法善寺)〉가 나타납니다. 이곳의 명물 ‘미즈카케 후도손(물뿌리기 부동명왕)’은 에도~메이지 시대부터 참배객이 물을 끼얹으며 소원을 빌던 풍습이 이어져 온 불상입니다. 1945년 대공습으로 사찰이 전소된 불바다 속에서도 이 석불만 기적적으로 살아남았고, 전후에도 끊임없이 부어진 물줄기 덕분에 온몸이 두툼한 초록빛 이끼 갑옷으로 되살아났습니다.',
     tip: '호젠지 절 바로 인근 닛폰바시에는 1684년 오사카 도톤보리에서 탄생해 유네스코 인류무형문화유산으로 등재된 전통 인형극 ‘분라쿠(文楽)’의 본산 〈국립 분라쿠 극장〉이 있습니다. 인형 하나를 세 명의 장인이 호흡을 맞춰 조종해 사람보다 더 처절한 눈물 연기를 보여주며, 1층 무료 홍보 전시실만 둘러보아도 오사카 공연 예술의 깊이에 감탄하게 됩니다.',
     addressJa: '大阪府大阪市中央区難波1-2-16 (法善寺) / 中央区日本橋1-12-10 (国立文楽劇場)',
     addressKo: '오사카시 주오구 난바 1-2-16 (호젠지) / 닛폰바시 1-12-10 (국립 분라쿠 극장)',
@@ -3157,8 +2856,8 @@ export const places: Place[] = [
     image: '/images/places/hozenji-bunraku.jpg',
     fingerOrderItems: [
       { nameJa: '水掛不動尊 お参り用お線香 (1束)', nameKo: '이끼 부동명왕 참배용 향 1묶음' },
-      { nameJa: '国立文楽劇場 展示室見学 / 当日幕見席チケット', nameKo: '국립 분라쿠 극장 무료 전시실 / 당일 1막 관람권' }
-    ]
+      { nameJa: '国立文楽劇場 展示室見学 / 当日幕見席チケット', nameKo: '국립 분라쿠 극장 무료 전시실 / 당일 1막 관람권' },
+    ],
   },
   {
     id: 'cupnoodles-museum-ikeda',
@@ -3176,7 +2875,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '1958년 세계 최초 즉석라면 ‘치킨라멘’ 발상지', type: 'notice', tooltip: '안도 모모후쿠가 뒷마당 오두막에서 인류 최초의 인스턴트 라면을 발명한 바로 그 도시!' },
       { label: '박물관 입장료 무료 & 나만의 컵누들 만들기 ¥500', type: 'hack', tooltip: '직접 그림을 그린 컵에 4가지 스프와 12가지 토핑 중 원하는 조합을 골라 밀봉 포장' },
-      { label: '우메다역에서 한큐 다카라즈카선 급행 20분 직결', type: 'seat', tooltip: '미노오 폭포 산책 코스와 같은 한큐 노선이라 반나절 세트로 묶기 최고!' }
+      { label: '우메다역에서 한큐 다카라즈카선 급행 20분 직결', type: 'seat', tooltip: '미노오 폭포 산책 코스와 같은 한큐 노선이라 반나절 세트로 묶기 최고!' },
     ],
     station: '한큐 다카라즈카선 이케다역(池田駅) 마스미초 출구 도보 5분 (우메다에서 급행 20분)',
     rating: 4.5,
@@ -3193,11 +2892,9 @@ export const places: Place[] = [
     image: '/images/places/cupnoodles-museum-ikeda.jpg',
     fingerOrderItems: [
       { nameJa: 'マイカップヌードルファクトリー 参加 (1食 500円)', nameKo: '나만의 컵누들 만들기 체험 (1개 500엔)' },
-      { nameJa: 'ひよこちゃん ミュージアム限定グッズ', nameKo: '병아리(히요코짱) 박물관 한정 기념품' }
-    ]
+      { nameJa: 'ひよこちゃん ミュージアム限定グッズ', nameKo: '병아리(히요코짱) 박물관 한정 기념품' },
+    ],
   },
-
-  // 8. 오사카 로컬 라멘 · 스페셜티 커피 · 타치노미 · 4대 랜드마크 · 2대 시장 (100선 완성)
   {
     id: 'jinrui-minamenrui',
     nameKo: '인류미나멘류 (오사카 1위급 조개간장 라멘)',
@@ -3210,11 +2907,11 @@ export const places: Place[] = [
     area: 'other',
     areaLabel: '신오사카·니시나카지마',
     companions: ['youth', 'solo', 'adult'],
-    badges: ['名物', '元祖'],
+    badges: ['名物', '匠人'],
     survivalBadges: [
       { label: '두께 선택 가능한 전설의 극후 차슈', type: 'hack', tooltip: '기본 차슈도 2~3cm 두께로 젓가락으로 찢어질 만큼 부드러움' },
       { label: '조개 감칠맛 폭발 ‘macro’ 강추', type: 'hack', tooltip: '세 가지 메뉴(원점·micro·macro) 중 바지락·재첩 육수 ‘macro’가 1위' },
-      { label: '연중무휴 심야 영업 (새벽 3~4시까지)', type: 'wait', tooltip: '식사 시간대 피해서 오후·심야에 가면 대기 시간 대폭 단축' }
+      { label: '연중무휴 심야 영업 (새벽 3~4시까지)', type: 'wait', tooltip: '식사 시간대 피해서 오후·심야에 가면 대기 시간 대폭 단축' },
     ],
     station: '오사카메트로 미도스지선 니시나카지마미나미가타역 도보 2분 / 한큐 미나미가타역 도보 1분',
     rating: 4.7,
@@ -3226,17 +2923,17 @@ export const places: Place[] = [
     addressKo: '오사카시 요도가와구 니시나카지마 1-12-15',
     phone: '06-6309-9910',
     openHours: '월~목·일 10:00~익일 03:00 / 금 10:00~익일 04:00 / 토 09:00~익일 04:00 (연중무휴)',
-    googleQuery: '人類みな麺類 西中島',
+    googleQuery: '人類みな麺類 西中島 大阪',
     officialUrl: 'https://www.jinrui-minamenrui.com/',
     image: '/images/places/jinrui-minamenrui.jpg',
     fingerOrderItems: [
       { nameJa: 'らーめん macro (厚切りチャーシュー)', nameKo: '라멘 마크로 (조개 간장 + 두꺼운 차슈)' },
-      { nameJa: 'らーめん 原点', nameKo: '라멘 원점 (클래식 가쓰오 간장)' }
-    ]
+      { nameJa: 'らーめん 原点', nameKo: '라멘 원점 (클래식 가쓰오 간장)' },
+    ],
   },
   {
     id: 'moeyo-mensuke',
-    nameKo: '모에기 (오사카 후쿠시마 오리·조개 라멘 명가)',
+    nameKo: '모에요 멘스케 (오사카 후쿠시마 오리·조개 라멘 명가)',
     nameJa: '燃えよ麺助',
     nameKana: '모에요 멘스케',
     branchKo: '후쿠시마 본점',
@@ -3250,7 +2947,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '타베로그 라멘 백명점 단골', type: 'notice', tooltip: '우메다에서 JR 1정거장(후쿠시마)에 위치한 오사카 정상급 맑은 라멘' },
       { label: '기슈 오리 ‘키슈카모 소바’ 대표작', type: 'hack', tooltip: '저온 조리 오리고기와 황금 오리 육수, 유자 향이 어우러진 걸작' },
-      { label: '매주 월요일 휴무 · 일요일은 16시 마감', type: 'wait', tooltip: '오픈 20~30분 전 도착하면 첫 턴 입장 유리' }
+      { label: '매주 월요일 휴무 · 일요일은 16시 마감', type: 'wait', tooltip: '오픈 20~30분 전 도착하면 첫 턴 입장 유리' },
     ],
     station: 'JR 오사카환상선 후쿠시마역 / JR 도자이선 신후쿠시마역 도보 1분 (우메다에서 1정거장)',
     rating: 4.8,
@@ -3266,12 +2963,12 @@ export const places: Place[] = [
     image: '/images/places/moeyo-mensuke.jpg',
     fingerOrderItems: [
       { nameJa: '特製紀州鴨そば', nameKo: '특제 기슈 오리 소바 (대표 라멘)' },
-      { nameJa: '金色貝そば', nameKo: '황금 조개 소바 (맑은 조개 육수)' }
-    ]
+      { nameJa: '金色貝そば', nameKo: '황금 조개 소바 (맑은 조개 육수)' },
+    ],
   },
   {
     id: 'lilo-coffee',
-    nameKo: '리노 커피 로스터즈 (신사이바시 스페셜티 커피)',
+    nameKo: '리로 커피 로스터즈 (신사이바시 스페셜티 커피)',
     nameJa: 'LiLo Coffee Roasters',
     nameKana: '리로 코-히- 로-스타-즈',
     branchKo: '신사이바시·아메리카무라 본점',
@@ -3285,7 +2982,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '상시 15~20종 싱글오리진 원두 보유', type: 'hack', tooltip: '취향(산미·고소함·바디감)을 말하면 바리스타가 즉석 원두 추천' },
       { label: '밤 23시까지 심야 스페셜티 커피', type: 'notice', tooltip: '저녁 식사 후 술 대신 완벽한 핸드드립 한 잔으로 마무리 가능' },
-      { label: '원두 구매 시 감각적 캐릭터 카드 증정', type: 'hack', tooltip: '오사카 로컬 로스터리 기념품으로 커피 애호가에게 인기 만점' }
+      { label: '원두 구매 시 감각적 캐릭터 카드 증정', type: 'hack', tooltip: '오사카 로컬 로스터리 기념품으로 커피 애호가에게 인기 만점' },
     ],
     station: '오사카메트로 미도스지선 신사이바시역 7번 출구 도보 3분 (아메리카무라)',
     rating: 4.7,
@@ -3297,13 +2994,13 @@ export const places: Place[] = [
     addressKo: '오사카시 주오구 니시신사이바시 1-10-28 1F',
     phone: '06-6227-8666',
     openHours: '11:00~23:00 (연중무휴, 연말연시 제외)',
-    googleQuery: 'LiLo Coffee Roasters 心斎橋',
+    googleQuery: 'LiLo Coffee Roasters 心斎橋 大阪',
     officialUrl: 'https://coffee.liloinveve.com/',
     image: '/images/places/lilo-coffee.jpg',
     fingerOrderItems: [
       { nameJa: 'ハンドドリップコーヒー (おすすめ豆)', nameKo: '오늘의 추천 싱글오리진 핸드드립' },
-      { nameJa: 'カフェラテ (ホット / アイス)', nameKo: '카페라떼 (따뜻하게 / 아이스)' }
-    ]
+      { nameJa: 'カフェラテ (ホット / アイス)', nameKo: '카페라떼 (따뜻하게 / 아이스)' },
+    ],
   },
   {
     id: 'glitch-coffee-osaka',
@@ -3321,7 +3018,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '세계 최고급 게이샤·COE 희귀 원두 전문', type: 'hack', tooltip: '과일·꽃향기가 폭발하는 라이트 로스트 싱글오리진의 정점' },
       { label: '평일 오전 8시 오픈 · 모닝 커피 최적', type: 'notice', tooltip: '나카노시마 강변 산책과 묶기 좋은 여유로운 1층 로비 공간' },
-      { label: '원두 향을 맡아보고 고르는 테이스팅 바', type: 'hack', tooltip: '2~3종을 비교 시음하는 커피 플라이트(시음 세트) 강력 추천' }
+      { label: '원두 향을 맡아보고 고르는 테이스팅 바', type: 'hack', tooltip: '2~3종을 비교 시음하는 커피 플라이트(시음 세트) 강력 추천' },
     ],
     station: '오사카메트로 요츠바시선 히고바시역 4번 출구 / 게이한 와타나베바시역 직결',
     rating: 4.8,
@@ -3338,8 +3035,8 @@ export const places: Place[] = [
     image: '/images/places/glitch-coffee-osaka.jpg',
     fingerOrderItems: [
       { nameJa: 'ハンドドリップ (フルーティー系おすすめ)', nameKo: '과일향 중심 추천 싱글오리진 핸드드립' },
-      { nameJa: '飲み比べセット (2種 / 3種)', nameKo: '원두 비교 시음 플라이트 (2종/3종)' }
-    ]
+      { nameJa: '飲み比べセット (2種 / 3種)', nameKo: '원두 비교 시음 플라이트 (2종/3종)' },
+    ],
   },
   {
     id: 'tachinomi-shomin',
@@ -3356,8 +3053,8 @@ export const places: Place[] = [
     badges: ['名物'],
     survivalBadges: [
       { label: '생맥주·사시미·안주 200~500엔대 초가성비', type: 'hack', tooltip: '1,000~1,500엔이면 술과 제철 회·튀김을 배불리 즐기는 ‘센베로’ 성지' },
-      { label: '현금 결제 전용 · 전석 금연 · 예약 불가', type: 'notice', tooltip: '카드 불가하므로 1,000엔권 현금을 준비해 1~2인이 가볍게 들르기 최적'},
-      { label: '낮 11시부터 오픈 (우메다 제1~4빌딩 밀집)', type: 'seat', tooltip: '난바에는 지점이 없으며 우메다 오사카역앞 빌딩 지하가 가장 편리' }
+      { label: '현금 결제 전용 · 전석 금연 · 예약 불가', type: 'notice', tooltip: '카드 불가하므로 1,000엔권 현금을 준비해 1~2인이 가볍게 들르기 최적' },
+      { label: '낮 11시부터 오픈 (우메다 제1~4빌딩 밀집)', type: 'seat', tooltip: '난바에는 지점이 없으며 우메다 오사카역앞 빌딩 지하가 가장 편리' },
     ],
     station: 'JR 오사카역·우메다역 도보 5분 (오사카역앞 제2빌딩 B2F 등 제1~4빌딩 각 지점)',
     rating: 4.6,
@@ -3374,8 +3071,8 @@ export const places: Place[] = [
     image: '/images/places/tachinomi-shomin.jpg',
     fingerOrderItems: [
       { nameJa: '生ビール と お造り盛り合わせ', nameKo: '생맥주 + 제철 모둠 사시미' },
-      { nameJa: 'まぐろ造り と ハイボール', nameKo: '참치 회 + 하이볼' }
-    ]
+      { nameJa: 'まぐろ造り と ハイボール', nameKo: '참치 회 + 하이볼' },
+    ],
   },
   {
     id: 'osaka-castle',
@@ -3393,7 +3090,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '천수각 + 도요토미 이시가키관 통합 관람', type: 'notice', tooltip: '1931년 재건된 천수각 8층 전망대와 지하 유적 전시관 통합 입장' },
       { label: '공원 산책·해자 야경은 24시간 무료', type: 'hack', tooltip: '천수각 내부에 들어가지 않아도 거대한 돌담과 해자 산책만으로 압도적' },
-      { label: '연말연시 12/28~1/1 천수각 휴관 주의', type: 'wait', tooltip: '연말 방문 시 천수각 내부 관람은 12/27 이전 또는 1/2 이후로 배치' }
+      { label: '연말연시 12/28~1/1 천수각 휴관 주의', type: 'wait', tooltip: '연말 방문 시 천수각 내부 관람은 12/27 이전 또는 1/2 이후로 배치' },
     ],
     station: '오사카메트로 다니마치4초메역 1-B/9번 출구 도보 15분 / JR 오사카조코엔역 도보 15분',
     rating: 4.5,
@@ -3409,8 +3106,8 @@ export const places: Place[] = [
     officialUrl: 'https://www.osakacastle.net/',
     image: '/images/places/osaka-castle.jpg',
     fingerOrderItems: [
-      { nameJa: '大阪城天守閣 入館券 (大人)', nameKo: '오사카성 천수각 입장권 (성인)' }
-    ]
+      { nameJa: '大阪城天守閣 入館券 (大人)', nameKo: '오사카성 천수각 입장권 (성인)' },
+    ],
   },
   {
     id: 'abeno-harukas',
@@ -3428,7 +3125,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '높이 300m 서일본 최고층 (일본 2위 빌딩)', type: 'notice', tooltip: '바닥부터 천장까지 통유리 360도 회랑에서 오사카 평야와 간사이만 조망' },
       { label: '연중무휴 밤 22시까지 야경 관람', type: 'hack', tooltip: '일몰 30분 전에 입장하면 노을·매직아워·야경을 한 번에 감상' },
-      { label: '58층 야외 천공 정원 카페 보유', type: 'seat', tooltip: '시원한 바람을 맞으며 맥주·디저트를 즐기는 휴식 공간' }
+      { label: '58층 야외 천공 정원 카페 보유', type: 'seat', tooltip: '시원한 바람을 맞으며 맥주·디저트를 즐기는 휴식 공간' },
     ],
     station: '오사카메트로 미도스지선·다니마치선 텐노지역 / JR 텐노지역 / 긴테쓰 오사카아베노바시역 직결',
     rating: 4.6,
@@ -3440,12 +3137,12 @@ export const places: Place[] = [
     addressKo: '오사카시 아베노구 아베노스지 1-1-43',
     phone: '06-6621-0300',
     openHours: '09:00~22:00 (최종 입장 21:30, 연중무휴)',
-    googleQuery: 'あべのハルカス300 展望台',
+    googleQuery: 'あべのハルカス300 展望台 大阪',
     officialUrl: 'https://www.abenoharukas-300.jp/observatory/',
     image: '/images/places/abeno-harukas.jpg',
     fingerOrderItems: [
-      { nameJa: 'ハルカス300 当日入場券 (大人)', nameKo: '하루카스 300 전망대 당일 입장권 (성인)' }
-    ]
+      { nameJa: 'ハルカス300 当日入場券 (大人)', nameKo: '하루카스 300 전망대 당일 입장권 (성인)' },
+    ],
   },
   {
     id: 'kaiyukan',
@@ -3463,7 +3160,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '수량 5,400톤 태평양 대수조 & 고래상어', type: 'notice', tooltip: '8층에서 4층까지 나선형 슬로프를 내려오며 태평양 생태계를 입체 관람' },
       { label: '일별 변동 요금제 · 온라인 사전 예매 권장', type: 'wait', tooltip: '주말·성수기 현장 매표 대기 줄이 길어 공식 웹 시간 지정권 예매 유리' },
-      { label: '소라니와 온천(벤텐초)과 1정거장 코스', type: 'hack', tooltip: '주오선으로 1정거장 거리라 낮 수족관 → 저녁 온천 가족 코스로 최적' }
+      { label: '소라니와 온천(벤텐초)과 1정거장 코스', type: 'hack', tooltip: '주오선으로 1정거장 거리라 낮 수족관 → 저녁 온천 가족 코스로 최적' },
     ],
     station: '오사카메트로 주오선 오사카코역 1번 출구 도보 5분',
     rating: 4.7,
@@ -3479,8 +3176,8 @@ export const places: Place[] = [
     officialUrl: 'https://www.kaiyukan.com/',
     image: '/images/places/kaiyukan.jpg',
     fingerOrderItems: [
-      { nameJa: '海遊館 入館券 (大人)', nameKo: '가이유칸 입장권 (성인)' }
-    ]
+      { nameJa: '海遊館 入館券 (大人)', nameKo: '가이유칸 입장권 (성인)' },
+    ],
   },
   {
     id: 'umeda-sky-building',
@@ -3498,7 +3195,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '유리벽 없는 지상 173m 오픈에어 옥상 회랑', type: 'hack', tooltip: '시원한 밤바람을 직접 맞으며 360도 파노라마 야경과 요도가와 강 조망' },
       { label: '공중을 가로지르는 투명 시스루 에스컬레이터', type: 'notice', tooltip: '35층에서 39층까지 두 빌딩 사이 허공을 건너는 미래형 건축 체험' },
-      { label: '지하 1층 ‘타키미코지’ 쇼와 레트로 식당가', type: 'seat', tooltip: '전망대 관람 전후 1920년대 오사카 골목을 재현한 지하 식당가에서 식사 가능' }
+      { label: '지하 1층 ‘타키미코지’ 쇼와 레트로 식당가', type: 'seat', tooltip: '전망대 관람 전후 1920년대 오사카 골목을 재현한 지하 식당가에서 식사 가능' },
     ],
     station: 'JR 오사카역 중앙북출구 / 오사카메트로 우메다역 도보 9분',
     rating: 4.5,
@@ -3514,8 +3211,8 @@ export const places: Place[] = [
     officialUrl: 'https://www.skybldg.co.jp/',
     image: '/images/places/umeda-sky-building.jpg',
     fingerOrderItems: [
-      { nameJa: '空中庭園展望台 入場券 (大人)', nameKo: '공중정원 전망대 입장권 (성인)' }
-    ]
+      { nameJa: '空中庭園展望台 入場券 (大人)', nameKo: '공중정원 전망대 입장권 (성인)' },
+    ],
   },
   {
     id: 'kizu-market',
@@ -3533,14 +3230,14 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '관광객보다 현지 셰프가 찾는 진짜 도매시장', type: 'hack', tooltip: '구로몬 시장보다 합리적 가격의 신선한 해산물·제철 과일·건어물' },
       { label: '새벽 6시~오전 11시 방문 필수 (오후 마감)', type: 'wait', tooltip: '도매시장 특성상 오전 10~11시면 대부분 점포가 정리하므로 아침 코스로 배치' },
-      { label: '시장 내 천연온천 ‘타이헤이노유’ 병설', type: 'seat', tooltip: '새벽 카이센동 아침 식사 후 바로 옆 대형 대중목욕탕에서 힐링 가능' }
+      { label: '시장 내 천연온천 ‘타이헤이노유’ 병설', type: 'seat', tooltip: '새벽 카이센동 아침 식사 후 바로 옆 대형 대중목욕탕에서 힐링 가능' },
     ],
     station: '오사카메트로 미도스지선·요츠바시선 다이코쿠초역 1번 출구 도보 3분 (난바에서 1정거장)',
     rating: 4.5,
     priceRange: '¥1,200 ~ ¥3,500 (카이센동·장어덮밥·과일)',
     signatureMenu: '새벽 갓 뜬 카이센동(마루요시·키즈 우오이치), 장어덮밥(카와카미 쇼텐), 다시마키 계란말이',
-    story: '1710년 에도 막부의 공인을 받아 시작된 300년 역사의 오사카 최대 민간 수산·청과 도매시장입니다. 난바에서 지하철 딱 1정거장 거리이면서도 현지 요리사와 상인들이 새벽 경매 물건을 사 가는 살아 숨 쉬는 천하의 부엌 현장을 만날 수 있습니다.',
-    tip: '수요일·일요일·공휴일은 시장 휴무일인 경우가 많으니 평일·토요일 아침 6시 30분~9시 사이에 방문하세요. 인기 카이센동 집은 오전 8시 전에 가면 대기 없이 신선한 성게알·참치 덮밥을 맛볼 수 있습니다.',
+    story: '1710년대 자연 발생해 1810년 에도 막부의 공식 인가를 받아 이어져 온 오사카 최대 민간 수산·청과 도매시장입니다. 난바에서 지하철 딱 1정거장 거리이면서도 현지 요리사와 상인들이 새벽 경매 물건을 사 가는 살아 숨 쉬는 천하의 부엌 현장을 만날 수 있습니다.',
+    tip: '수요일·일요일·공휴일은 시장 휴무일인 경우가 많으며, 최근 인기 카이센동 집(키즈 우오이치 등)은 오전 6시 전후부터 대기 줄이 형성되므로 오픈런 또는 이른 아침 방문을 권장합니다.',
     addressJa: '大阪府大阪市浪速区敷津東2-2-8',
     addressKo: '오사카시 나니와구 시키츠히가시 2-2-8',
     phone: '06-6631-1131',
@@ -3550,8 +3247,8 @@ export const places: Place[] = [
     image: '/images/city/market-kizu.jpg',
     fingerOrderItems: [
       { nameJa: '海鮮丼 (おすすめ)', nameKo: '오늘의 추천 카이센동 (해산물 덮밥)' },
-      { nameJa: 'うなぎ丼', nameKo: '시장 갓 구운 장어덮밥' }
-    ]
+      { nameJa: 'うなぎ丼', nameKo: '시장 갓 구운 장어덮밥' },
+    ],
   },
   {
     id: 'tenjinbashisuji-street',
@@ -3569,7 +3266,7 @@ export const places: Place[] = [
     survivalBadges: [
       { label: '총 길이 2.6km · 600여 점포 일본 최장 아케이드', type: 'notice', tooltip: '비 오는 날에도 우산 없이 오사카 서민의 일상과 먹거리를 탐험' },
       { label: '나카무라야 고로케·초밥·로컬 킷사텐 천국', type: 'hack', tooltip: '난바보다 훨씬 저렴한 현지인 물가로 먹거리 투어 가능' },
-      { label: '오사카 텐만구·타코타케·텐마 키리코와 도보 연계', type: 'seat', tooltip: '미나미모리마치역(2~3초메)에서 시작해 북쪽 텐마(4~5초메)로 걷는 코스 추천' }
+      { label: '오사카 텐만구·타코타케·텐마 키리코와 도보 연계', type: 'seat', tooltip: '미나미모리마치역(2~3초메)에서 시작해 북쪽 텐마(4~5초메)로 걷는 코스 추천' },
     ],
     station: '오사카메트로 사카이스지선·다니마치선 미나미모리마치역 / 오기마치역 / 텐진바시스지로쿠초메역 직결',
     rating: 4.6,
@@ -3585,7 +3282,294 @@ export const places: Place[] = [
     officialUrl: 'https://www.tenjin123.com/',
     image: '/images/city/market-tenjinbashi.jpg',
     fingerOrderItems: [
-      { nameJa: 'コロッケ 1つください (中村屋)', nameKo: '나카무라야 고로케 1개 주세요' }
-    ]
-  }
+      { nameJa: 'コロッケ 1つください (中村屋)', nameKo: '나카무라야 고로케 1개 주세요' },
+    ],
+  },
+  {
+    id: 'columbia-8',
+    nameKo: '콜롬비아 8 (오사카 스파이스 카레의 상징)',
+    nameJa: 'コロンビア8 北浜本店',
+    nameKana: '코론비아 에이토 키타하마 혼텐',
+    branchKo: '기타하마 본점',
+    branchJa: '北浜本店',
+    category: 'curry',
+    categoryLabel: '카레·경양식',
+    area: 'other',
+    areaLabel: '기타하마·주오',
+    companions: ['youth', 'solo', 'adult'],
+    badges: ['名物', '匠人'],
+    survivalBadges: [
+      { label: '오사카 스파이스 카레 개척자', type: 'notice', tooltip: '2008년 창업, 오른손엔 숟가락·왼손엔 꽈리고추 스타일을 정립한 대표 명가' },
+      { label: '자몽주스 기본 포함 (식전·식중 페어링)', type: 'hack', tooltip: '모든 카레에 자몽주스가 제공되어 꽈리고추의 쓴맛·향신료와 절묘하게 어우러짐' },
+      { label: '평일·둘째/넷째 토요일 런치 한정', type: 'wait', tooltip: '11:00~15:00 영업(재료 소진 시 조기 마감), 일·월·공휴일 및 지정 외 토요일 휴무' },
+    ],
+    station: '오사카메트로 사카이스지선·게이한 본선 기타하마역 도보 3분',
+    rating: 4.7,
+    priceRange: '¥1,100 ~ ¥1,300 (음료 포함)',
+    signatureMenu: '키마 카레 (キーマカレー, 꽈리고추·캐슈넛·자몽주스 세트), 하나비(매운 키마), 믹스 카레',
+    story: '일본 전국으로 번진 ‘오사카 스파이스 카레’ 붐의 선구자이자 상징 같은 가게입니다. 약재 도매상 거리였던 기타하마 도쇼마치의 2층 작은 공간에서 30여 종의 홀 스파이스를 배합한 맑고 향긋한 키마 카레를 선보이며, 첫 방문객에게는 기본 키마 카레를 먼저 권하는 독자 철학으로 유명합니다.',
+    tip: '가게의 공식 먹는 법인 “오른손에 스푼, 왼손에 꽈리고추(시시토)”를 꼭 따라 해보세요. 꽈리고추를 한 입 베어 문 뒤 카레를 먹고 자몽주스를 곁들이면 입안에서 향신료의 층위가 폭발합니다.',
+    addressJa: '大阪府大阪市中央区道修町1-3-3 エビス道修町ビル 2F',
+    addressKo: '오사카시 주오구 도쇼마치 1-3-3 에비스 도쇼마치 빌딩 2F',
+    phone: '06-6203-7788',
+    openHours: '화~금 11:00~15:00 / 둘째·넷째 토 11:00~15:00 (일·월·공휴일 및 그 외 토요일 휴무, 재료 소진 시 마감)',
+    googleQuery: 'コロンビア8 北浜本店 大阪',
+    officialUrl: 'http://columbia8.info/',
+    image: '/images/places/columbia-8.jpg',
+    fingerOrderItems: [
+      { nameJa: 'キーマカレー (スタンダード)', nameKo: '키마 카레 (첫 방문 추천 기본 메뉴)' },
+      { nameJa: 'ミックスカレー', nameKo: '믹스 카레 (키마+야채 조합)' },
+    ],
+  },
+  {
+    id: 'kyu-yamutei',
+    nameKo: '구 야무테이 가라호리점 (100년 고택 스파이스 카레)',
+    nameJa: '旧ヤム邸 空堀店',
+    nameKana: '큐- 야무테이 카라호리텐',
+    branchKo: '가라호리 본점',
+    branchJa: '空堀店',
+    category: 'curry',
+    categoryLabel: '카레·경양식',
+    area: 'other',
+    areaLabel: '가라호리·다니마치',
+    companions: ['youth', 'solo', 'adult', 'family'],
+    badges: ['名物', '匠人'],
+    survivalBadges: [
+      { label: '다이쇼 시대 고택 개조 공간', type: 'seat', tooltip: '가라호리 상점가 안쪽 100년 목조 가옥의 레트로한 분위기' },
+      { label: '매일 바뀌는 2종·3종 아이가케(반반) 카레', type: 'hack', tooltip: '약선 스파이스와 일본 다시(육수)를 결합한 오사카식 창작 키마 카레' },
+      { label: '월·화 정기휴무 · 루 소진 시 마감', type: 'wait', tooltip: '점심 오픈 직전 방문 권장 (우메다 루쿠아 지하 ‘구 야무 철도’ 분점도 운영)' },
+    ],
+    station: '오사카메트로 다니마치선·나가호리츠루미료쿠치선 다니마치6초메역 도보 3분 (가라호리 상점가 내)',
+    rating: 4.7,
+    priceRange: '¥1,100 ~ ¥1,800',
+    signatureMenu: '오늘의 스파이스 카레 2종/3종 아이가케(あいがけ · 현미밥/터메릭라이스 선택)',
+    story: '전쟁의 화마를 피해 100년 전 목조 주택이 남아 있는 가라호리 상점가에서 오사카 스파이스 카레의 저변을 넓힌 대표 명가입니다. 일본 전통 다시 육수와 계절 채소, 다채로운 향신료를 매일 새롭게 배합해 ‘오사카식 다시×스파이스 카레’의 정수를 보여줍니다.',
+    tip: '3가지 일일 카레 중 2~3종을 한 접시에 담는 ‘아이가케(あいがけ)’를 주문해 각기 다른 향신료와 피클을 섞어 먹는 재미가 일품입니다. 일정상 가라호리 방문이 어렵다면 우메다 루쿠아 1100 지하 2층의 〈구 야무 철도〉 분점을 활용하세요.',
+    addressJa: '大阪府大阪市中央区谷町6-4-23',
+    addressKo: '오사카시 주오구 다니마치 6-4-23 (가라호리 상점가 내)',
+    phone: '06-6762-8619',
+    openHours: '수~토 11:30~14:30(L.O.14:00) / 18:00~21:30(L.O.21:00), 일 11:20~14:30 / 18:00~21:00 (월·화 휴무)',
+    googleQuery: '旧ヤム邸 空堀店 大阪',
+    image: '/images/places/kyu-yamutei.jpg',
+    fingerOrderItems: [
+      { nameJa: '本日のカレー あいがけ (2種盛り)', nameKo: '오늘의 스파이스 카레 2종 아이가케' },
+      { nameJa: '本日のカレー 全がけ (3種盛り)', nameKo: '오늘의 스파이스 카레 3종 모둠' },
+    ],
+  },
+  {
+    id: 'naniwa-kappo-kigawa',
+    nameKo: '나니와 갓포 기가와 (오사카 발상 정통 갓포의 원형)',
+    nameJa: '浪速割烹 㐂川',
+    nameKana: '나니와 갓포 키가와',
+    branchKo: '호젠지 요코초 본점',
+    branchJa: '法善寺横丁 本店',
+    category: 'noodle',
+    categoryLabel: '라멘·우동·초밥',
+    area: 'namba',
+    areaLabel: '난바·도톤보리',
+    companions: ['adult', 'family'],
+    badges: ['老舗', '匠人', '名物'],
+    survivalBadges: [
+      { label: '오사카 발상 ‘나니와 갓포’ 대표 명문', type: 'notice', tooltip: '1965년 창업, 카운터 너머 장인과 대화하며 즐기는 오사카 갓포의 정통 계보' },
+      { label: '사전 예약 필수 (카운터·개별실)', type: 'wait', tooltip: '호젠지 요코초 돌바닥 골목의 격식 있는 미식 공간' },
+      { label: '점심 코스 합리적 체험 가능', type: 'hack', tooltip: '디너(¥19,800~)보다 부담 적은 런치 ‘유키 코스(¥13,200~)’ 운영' },
+    ],
+    station: '오사카메트로 미도스지선 난바역·닛폰바시역 도보 3~5분 (호젠지 요코초 내)',
+    rating: 4.8,
+    priceRange: '런치 ¥13,200~ / 디너 ¥19,800 ~ ¥33,000 (서비스료 별도)',
+    signatureMenu: '나니와 슌젠 코스(유키·츠키·하나), 제철 오사카만 사시미·다시 조림, 오마카세 삼채',
+    story: '요리사가 카운터 건너편에서 손님과 눈을 맞추며 제철 식재료를 즉석에서 조리해 내는 ‘갓포(割烹)’ 문화는 격식 위주의 교토 가이세키와 대비되는 오사카 고유의 미식 유산입니다. 1965년 호젠지 요코초에 문을 연 〈기가와〉는 ‘나니와 갓포’를 하나의 장르로 확립하고 수많은 명장을 배출한 오사카 일식의 본산입니다.',
+    tip: '호젠지 요코초의 젖은 돌바닥을 걸어 들어가 1층 히노키 카운터에 앉으면 셰프의 칼질과 다시마 육수의 향을 오감으로 만끽할 수 있습니다. 점심은 화·금·토·일 중심으로 운영하므로 방문 전 예약이 필수입니다.',
+    addressJa: '大阪府大阪市中央区道頓堀1-7-7',
+    addressKo: '오사카시 주오구 도톤보리 1-7-7 (호젠지 요코초)',
+    phone: '06-6211-3030',
+    openHours: '런치 12:00~14:00(최종입장 12:30, 화·금·토·일 중심) / 디너 17:00~21:30(최종입장 20:00) · 월요일·부정기 휴무',
+    googleQuery: '浪速割烹 㐂川 法善寺 大阪',
+    officialUrl: 'https://site.locaop.jp/naniwa-kappo-kigawa',
+    image: '/images/places/naniwa-kappo-kigawa.jpg',
+    taxiNote: '法善寺横丁は歩行者専用のため、御堂筋の道頓堀橋付近で降ろしていただけますか。',
+    fingerOrderItems: [
+      { nameJa: '浪速旬膳 コース (予約済み)', nameKo: '예약한 나니와 슌젠 코스 부탁드립니다' },
+      { nameJa: 'おすすめの日本酒をグラスでお願いします', nameKo: '요리에 어울리는 추천 사케 한 잔 부탁드립니다' },
+    ],
+  },
+  {
+    id: 'taian-osaka',
+    nameKo: '타이안 (오사카 미슐랭 3스타 일본요리)',
+    nameJa: '太庵',
+    nameKana: '타이안',
+    branchKo: '시마노우치 본점',
+    branchJa: '島之内 本店',
+    category: 'noodle',
+    categoryLabel: '라멘·우동·초밥',
+    area: 'shinsaibashi',
+    areaLabel: '신사이바시·나가호리바시',
+    companions: ['adult'],
+    badges: ['匠人', '名物'],
+    survivalBadges: [
+      { label: '미슐랭 가이드 3스타 지속 선정', type: 'notice', tooltip: '오사카를 대표하는 최정상급 일본요리·갓포 명점' },
+      { label: '완전 예약제 (OMAKASE·전화)', type: 'wait', tooltip: '방문 수개월 전 사전 예약 필수 · 노쇼 및 강한 향수 엄금' },
+      { label: '숯불 구이(야키모노)와 다시의 극치', type: 'hack', tooltip: '간사이 제철 해산물과 육류를 숯불과 섬세한 육수로 승화' },
+    ],
+    station: '오사카메트로 사카이스지선·나가호리츠루미료쿠치선 나가호리바시역 6번 출구 도보 2분 / 신사이바시역 도보 8분',
+    rating: 4.9,
+    priceRange: '디너 오마카세 ¥20,000 ~ ¥30,000대 (음료·서비스료 별도)',
+    signatureMenu: '계절 오마카세 코스 (이치반다시 완모노, 제철 생선·오리·와규 숯불구이, 솥밥)',
+    story: '오사카 미슐랭 가이드에서 수년 연속 최고 등급인 3스타를 지켜온 나니와 일본요리의 정점입니다. 교토의 정형화된 형식에 얽매이지 않고, 프랑스산 오리나 스페인산 이베리코 같은 세계 식재료까지 오사카식 다시와 숯불 기법으로 자유롭게 녹여내는 다카하타 히토시 셰프의 미학이 빛납니다.',
+    tip: '저녁 단일 영업·완전 예약제로 운영됩니다. 요리 향을 해치는 강한 향수는 피하고, 예약 시간에 늦지 않게 도착하는 것이 기본 매너입니다.',
+    addressJa: '大阪府大阪市中央区島之内1-21-2 山本松ビル 1F',
+    addressKo: '오사카시 주오구 시마노우치 1-21-2 야마모토마츠 빌딩 1F',
+    phone: '06-6120-0790',
+    openHours: '18:00~22:00 (예약제 · 월요일 및 월 2~3회 부정기 휴무)',
+    googleQuery: '太庵 大阪 島之内',
+    officialUrl: 'https://osaka-taian.com/',
+    image: '/images/places/taian-osaka.jpg',
+    fingerOrderItems: [
+      { nameJa: '予約している者です。おまかせコースをお願いします。', nameKo: '예약했습니다. 오마카세 코스 부탁드립니다.' },
+      { nameJa: '料理に合う日本酒をおすすめしてください。', nameKo: '요리에 어울리는 사케를 추천해 주세요.' },
+    ],
+  },
+  {
+    id: 'harukoma-sushi',
+    nameKo: '하루코마 본점 (덴진바시 서민 카운터 스시 명가)',
+    nameJa: '春駒 本店',
+    nameKana: '하루코마 혼텐',
+    branchKo: '덴진바시 5초메 본점 / 지점',
+    branchJa: '天神橋 本店',
+    category: 'noodle',
+    categoryLabel: '라멘·우동·초밥',
+    area: 'other',
+    areaLabel: '텐마·덴진바시',
+    companions: ['solo', 'youth', 'adult', 'family'],
+    badges: ['名物', '老舗'],
+    survivalBadges: [
+      { label: '오사카 텐마 가성비 카운터 스시 1위급', type: 'hack', tooltip: '두툼한 네타(생선)를 1접시 2피스 ¥150~¥500대의 놀라운 가격에 제공' },
+      { label: '종이 주문표에 수량 적어 제출', type: 'notice', tooltip: '일본어를 못해도 메뉴판 보고 종이에 숫자를 적어 건네는 직관적 방식' },
+      { label: '현금 위주 · 재료 소진 시 조기 마감', type: 'cash', tooltip: '본점 대기가 길면 도보 1분 거리의 지점(支店)으로 이동하면 빠름' },
+    ],
+    station: 'JR 오사카환상선 텐마역 도보 3분 / 오사카메트로 사카이스지선 덴진바시스지6초메역 도보 4분',
+    rating: 4.6,
+    priceRange: '¥2,000 ~ ¥4,000',
+    signatureMenu: '우나기(장어), 츄토로(참치 중뱃살), 하마치(방어), 죠우나기·아카다시(된장국)',
+    story: '일본 최장 2.6km 덴진바시스지 상점가와 텐마 먹자골목의 활기를 상징하는 서민 카운터 스시의 대명사입니다. 격식 대신 “신선하고 두툼한 초밥을 배불리, 싸게”라는 오사카 상인 정신 그대로 장인이 카운터 앞에서 쉴 새 없이 초밥을 쥐어냅니다.',
+    tip: '본점 앞 줄이 너무 길다면 골목 50m 거리의 〈하루코마 지점(支店)〉을 바로 확인해 보세요. 두툼하게 구워 달콤한 타레를 바른 ‘우나기(장어)’와 쫄깃한 ‘하마치(방어)’, 진한 ‘아카다시(조개 된장국)’ 조합이 현지인 정석입니다.',
+    addressJa: '大阪府大阪市北区天神橋5-5-2',
+    addressKo: '오사카시 기타구 덴진바시 5-5-2',
+    phone: '06-6351-4319',
+    openHours: '11:00~21:30 (화요일 정기휴무 · 재료 소진 시 조기 마감)',
+    googleQuery: '春駒 本店 天神橋 大阪',
+    image: '/images/places/harukoma-sushi.jpg',
+    fingerOrderItems: [
+      { nameJa: 'うなぎ・中トロ・ハマチ (各1皿)', nameKo: '장어 · 참치 중뱃살 · 방어 (각 1접시)' },
+      { nameJa: 'あさり赤だし (味噌汁)', nameKo: '바지락 아카다시 된장국' },
+    ],
+  },
+  {
+    id: 'yakitori-ichimatsu',
+    nameKo: '야키토리 이치마츠 (기타신치 미슐랭 1스타 야키토리)',
+    nameJa: '焼鳥 市松',
+    nameKana: '야키토리 이치마츠',
+    branchKo: '기타신치·도지마 본점',
+    branchJa: '北新地・堂島',
+    category: 'bento',
+    categoryLabel: '코나몬·오뎅·술집',
+    area: 'umeda',
+    areaLabel: '우메다·기타신치',
+    companions: ['adult'],
+    badges: ['匠人', '名物'],
+    survivalBadges: [
+      { label: '미슐랭 1스타 오사카 대표 야키토리', type: 'notice', tooltip: '히나이 지도리(토종닭)를 비장탄으로 부위별 완벽히 구워내는 파인 야키토리' },
+      { label: '완전 예약제 · 2~3부제 운영', type: 'wait', tooltip: '1부 16:00 / 2부 18:30 (토요일 3부 21:00) · 일·월 휴무' },
+      { label: '야키토리 + 와인·사케 페어링 성지', type: 'hack', tooltip: '닭고기 요리를 가이세키 코스처럼 풀어내는 독보적 구성' },
+    ],
+    station: 'JR 도자이선 기타신치역 도보 3~4분 / 오사카메트로 요츠바시선 니시우메다역 도보 5분',
+    rating: 4.8,
+    priceRange: '오마카세 코스 ¥20,000~ (세금·봉사료 포함 기준 변동)',
+    signatureMenu: '히나이 지도리 비장탄 야키토리 오마카세 코스 (닭가슴살·껍질·츠쿠네·계절 일품요리·라멘/오야코동)',
+    story: '오사카의 야키토리 수준을 세계적 파인다이닝 반열로 끌어올린 미슐랭 1스타 명점입니다. 아키타현 히나이 토종닭을 부위별 수분과 지방에 맞춰 기슈 비장탄 위에서 정밀하게 구워내며, 닭 육수 일품요리와 창작 전채가 어우러진 코스로 미식가들의 예약 경쟁이 치열합니다.',
+    tip: '완전 교체제 코스이므로 예약 시간 10분 전 도착을 권장합니다. 노쇼(무단 취소)는 일본 예약 문화에서 절대 금기이며, 예약 시 알레르기나 못 먹는 부위를 미리 알리면 세심하게 반영해 줍니다.',
+    addressJa: '大阪府大阪市北区堂島1-5-1 エスパス北新地23 1F',
+    addressKo: '오사카시 기타구 도지마 1-5-1 에스파스 기타신치 23 1F',
+    phone: '06-6346-0112',
+    openHours: '화~금 16:00~18:00 / 18:30~20:30, 토 3부 21:00~23:00 추가 (일·월 휴무 · 완전 예약제)',
+    googleQuery: '焼鳥 市松 北新地 大阪',
+    officialUrl: 'https://yakitori-ichimatsu.jp/',
+    image: '/images/places/yakitori-ichimatsu.jpg',
+    fingerOrderItems: [
+      { nameJa: '予約しています。おまかせコースをお願いします。', nameKo: '예약했습니다. 오마카세 코스 부탁드립니다.' },
+      { nameJa: '焼鳥に合うお酒（ワイン・日本酒）をお願いします。', nameKo: '야키토리에 어울리는 와인이나 사케 추천 부탁드립니다.' },
+    ],
+  },
+  {
+    id: 'yakiniku-sora',
+    nameKo: '야키니쿠 호르몬 소라 (츠루하시 호르몬 야키니쿠 성지)',
+    nameJa: '焼肉ホルモン 空 鶴橋本店',
+    nameKana: '야키니쿠 호루몬 소라 츠루하시 혼텐',
+    branchKo: '츠루하시 총본점',
+    branchJa: '鶴橋本店',
+    category: 'beef',
+    categoryLabel: '와규·고기',
+    area: 'other',
+    areaLabel: '츠루하시',
+    companions: ['youth', 'adult', 'solo', 'family'],
+    badges: ['名物', '老舗'],
+    survivalBadges: [
+      { label: '하프 사이즈 소접시 (¥400~¥800대)', type: 'hack', tooltip: '일반 1인분의 절반 가격·분량으로 20~30종 호르몬을 다양하게 맛봄' },
+      { label: '츠루하시역 도보 1분 · 연기 자욱한 로컬 성지', type: 'notice', tooltip: '냄새가 배도 괜찮은 편한 복장 추천 (외투용 비닐봉지 제공)' },
+      { label: '오픈런 또는 평일 낮 방문 유리', type: 'wait', tooltip: '저녁 피크타임 대기 길며 혼잡 시 90분 시간제 · 화요일 휴무' },
+    ],
+    station: 'JR 오사카환상선·긴테츠선·오사카메트로 센니치마에선 츠루하시역 도보 1~2분',
+    rating: 4.6,
+    priceRange: '¥3,000 ~ ¥5,000 (접시당 ¥400~¥800대)',
+    signatureMenu: '호르몬 5종 모둠(¥2,200 전후), 하라미(안창살), 호소(소창), 울테(기관지 연골), 아카센(막창)',
+    story: '오사카의 야키니쿠·호르몬(내장구이) 문화를 꽃피운 츠루하시 역 앞 골목의 상징 같은 노포입니다. ‘호르몬’이라는 이름 자체가 오사카 방언 “호루몬(放るもん · 버리는 것)”에서 유래했다는 설이 있을 만큼, 오사카 사람들은 부속 고기를 예술적 양념과 불맛으로 승화시켰습니다. 〈소라〉는 1접시 양을 절반으로 줄여 여러 부위를 조금씩 정복하게 만든 시스템으로 대박을 터뜨렸습니다.',
+    tip: '소라의 진가는 진하고 달콤짭조름한 비법 양념장(모미다레)에 있습니다. 겉은 바삭하고 속은 고소한 ‘호소(소창)’와 ‘하라미(안창살)’, 오독오독 씹히는 ‘울테’에 차가운 생맥주나 하이볼을 곁들이면 츠루하시의 밤이 완성됩니다.',
+    addressJa: '大阪府大阪市天王寺区下味原町1-10',
+    addressKo: '오사카시 덴노지구 시모아지하라초 1-10',
+    phone: '06-6773-1300',
+    openHours: '11:00~22:00 (화요일 정기휴무 · 공휴일 영업 시 대체휴무)',
+    googleQuery: '焼肉ホルモン 空 鶴橋本店 大阪',
+    officialUrl: 'https://www.yakinikusora.jp/',
+    image: '/images/places/yakiniku-sora.jpg',
+    fingerOrderItems: [
+      { nameJa: 'ホルモン5種盛り合わせ', nameKo: '호르몬 5종 모둠 세트' },
+      { nameJa: 'ハラミ・ホソ（小腸）・ウルテ', nameKo: '안창살(하라미) · 소창(호소) · 연골(울테)' },
+    ],
+  },
+  {
+    id: 'sennariya-coffee',
+    nameKo: '센나리야 커피 본점 (1948년 오사카 믹스주스 발상지)',
+    nameJa: '千成屋珈琲 本店',
+    nameKana: '센나리야 코-히- 혼텐',
+    branchKo: '신세카이 잔잔요코초 본점',
+    branchJa: '新世界 ジャンジャン横丁 本店',
+    category: 'cafe',
+    categoryLabel: '찻집·빵·디저트',
+    area: 'other',
+    areaLabel: '신세카이·텐노지',
+    companions: ['family', 'youth', 'solo', 'adult'],
+    badges: ['元祖', '老舗', '名物'],
+    survivalBadges: [
+      { label: '1948년 오사카 믹스주스 발상지', type: 'notice', tooltip: '과일가게 주인이 완숙 과일을 우유·얼음과 갈아 낸 오사카 국민 음료의 원조' },
+      { label: '레트로 킷사텐 프린 & 두툼한 다시마키 샌드', type: 'hack', tooltip: '단단한 옛날 커스터드 푸딩과 믹스주스 조합이 대표 명물' },
+      { label: '신세카이·츠텐카쿠 도보 2분 연계', type: 'seat', tooltip: '잔잔요코초 산책·쿠시카츠 식사 후 달콤한 디저트 코스로 완벽' },
+    ],
+    station: '오사카메트로 미도스지선·사카이스지선 도부츠엔마에역 1번 출구 도보 2분 (신세카이 잔잔요코초 내)',
+    rating: 4.5,
+    priceRange: '¥750 ~ ¥1,500 (믹스주스 ¥750 / 테이크아웃 스무디 ¥380~)',
+    signatureMenu: '원조 믹스주스(¥750), 로열 레트로 푸딩(¥700), 두툼한 다시마키 타마고 샌드(¥850)',
+    story: '오사카 킷사텐(다방)과 지하철역 매점 어디서나 만나는 오사카 국민 음료 ‘믹스주스’가 바로 이곳에서 탄생했습니다. 1948년 신세카이 잔잔요코초에서 과일가게를 운영하던 초대 주인이 상품 가치가 떨어졌지만 당도는 최고조인 완숙 바나나·복숭아·귤·사과를 아까워해 우유·얼음과 함께 갈아 손님에게 내놓은 것이 오사카 전역으로 퍼졌습니다.',
+    tip: '얼음을 살짝 씹히게 갈아내어 진하고 시원한 목넘김이 특징입니다. 츠텐카쿠 전망대와 잔잔요코초 구경 후 들러 원조 믹스주스와 단단한 레트로 푸딩을 함께 주문해 보세요.',
+    addressJa: '大阪府大阪市浪速区恵美須東3-4-15',
+    addressKo: '오사카시 나니와구 에비스히가시 3-4-15 (신세카이 잔잔요코초)',
+    phone: '06-6645-1303',
+    openHours: '평일 11:30~19:00 / 토·일·공휴일 09:00~19:00 (L.O. 푸드 18:00, 음료 18:30 · 부정기 휴무)',
+    googleQuery: '千成屋珈琲 本店 新世界 大阪',
+    officialUrl: 'https://www.sennariya-coffee.jp/',
+    image: '/images/places/sennariya-coffee.jpg',
+    fingerOrderItems: [
+      { nameJa: 'ミックスジュース (元祖)', nameKo: '원조 믹스주스' },
+      { nameJa: 'レトロプリン & 厚焼きだし巻きたまごサンド', nameKo: '레트로 푸딩 & 두툼한 다시마키 계란 샌드' },
+    ],
+  },
 ];
