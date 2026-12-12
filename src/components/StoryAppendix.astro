@@ -15,7 +15,7 @@ const lastChapter = stories[stories.length - 1];
         <span class="ch-num-pill">별책부록</span>
         <span class="ch-period-pill">알고 보면 흥미로운 오사카 비화</span>
       </div>
-      <h1 class="ch-title">놓치면 아쉬운 오사카 6대 미식·문화·거리 비화</h1>
+      <h1 class="ch-title">놓치면 아쉬운 오사카 {specialThemes.length}대 미식·문화·거리 비화</h1>
       <p class="ch-subtitle">회전초밥 발상지 · 제빵의 수도 간사이 · 아즈치모모야마 거리 온천 · 동서 국물 전쟁 · 도톤보리 커널 샌더스의 저주 · 상인 인사법</p>
     </div>
   </div>
@@ -29,7 +29,7 @@ const lastChapter = stories[stories.length - 1];
               <Image src={img(t.image)} alt={t.titleKo} widths={[400, 800]} sizes="(min-width: 640px) 50vw, 100vw" format="webp" loading="lazy" class="theme-thumb-img" />
             </div>
           )}
-          <span class="theme-num">STORY THEME 0{tIdx + 1}</span>
+          <span class="theme-num">STORY THEME {String(tIdx + 1).padStart(2, '0')}</span>
           <h2 class="theme-title">{t.titleKo}</h2>
           <p class="theme-sub">{t.subtitle}</p>
           <p class="theme-body">{t.content}</p>

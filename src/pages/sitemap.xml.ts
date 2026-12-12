@@ -16,8 +16,7 @@ export const GET: APIRoute = ({ site }) => {
     ...stories.map((s) => `/stories/${s.id}/`),
     '/places/',
     ...places.map((p) => `/places/${p.id}/`),
-    '/survival/',
-    '/picks/'
+    '/survival/'
   ];
 
   const urlsXml = routes

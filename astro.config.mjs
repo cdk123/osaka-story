@@ -1,4 +1,4 @@
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
@@ -16,18 +16,9 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
-  },
-  // 한국어 제목 명조 1종만 빌드 시 내려받아 자체 도메인에서 제공 (한글 분할 파일은 unicode-range로 필요한 것만 로드)
-  fonts: [
-    {
-      provider: fontProviders.google(),
-      name: 'Noto Serif KR',
-      cssVariable: '--font-noto-serif-kr',
-      weights: [600],
-      styles: ['normal'],
-      subsets: ['latin'],
-      fallbacks: ['AppleMyungjo', 'Batang', 'serif'],
-      display: 'swap',
+    build: {
+      // 모든 번들 스크립트·에셋을 외부 파일로 추출해 엄격한 script-src 'self' CSP 100% 보장
+      assetsInlineLimit: 0,
     },
-  ],
+  },
 });

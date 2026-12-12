@@ -1,6 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import { busanComparison, districts, markets, specialties, storyTeasers } from '../data/city';
+import {
+  busanComparison,
+  districts,
+  homePortalCards,
+  markets,
+  specialties,
+  storyTeasers,
+} from '../data/city';
 import { places } from '../data/places';
 import { img } from '../lib/images';
 
@@ -63,65 +70,25 @@ const spotCount = places.length - foodCount;
     </div>
 
     <div class="portal-cards-grid">
-      <a href="/stories/" class="portal-card highlight-story">
-        <div class="portal-top">
-          <span class="portal-icon">01</span>
-          <span class="portal-tag hot">STEP 1 · 프롤로그~8장 + 별책</span>
-        </div>
-        <h3 class="portal-title">오사카 역사·문화·발명·미식 스토리북</h3>
-        <p class="portal-desc">천하의 부엌 400년 미식사부터 글리코상·빌리켄·초록 이끼 불상의 비밀, 인류 최초 인스턴트 라면·자동개찰구 발명, 센노 리큐 다도와 안도 다다오 건축까지</p>
-        <span class="portal-cta">이야기 첫 장 펼치기 →</span>
-      </a>
-
-      <a href="/december/" class="portal-card highlight-dec">
-        <div class="portal-top">
-          <span class="portal-icon">02</span>
-          <span class="portal-tag hot">STEP 2 · 12월·연말연시 스토리</span>
-        </div>
-        <h3 class="portal-title">12월 & 연말연시 풍습 · 마쿠도</h3>
-        <p class="portal-desc">짚 감은 술통 ‘코모다루’와 새해 약주 ‘오토소’, 12/31 해넘이 메밀국수 3대 유래, 스미요시 하츠모데, 맥도날드 ‘그라코로’ 한글 발음·음성 주문판</p>
-        <span class="portal-cta">12월 연말연시 스토리 읽기 →</span>
-      </a>
-
-      <a href="/places/" class="portal-card">
-        <div class="portal-top">
-          <span class="portal-icon">03</span>
-          <span class="portal-tag">엄선 {foodCount}곳</span>
-        </div>
-        <h3 class="portal-title">오사카 맛집 · 다실 · 디저트 도감</h3>
-        <p class="portal-desc">스토리 속 원조 노포와 현역 맛집을 모았습니다. 마츠사카규·스키야키, 오므라이스·카레, 판초밥·키츠네·카스 우동, 180년 오뎅·모던야키, 340년 양갱·차</p>
-        <span class="portal-cta">5대 미식 도감 열기 →</span>
-      </a>
-
-      <a href="/places/?cat=spot" class="portal-card">
-        <div class="portal-top">
-          <span class="portal-icon">04</span>
-          <span class="portal-tag">엄선 {spotCount}곳</span>
-        </div>
-        <h3 class="portal-title">명소 · 문화/발명 · 캐릭터/명품 도감</h3>
-        <p class="portal-desc">미노오 폭포·초록 이끼 불상·분라쿠 인형극·츠텐카쿠 빌리켄·컵누들 발명 박물관, 지브리·우메다 가챠 성지·140년 문구, 오사카 가방·수제 지갑·사카이 식도</p>
-        <span class="portal-cta">4대 명소·명품 도감 열기 →</span>
-      </a>
-
-      <a href="/survival/" class="portal-card">
-        <div class="portal-top">
-          <span class="portal-icon">05</span>
-          <span class="portal-tag">초보 필수</span>
-        </div>
-        <h3 class="portal-title">공항·교통 생존팁 & 오사카 사투리</h3>
-        <p class="portal-desc">간사이공항→시내 이동, 지하철 컨택리스·택시 요령, 2026.11 면세 리펀드·현금·라커·비상연락처, 원어민 음성 사투리 10선 & 대표 사진 명소</p>
-        <span class="portal-cta">생존 가이드 보기 →</span>
-      </a>
-
-      <a href="/picks/" class="portal-card">
-        <div class="portal-top">
-          <span class="portal-icon">06</span>
-          <span class="portal-tag">동선 자동정리</span>
-        </div>
-        <h3 class="portal-title">내 찜 바구니 & 링크 공유</h3>
-        <p class="portal-desc">마음에 드는 가게의 하트(♥)를 누르면 난바·신사이바시·우메다 권역별로 동선이 자동 정리되며 링크 하나로 바로 공유할 수 있습니다.</p>
-        <span class="portal-cta">내 찜 바구니 열기 →</span>
-      </a>
+      {homePortalCards.map((card) => {
+        const tagText =
+          card.countKind === 'food'
+            ? `엄선 ${foodCount}곳`
+            : card.countKind === 'spot'
+              ? `엄선 ${spotCount}곳`
+              : card.tag;
+        return (
+          <a href={card.href} class={`portal-card ${card.highlightClass || ''}`}>
+            <div class="portal-top">
+              <span class="portal-icon">{card.num}</span>
+              <span class={`portal-tag ${card.highlightClass ? 'hot' : ''}`}>{tagText}</span>
+            </div>
+            <h3 class="portal-title">{card.title}</h3>
+            <p class="portal-desc">{card.description}</p>
+            <span class="portal-cta">{card.cta}</span>
+          </a>
+        );
+      })}
     </div>
   </section>
 
@@ -131,7 +98,7 @@ const spotCount = places.length - foodCount;
   <section class="story-teaser-section">
     <div class="section-title-wrap">
       <span class="section-badge">대표 스토리 미리보기</span>
-      <h2 class="section-heading">알고 떠나면 더 재미있는 오사카 6대 비화 (문화 · 발명 · 풍습 · 미식)</h2>
+      <h2 class="section-heading">알고 떠나면 더 재미있는 오사카 {storyTeasers.length}대 비화 (문화 · 발명 · 풍습 · 미식)</h2>
       <p class="section-sub">거리의 동상과 건축물, 세계 최초의 발명품, 연말 술통과 음식 뒤에 숨은 이야기를 먼저 읽고 현장으로 점프해 보세요.</p>
     </div>
 
@@ -169,7 +136,7 @@ const spotCount = places.length - foodCount;
   <section class="districts-section">
     <div class="section-title-wrap">
       <span class="section-badge">구역별 완벽 가이드</span>
-      <h2 class="section-heading">오사카 핵심 8대 구역 & 로컬 인사이더 스폿</h2>
+      <h2 class="section-heading">오사카 핵심 {districts.length}대 구역 & 로컬 인사이더 스폿</h2>
       <p class="section-sub">우메다(키타)·난바(미나미)부터 현지인 미식 성지 우라난바·텐마·후쿠시마·츠루하시·기타하마·호리에까지</p>
     </div>
 
@@ -201,7 +168,7 @@ const spotCount = places.length - foodCount;
               <p class="d-desc">{d.description}</p>
 
               <div class="d-highlights-wrap">
-                <strong class="d-sub-title">대표 명소 · 골목</strong>
+                <span class="d-sub-title">대표 명소 · 골목</span>
                 <ul class="d-pill-list">
                   {d.highlights.map((h) => (
                     <li class="d-pill">{h}</li>
@@ -235,7 +202,7 @@ const spotCount = places.length - foodCount;
   <section class="markets-section">
     <div class="section-title-wrap">
       <span class="section-badge">식자재의 보물창고</span>
-      <h2 class="section-heading">오사카 3대 전통 시장 & 상점가</h2>
+      <h2 class="section-heading">오사카 {markets.length}대 전통 시장 & 상점가</h2>
       <p class="section-sub">200년 역사의 어시장부터 300년 셰프들의 새벽 도매시장, 2.6km 일본 최장 아케이드까지</p>
     </div>
 
@@ -289,7 +256,7 @@ const spotCount = places.length - foodCount;
   <section class="specialties-section">
     <div class="section-title-wrap">
       <span class="section-badge">나니와 명물 도감</span>
-      <h2 class="section-heading">오사카의 풍토가 빚어낸 5대 대표 특산물</h2>
+      <h2 class="section-heading">오사카의 풍토가 빚어낸 {specialties.length}대 대표 특산물</h2>
       <p class="section-sub">사과처럼 생으로 베어 무는 물가지부터 오사카만 3대 해산물, 600년 전통의 프로 셰프 칼까지</p>
     </div>
 

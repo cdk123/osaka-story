@@ -10,7 +10,7 @@ import { img } from '../lib/images';
   <header class="survival-intro">
     <span class="stamp-badge"><span><span lang="ja">大阪生存</span> · 초보 생존 가이드</span></span>
     <h1 class="survival-main-title">오사카 공항·교통·예절 & 실전 사투리</h1>
-    <p class="survival-main-desc">처음 가는 오사카에서도 당황하지 않도록 입국 동선, 교통 카드, 2026.11 면세 리펀드·현금·라커·비상연락처, 노렌 해독, 식당 매너와 원어민 발음 사투리 10선을 한곳에 모았습니다.</p>
+    <p class="survival-main-desc">처음 가는 오사카에서도 당황하지 않도록 입국 동선, 교통 카드, 2026.11 면세 리펀드·숙박세·현금·라커·비상연락처, 노렌 해독, 식당 매너와 원어민 발음 사투리 {dialects.length}선을 한곳에 모았습니다.</p>
   </header>
 
   <!-- 0. 12월·연말연시 여행자를 위한 전용 탭 안내 바로가기 바 (중복 제거) -->
@@ -30,7 +30,7 @@ import { img } from '../lib/images';
   <section class="survival-section">
     <div class="sec-title-wrap">
       <span class="stamp-badge">공항 입국</span>
-      <h2 class="sec-title">간사이 공항에서 시내 들어가는 3대 방법</h2>
+      <h2 class="sec-title">간사이 공항에서 시내 들어가는 {airportRoutes.length}대 방법</h2>
       <p class="sec-sub">숙소 위치와 일행 인원수에 맞춰 가장 편한 이동 수단을 선택하세요.</p>
     </div>
 
@@ -119,8 +119,8 @@ import { img } from '../lib/images';
   <section class="survival-section">
     <div class="sec-title-wrap">
       <span class="stamp-badge">현지 생존</span>
-      <h2 class="sec-title">오사카 식당 · 2026 면세 · 현지 생존 12계명</h2>
-      <p class="sec-sub">에스컬레이터 오른쪽 서기부터 2026.11 면세 리펀드, 현금·라커·노쇼 매너, 24시간 비상연락처까지</p>
+      <h2 class="sec-title">오사카 식당 · 2026 면세 · 현지 생존 {etiquetteRules.length}계명</h2>
+      <p class="sec-sub">에스컬레이터 오른쪽 서기부터 2026.11 면세 리펀드, 2025.9 숙박세, 현금·라커·노쇼 매너, 24시간 비상연락처까지</p>
     </div>
 
     <div class="etiquette-grid">
@@ -146,7 +146,7 @@ import { img } from '../lib/images';
   <section class="survival-section" id="dialect-section">
     <div class="sec-title-wrap">
       <span class="stamp-badge">오사카벤</span>
-      <h2 class="sec-title">실전 오사카 사투리 10선 & 원어민 발음 듣기</h2>
+      <h2 class="sec-title">실전 오사카 사투리 {dialects.length}선 & 원어민 발음 듣기</h2>
       <p class="sec-sub">
         ‘오오키니~’ 한마디에 식당 주인의 얼굴에 미소가 번집니다. 발음 듣기를 눌러 억양을 들어보세요.
       </p>
@@ -162,7 +162,7 @@ import { img } from '../lib/images';
               class="btn btn--secondary btn-speak-dialect"
               data-speak={d.phraseJa}
               aria-pressed="false"
-              aria-label={`${d.phraseJa} 일본어 발음 듣기`}
+              aria-label={`${d.pronounceKo} 일본어 발음 듣기`}
             >
               발음 듣기
             </button>
@@ -170,11 +170,14 @@ import { img } from '../lib/images';
 
           <div class="dia-phrase-group">
             <span class="dia-ja" lang="ja">{d.phraseJa}</span>
+            {d.phraseKana !== d.phraseJa.replace(/[！!？?〜～()（）\s.,。、]/g, '') && (
+              <span class="dia-kana" lang="ja">{d.phraseKana}</span>
+            )}
             <span class="dia-pronounce">{d.pronounceKo}</span>
           </div>
 
           <div class="dia-meaning-box">
-            <strong class="dia-meaning">{d.meaningKo}</strong>
+            <p class="dia-meaning">{d.meaningKo}</p>
           </div>
 
           <p class="dia-origin">{d.originKo}</p>
@@ -195,7 +198,7 @@ import { img } from '../lib/images';
   <section class="survival-section">
     <div class="sec-title-wrap">
       <span class="stamp-badge">명작의 무대</span>
-      <h2 class="sec-title">오사카가 배경인 영화 · 애니메이션 · 소설 4선</h2>
+      <h2 class="sec-title">오사카가 배경인 영화 · 애니메이션 · 소설 {mediaWorks.length}선</h2>
       <p class="sec-sub">호젠지 요코초의 단팥죽 소설부터 코난의 오사카 사건부까지</p>
     </div>
 
@@ -238,7 +241,7 @@ import { img } from '../lib/images';
   <section class="survival-section">
     <div class="sec-title-wrap">
       <span class="stamp-badge">사진 명소</span>
-      <h2 class="sec-title">오사카 대표 사진 명소 5선</h2>
+      <h2 class="sec-title">오사카 대표 사진 명소 {photoSpots.length}선</h2>
       <p class="sec-sub">관광객 인파를 벗어나 일행과 고즈넉한 추억을 남기는 촬영지</p>
     </div>
 
@@ -247,7 +250,7 @@ import { img } from '../lib/images';
         <div class="photo-card">
           <div class="photo-thumb-wrap">
             <Image src={img(spot.image)} alt={spot.titleKo} widths={[400, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" format="webp" loading="lazy" class="photo-thumb-img" />
-            <div class="photo-num-badge">SPOT 0{idx + 1}</div>
+            <div class="photo-num-badge">SPOT {String(idx + 1).padStart(2, '0')}</div>
           </div>
           <div class="photo-body-inner">
             <h3 class="photo-title">{spot.titleKo}</h3>
@@ -271,3 +274,6 @@ import { img } from '../lib/images';
     </div>
   </section>
 </div>
+<script>
+  import '../scripts/speak';
+</script>

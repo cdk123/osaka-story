@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import ShowCardDialog from '../../components/ShowCardDialog.astro';
 import { places } from '../../data/places';
@@ -28,16 +28,23 @@ const telHref = digits && place.phone !== '-' ? `tel:+81${digits.replace(/^0/, '
 
 const fingerItems = place.fingerOrderItems && place.fingerOrderItems.length > 0
   ? place.fingerOrderItems
-  : [{ nameJa: place.signatureMenu, nameKo: place.signatureMenu }];
+  : [{ nameJa: place.nameJa, nameKo: place.signatureMenu }];
 
 const relatedStories = stories.filter((s) => s.featuredPlaceIds.includes(place.id));
 const copyPayload = telHref
   ? `${fullNameJa}\n${place.addressJa}\nTEL: ${place.phone}`
   : `${fullNameJa}\n${place.addressJa}`;
-const pageDescription = `${place.nameKo} (${place.areaLabel}) — 대표 메뉴: ${place.signatureMenu}. ${place.story.slice(0, 110)}`;
+const rawDescription = `${place.nameKo} (${place.areaLabel}) — 대표 메뉴: ${place.signatureMenu}. ${place.story}`;
+const pageDescription = rawDescription.length > 155 ? `${rawDescription.slice(0, 152).trimEnd()}...` : rawDescription;
+const ogImg = await getImage({ src: img(place.image), width: 1200, format: 'jpeg' });
 ---
 
-<Layout title={`${place.nameKo} — 알면 맛있는 오사카`} description={pageDescription}>
+<Layout
+  title={`${place.nameKo} — 알면 맛있는 오사카`}
+  description={pageDescription}
+  ogImage={ogImg.src}
+  ogType="article"
+>
   <div class="place-detail-page">
     <div class="detail-top-bar">
       <a href="/places/" class="back-link">← 도감 전체 보기</a>
@@ -79,7 +86,9 @@ const pageDescription = `${place.nameKo} (${place.areaLabel}) — 대표 메뉴:
         <header class="detail-header">
           <div class="title-row">
             <span class="cat-badge">{place.categoryLabel}</span>
-            <span class="rating-badge">★ {place.rating.toFixed(1)}</span>
+            <span class="rating-badge" aria-label={`평점 ${place.rating.toFixed(1)}점`}>
+              <span aria-hidden="true">★</span> {place.rating.toFixed(1)}
+            </span>
           </div>
           <h1 class="place-title-ko">
             {place.nameKo}

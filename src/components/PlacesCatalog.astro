@@ -34,7 +34,7 @@ const spotCount = allSections.filter((s) => s.group === 'spot').reduce((sum, s) 
 
   <!-- 2. 필터 & 검색 컨트롤 -->
   <section class="filter-bar" id="catalog-filter-bar">
-    <div class="cat-chips-rail" role="group" aria-label="분류 선택">
+    <div class="cat-chips-rail" role="group" aria-label="분류 빠른 선택">
       <button type="button" class="chip cat-chip active" data-cat-chip="all" aria-pressed="true">
         <span>전체</span>
         <span class="chip-cnt">{places.length}</span>
@@ -97,6 +97,9 @@ const spotCount = allSections.filter((s) => s.group === 'spot').reduce((sum, s) 
         </button>
       </div>
     </div>
+    <p id="catalog-filter-status" class="sr-only" role="status" aria-live="polite">
+      총 {places.length}곳의 장소가 표시됩니다.
+    </p>
   </section>
 
   <!-- 3. 섹션별 해설 + 요약 카드 그리드 -->
@@ -114,7 +117,7 @@ const spotCount = allSections.filter((s) => s.group === 'spot').reduce((sum, s) 
                   </h2>
                   <span class="cat-title-ja" lang="ja">{sec.titleJa}</span>
                 </div>
-                <span class="cat-count-pill">엄선 <strong data-sec-count={sec.id}>{sec.items.length}</strong>곳</span>
+                <span class="cat-count-pill">엄선 <span class="cat-count-num" data-sec-count={sec.id}>{sec.items.length}</span>곳</span>
               </div>
 
               <p class="cat-subtitle">{sec.subtitle}</p>
@@ -142,7 +145,7 @@ const spotCount = allSections.filter((s) => s.group === 'spot').reduce((sum, s) 
       </section>
     ))}
 
-    <div id="no-results-box" class="no-results-box" hidden>
+    <div id="no-results-box" class="no-results-box" role="status" aria-live="polite" hidden>
       <h2 class="no-res-title">조건에 맞는 장소를 찾지 못했습니다.</h2>
       <p class="no-res-desc">검색어를 지우거나 권역·분류 필터를 ‘전체’로 초기화해 보세요.</p>
       <button type="button" id="btn-reset-filters-empty" class="btn btn--ghost btn-reset-filters large">

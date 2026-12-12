@@ -16,11 +16,20 @@ export function initPicksPage() {
   const liteEl = document.getElementById('places-lite');
   if (!liteEl) return;
 
-  const placesList: LitePlace[] = JSON.parse(liteEl.textContent || '[]');
+  let placesList: LitePlace[] = [];
+  try {
+    const parsed = JSON.parse(liteEl.textContent || '[]');
+    if (Array.isArray(parsed)) placesList = parsed;
+  } catch (err) {
+    console.warn('[picks-page] Failed to parse places-lite JSON:', err);
+    return;
+  }
+
   const placesMap = new Map(placesList.map((p) => [p.id, p]));
   const validIds = new Set(placesList.map((p) => p.id));
 
   let pendingSharedPicks: string[] = [];
+  let sanitizedOnce = false;
 
   function sanitize(ids: string[]): string[] {
     const seen = new Set<string>();
@@ -46,24 +55,17 @@ export function initPicksPage() {
     }
   }
 
-  function renderPicksView() {
-    const rawPicks = getPicks();
+  function renderPicksView(incomingPicks?: string[]) {
+    const rawPicks = Array.isArray(incomingPicks) ? incomingPicks : getPicks();
     const myPicks = sanitize(rawPicks);
-    if (rawPicks.length !== myPicks.length) {
+    if (!sanitizedOnce && rawPicks.length !== myPicks.length) {
+      sanitizedOnce = true;
       setPicks(myPicks);
       return;
     }
+
     const totalNum = document.getElementById('picks-total-num');
     if (totalNum) totalNum.textContent = String(myPicks.length);
-
-    const emptyState = document.getElementById('picks-empty-state');
-    if (myPicks.length === 0) {
-      emptyState?.removeAttribute('hidden');
-      document.querySelectorAll('.picks-area-section').forEach((s) => s.setAttribute('hidden', 'true'));
-      return;
-    }
-
-    emptyState?.setAttribute('hidden', 'true');
 
     const groups: Record<string, LitePlace[]> = {
       namba: [],
@@ -71,6 +73,22 @@ export function initPicksPage() {
       umeda: [],
       other: [],
     };
+
+    const emptyState = document.getElementById('picks-empty-state');
+    if (myPicks.length === 0) {
+      emptyState?.removeAttribute('hidden');
+      for (const area of Object.keys(groups)) {
+        const sec = document.getElementById(`area-group-${area}`);
+        const grid = document.getElementById(`grid-${area}`);
+        const countEl = document.getElementById(`count-${area}`);
+        sec?.setAttribute('hidden', 'true');
+        grid?.replaceChildren();
+        if (countEl) countEl.textContent = '0';
+      }
+      return;
+    }
+
+    emptyState?.setAttribute('hidden', 'true');
 
     for (const id of myPicks) {
       const place = placesMap.get(id);
@@ -89,13 +107,14 @@ export function initPicksPage() {
 
       if (items.length === 0) {
         sec.setAttribute('hidden', 'true');
-        grid.innerHTML = '';
+        grid.replaceChildren();
+        if (countEl) countEl.textContent = '0';
         continue;
       }
 
       sec.removeAttribute('hidden');
       if (countEl) countEl.textContent = String(items.length);
-      grid.innerHTML = '';
+      grid.replaceChildren();
 
       for (const place of items) {
         const card = document.createElement('article');
@@ -134,7 +153,6 @@ export function initPicksPage() {
         removeBtn.type = 'button';
         removeBtn.className = 'icon-btn picked-lite-remove picked';
         removeBtn.setAttribute('data-pick-toggle', place.id);
-        removeBtn.setAttribute('aria-pressed', 'true');
         removeBtn.setAttribute('aria-label', `${place.nameKo} 찜 해제`);
         removeBtn.textContent = '♥';
 
@@ -170,7 +188,7 @@ export function initPicksPage() {
 
   function askConfirm(title: string, msg: string): Promise<boolean> {
     return new Promise((resolve) => {
-      if (!confirmDialog) {
+      if (!confirmDialog || confirmDialog.open) {
         resolve(false);
         return;
       }
@@ -209,15 +227,15 @@ export function initPicksPage() {
     });
   }
 
-  function checkIncomingSharedPicks() {
+  function checkIncomingSharedPicks(): boolean {
     const urlParams = new URLSearchParams(window.location.search);
     const incoming = urlParams.get('picks');
-    if (!incoming) return;
+    if (!incoming) return false;
 
     const items = sanitize(incoming.split(',').filter(Boolean));
     if (items.length === 0) {
       cleanPicksParamFromUrl();
-      return;
+      return false;
     }
 
     pendingSharedPicks = items;
@@ -227,7 +245,7 @@ export function initPicksPage() {
       setPicks(pendingSharedPicks);
       cleanPicksParamFromUrl();
       toast(`공유받은 ${pendingSharedPicks.length}곳을 내 찜에 담았습니다.`);
-      return;
+      return true;
     }
 
     const banner = document.getElementById('shared-picks-banner');
@@ -235,9 +253,16 @@ export function initPicksPage() {
     if (banner) {
       banner.removeAttribute('hidden');
       if (countText) {
-        countText.textContent = `친구의 추천 ${pendingSharedPicks.length}곳 / 현재 내 찜 ${myPicks.length}곳`;
+        const previewNames = pendingSharedPicks
+          .slice(0, 3)
+          .map((id) => placesMap.get(id)?.nameKo)
+          .filter(Boolean)
+          .join(' · ');
+        const rest = pendingSharedPicks.length > 3 ? ` 외 ${pendingSharedPicks.length - 3}곳` : '';
+        countText.textContent = `친구의 추천 ${pendingSharedPicks.length}곳 (${previewNames}${rest}) / 현재 내 찜 ${myPicks.length}곳`;
       }
     }
+    return false;
   }
 
   const banner = document.getElementById('shared-picks-banner');
@@ -263,7 +288,13 @@ export function initPicksPage() {
     cleanPicksParamFromUrl();
   });
 
-  window.addEventListener('osaka_picks_change', renderPicksView);
-  checkIncomingSharedPicks();
-  renderPicksView();
+  window.addEventListener('osaka_picks_change', (e) => {
+    const detail = (e as CustomEvent<{ picks?: string[] }>).detail;
+    renderPicksView(detail?.picks);
+  });
+
+  const alreadyRendered = checkIncomingSharedPicks();
+  if (!alreadyRendered) {
+    renderPicksView();
+  }
 }

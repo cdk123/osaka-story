@@ -47,6 +47,7 @@ export function initPlaceDetail() {
     }
 
     openBtn.addEventListener('click', () => {
+      if (dialog.open) return;
       selectTab('taxi');
       resetOrderSelections();
       dialog.showModal();
@@ -55,12 +56,6 @@ export function initPlaceDetail() {
     dialog.addEventListener('click', (e) => {
       if (e.target === dialog) {
         dialog.close();
-      }
-    });
-
-    dialog.addEventListener('close', () => {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
       }
     });
 
@@ -100,15 +95,25 @@ export function initPlaceDetail() {
     });
   }
 
+  let copyResetTimer: ReturnType<typeof setTimeout> | undefined;
   document.getElementById('btn-copy-address')?.addEventListener('click', async (e) => {
     const btn = e.currentTarget as HTMLElement;
     const text = btn.getAttribute('data-copy') || '';
     if (!text) return;
+    if (!btn.hasAttribute('data-orig-label')) {
+      btn.setAttribute('data-orig-label', (btn.textContent || '일본어 주소 & 상호 복사').trim());
+    }
     try {
       if (!navigator.clipboard?.writeText) {
         throw new Error('Clipboard API unavailable');
       }
       await navigator.clipboard.writeText(text);
+      btn.textContent = '일본어 주소·상호 복사 완료';
+      if (copyResetTimer) clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => {
+        const orig = btn.getAttribute('data-orig-label');
+        if (orig) btn.textContent = orig;
+      }, 1800);
       toast('일본어 주소와 상호를 복사했습니다.');
     } catch (err) {
       console.warn('[place-detail] Address copy failed:', err);

@@ -8,6 +8,19 @@ interface Props {
 }
 
 const { place } = Astro.props;
+const searchIndex = [
+  place.nameKo,
+  place.branchKo,
+  place.nameJa,
+  place.branchJa,
+  place.nameKana,
+  place.signatureMenu,
+  place.areaLabel,
+  place.categoryLabel,
+  place.station,
+]
+  .filter(Boolean)
+  .join(' ');
 ---
 
 <article
@@ -15,6 +28,7 @@ const { place } = Astro.props;
   id={`card-${place.id}`}
   data-area={place.area}
   data-companions={place.companions.join(',')}
+  data-search={searchIndex}
 >
   <a href={`/places/${place.id}/`} class="card-link">
     <div class="card-media">
@@ -28,7 +42,9 @@ const { place } = Astro.props;
         class="card-img"
       />
       <span class="area-pill">{place.areaLabel}</span>
-      <span class="rating-pill">★ {place.rating.toFixed(1)}</span>
+      <span class="rating-pill" aria-label={`평점 ${place.rating.toFixed(1)}점`}>
+        <span aria-hidden="true">★</span> {place.rating.toFixed(1)}
+      </span>
     </div>
 
     <div class="card-body">

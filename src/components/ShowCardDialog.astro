@@ -1,5 +1,10 @@
 ---
 import type { FingerOrderItem, Place } from '../data/types';
+import {
+  showCardEntrancePhrases,
+  showCardOrderOptions,
+  showCardTaxiWarning,
+} from '../data/survival';
 
 interface Props {
   place: Place;
@@ -14,9 +19,10 @@ const { place, fullNameKo, fullNameJa, telHref, copyPayload, fingerItems } = Ast
 ---
 
 <!-- HTML 표준 <dialog>: 기사님·직원 보여주기 풀스크린 -->
-<dialog id="show-driver-dialog" class="show-dialog" aria-labelledby="dialog-place-name-ko">
+<dialog id="show-driver-dialog" class="show-dialog" aria-labelledby="dialog-header-title">
   <div class="dialog-shell">
     <header class="modal-header">
+      <span id="dialog-header-title" class="sr-only">{fullNameKo} 현장 안내 카드</span>
       <div class="modal-tabs" role="tablist" aria-label="안내 화면 선택">
         <button type="button" id="tab-btn-taxi" class="m-tab-btn active" role="tab" aria-selected="true" aria-controls="modal-tab-taxi" tabindex="0" data-modal-tab="taxi">
           택시 기사님
@@ -35,7 +41,7 @@ const { place, fullNameKo, fullNameJa, telHref, copyPayload, fingerItems } = Ast
 
     <div class="modal-content" id="dialog-scroll-area">
       <!-- 1. 택시 탭 -->
-      <section id="modal-tab-taxi" class="modal-tab-pane active" role="tabpanel" aria-labelledby="tab-btn-taxi">
+      <section id="modal-tab-taxi" class="modal-tab-pane active" role="tabpanel" aria-labelledby="tab-btn-taxi" tabindex="0">
         <div class="lead-phrase-box">
           <p class="japanese-lead" lang="ja">運転手さん、ここまでお願いします。</p>
           <span class="korean-lead">기사님, 여기로 가주세요.</span>
@@ -75,49 +81,26 @@ const { place, fullNameKo, fullNameJa, telHref, copyPayload, fingerItems } = Ast
         </div>
 
         <div class="taxi-family-warning">
-          <span class="warn-title">일본 택시 탑승 인원 안내</span>
-          <p class="warn-desc">
-            일본 일반 택시(도요타 재팬택시·크라운)는 최대 4인까지만 탑승할 수 있습니다. 5인 이상 일행은 택시 2대로 나누어 탑승하거나, Uber 앱에서 대형 밴(Taxi XL / Premier Van)을 호출하세요.
-          </p>
+          <span class="warn-title">{showCardTaxiWarning.title}</span>
+          <p class="warn-desc">{showCardTaxiWarning.desc}</p>
         </div>
       </section>
 
       <!-- 2. 식당 입구 탭 -->
-      <section id="modal-tab-entrance" class="modal-tab-pane" role="tabpanel" aria-labelledby="tab-btn-entrance" hidden>
-        <div class="phrase-card">
-          <span class="badge-role">예약 없이 현장 입장 문의</span>
-          <p class="phrase-ja-giant" lang="ja">予約していないのですが、今入れますか？</p>
-          <p class="phrase-pronounce">요야쿠 시테이나이노데스가, 이마 하이레마스카?</p>
-          <p class="phrase-meaning">예약하지 않았는데, 지금 들어갈 수 있나요? (손가락으로 인원수 표시)</p>
-        </div>
-
-        <div class="phrase-card highlight-card">
-          <span class="badge-role golden">대기 시간 단축 팁</span>
-          <p class="phrase-ja-giant" lang="ja">席が分かれても大丈夫です。</p>
-          <p class="phrase-pronounce">세키가 와카레테모 다이죠-부데스.</p>
-          <p class="phrase-meaning">자리가 나뉘어 앉아도 괜찮습니다.</p>
-          <div class="cheat-explain">
-            다인원 한 테이블은 대기가 길지만, 따로 앉아도 괜찮다고 보여주면 훨씬 빠르게 입장하는 경우가 많습니다.
+      <section id="modal-tab-entrance" class="modal-tab-pane" role="tabpanel" aria-labelledby="tab-btn-entrance" tabindex="0" hidden>
+        {showCardEntrancePhrases.map((item) => (
+          <div class={`phrase-card ${item.highlight ? 'highlight-card' : ''}`}>
+            <span class={`badge-role ${item.highlight ? 'golden' : ''}`}>{item.badge}</span>
+            <p class="phrase-ja-giant" lang="ja">{item.phraseJa}</p>
+            <p class="phrase-pronounce">{item.pronounceKo}</p>
+            <p class="phrase-meaning">{item.meaningKo}</p>
+            {item.note && <div class="cheat-explain">{item.note}</div>}
           </div>
-        </div>
-
-        <div class="phrase-card">
-          <span class="badge-role">입식 테이블석 요청</span>
-          <p class="phrase-ja-giant" lang="ja">できればテーブル席（または掘りごたつ）でお願いします。</p>
-          <p class="phrase-pronounce">데키레바 테-부루세키(마타와 호리고타츠)데 오네가이시마스.</p>
-          <p class="phrase-meaning">가능하면 좌식 방바닥 대신 입식 테이블석(또는 다리를 내리는 좌석)으로 부탁드립니다.</p>
-        </div>
-
-        <div class="phrase-card">
-          <span class="badge-role">예약 확인</span>
-          <p class="phrase-ja-giant" lang="ja">予約しています。こちらが予約画面です。</p>
-          <p class="phrase-pronounce">요야쿠 시테이마스. 코치라가 요야쿠 가멘데스.</p>
-          <p class="phrase-meaning">예약했습니다. 이쪽이 예약 확인 화면입니다.</p>
-        </div>
+        ))}
       </section>
 
       <!-- 3. 손가락 주문 탭 -->
-      <section id="modal-tab-order" class="modal-tab-pane" role="tabpanel" aria-labelledby="tab-btn-order" hidden>
+      <section id="modal-tab-order" class="modal-tab-pane" role="tabpanel" aria-labelledby="tab-btn-order" tabindex="0" hidden>
         <div class="order-lead-box">
           <p class="phrase-ja-giant" lang="ja">これをお願いします。</p>
           <span class="korean-lead">손가락으로 메뉴를 가리키며: “이걸로 주세요.”</span>
@@ -137,34 +120,12 @@ const { place, fullNameKo, fullNameJa, telHref, copyPayload, fingerItems } = Ast
 
         <div class="order-options-group">
           <h2 class="options-title">자주 쓰는 실전 요청 카드 (손가락으로 가리켜 주문하기)</h2>
-          <div class="option-item-card">
-            <div class="opt-ja" lang="ja">生卵は別皿でお願いします。</div>
-            <div class="opt-ko">날계란은 다른 접시에 따로 담아주세요. (카레/우동 등)</div>
-          </div>
-          <div class="option-item-card">
-            <div class="opt-ja" lang="ja">わさび抜きでお願いします。</div>
-            <div class="opt-ko">와사비(고추냉이)는 빼고 만들어 주세요.</div>
-          </div>
-          <div class="option-item-card">
-            <div class="opt-ja" lang="ja">わさびは別添えでお願いします。</div>
-            <div class="opt-ko">와사비는 접시 옆에 따로 담아주세요.</div>
-          </div>
-          <div class="option-item-card">
-            <div class="opt-ja" lang="ja">味を少し薄めにしていただけますか？</div>
-            <div class="opt-ko">음식 간을 조금 덜 짜게(싱겁게) 해주실 수 있나요?</div>
-          </div>
-          <div class="option-item-card">
-            <div class="opt-ja" lang="ja">お冷（お水）をいただけますか？</div>
-            <div class="opt-ko">시원한 물 좀 더 주시겠어요?</div>
-          </div>
-          <div class="option-item-card">
-            <div class="opt-ja" lang="ja">お会計をお願いします。</div>
-            <div class="opt-ko">계산 부탁드립니다. (기본 일괄 계산)</div>
-          </div>
-          <div class="option-item-card">
-            <div class="opt-ja" lang="ja">別々でお会計できますか？</div>
-            <div class="opt-ko">각자 따로 결제할 수 있을까요? (※ 노포·바쁜 식당은 일괄 결제만 가능한 경우가 많습니다)</div>
-          </div>
+          {showCardOrderOptions.map((opt) => (
+            <div class="option-item-card">
+              <div class="opt-ja" lang="ja">{opt.textJa}</div>
+              <div class="opt-ko">{opt.textKo}</div>
+            </div>
+          ))}
         </div>
       </section>
     </div>

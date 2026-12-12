@@ -36,7 +36,7 @@ const placesLite = await Promise.all(
         새 목록으로 교체
       </button>
       <button type="button" id="btn-ignore-picks" class="btn banner-btn btn-ignore">
-        구경만 하기
+        닫기(내 목록 유지)
       </button>
     </div>
   </div>
@@ -111,9 +111,9 @@ const placesLite = await Promise.all(
     </section>
   </div>
 
-  <script type="application/json" id="places-lite" set:html={JSON.stringify(placesLite)}></script>
+  <script type="application/json" id="places-lite" set:html={JSON.stringify(placesLite).replace(/</g, '\\u003c')}></script>
 
-  <dialog id="picks-confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-dialog-title">
+  <dialog id="picks-confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-msg">
     <form method="dialog" class="confirm-shell">
       <h2 id="confirm-dialog-title" class="confirm-title">확인</h2>
       <p id="confirm-dialog-msg" class="confirm-msg"></p>

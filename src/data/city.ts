@@ -1,6 +1,13 @@
-import type { CityDistrict, SpecialtyItem, StoryTeaser, TraditionalMarket } from './types';
+import type {
+  BusanComparison,
+  CityDistrict,
+  HomePortalCard,
+  SpecialtyItem,
+  StoryTeaser,
+  TraditionalMarket,
+} from './types';
 
-export const busanComparison = {
+export const busanComparison: BusanComparison = {
   title: '오사카는 부산보다 얼마나 크고 작을까?',
   summary: '오사카시 전체 면적은 부산의 약 1/3 크기입니다. 평지에 촘촘히 압축되어 있어 지하철 10~20분이면 핵심 권역 어디든 닿습니다.',
   heroImage: '/images/city/hero-osaka.jpg',
@@ -42,7 +49,7 @@ export const districts: CityDistrict[] = [
     googleQuery: '梅田 大阪駅 グランフロント大阪',
     jumpTab: 'explore',
     jumpFilter: 'umeda',
-    jumpLabel: '이 구역 맛집 보기 →'
+    jumpLabel: '우메다(키타) 맛집 보기 →'
   },
   {
     id: 'minami',
@@ -105,7 +112,7 @@ export const districts: CityDistrict[] = [
     nameKo: '호쿠세츠 & 센슈 (북부 자연 · 남부 장인)',
     nameJa: '北摂・箕面 / 泉州・堺',
     characterKo: '1,300년 단풍잎 튀김 계곡과 600년 역사의 프로 셰프 주방칼 산지',
-    highlights: ['미노오 폭포 피톤치드 산책길', '모미지 덴푸라 (단풍잎 튀김)', '사카이 수제 주방칼(타워 나이프)', '130년 센슈 타월 & 센슈 물가지'],
+    highlights: ['미노오 폭포 피톤치드 산책길', '모미지 덴푸라 (단풍잎 튀김)', '사카이 수제 주방칼(타워 나이프)', '140년 센슈 타월 & 센슈 물가지'],
     subwayStations: ['한큐 미노오역', '난카이 사카이역', '간사이공항역'],
     description: '오사카의 북쪽 끝과 남쪽 끝에 위치한 숨은 보물입니다. 북부 호쿠세츠는 맑은 물과 계곡 폭포의 힐링을, 남부 센슈와 사카이는 일본 최고의 장인 식도와 물기를 즉시 흡수하는 수건의 산지로서 여행의 깊이를 더해줍니다.',
     image: '/images/places/minoh-waterfall.jpg',
@@ -307,5 +314,60 @@ export const storyTeasers: StoryTeaser[] = [
     storyLabel: '제2장 스토리 읽기',
     placeId: 'hokkyokusei',
     placeLabel: '원조 호쿄쿠세이 보기 →',
+  },
+];
+
+export const homePortalCards: HomePortalCard[] = [
+  {
+    num: '01',
+    href: '/stories/',
+    tag: 'STEP 1 · 프롤로그~8장 + 별책',
+    highlightClass: 'highlight-story',
+    title: '오사카 역사·문화·발명·미식 스토리북',
+    description: '천하의 부엌 400년 미식사부터 글리코상·빌리켄·초록 이끼 불상의 비밀, 인류 최초 인스턴트 라면·자동개찰구 발명, 센노 리큐 다도와 안도 다다오 건축까지',
+    cta: '이야기 첫 장 펼치기 →',
+  },
+  {
+    num: '02',
+    href: '/december/',
+    tag: 'STEP 2 · 12월·연말연시 스토리',
+    highlightClass: 'highlight-dec',
+    title: '12월 & 연말연시 풍습 · 마쿠도',
+    description: '짚 감은 술통 ‘코모다루’와 새해 약주 ‘오토소’, 12/31 해넘이 메밀국수 3대 유래, 스미요시 하츠모데, 맥도날드 ‘그라코로’ 한글 발음·음성 주문판',
+    cta: '12월 연말연시 스토리 읽기 →',
+  },
+  {
+    num: '03',
+    href: '/places/',
+    tag: '엄선 미식',
+    countKind: 'food',
+    title: '오사카 맛집 · 다실 · 디저트 도감',
+    description: '스토리 속 원조 노포와 현역 맛집을 모았습니다. 마츠사카규·스키야키, 오므라이스·카레, 판초밥·키츠네·카스 우동, 180년 오뎅·모던야키, 340년 양갱·차',
+    cta: '5대 미식 도감 열기 →',
+  },
+  {
+    num: '04',
+    href: '/places/?cat=spot',
+    tag: '엄선 명소',
+    countKind: 'spot',
+    title: '명소 · 문화/발명 · 캐릭터/명품 도감',
+    description: '미노오 폭포·초록 이끼 불상·분라쿠 인형극·츠텐카쿠 빌리켄·컵누들 발명 박물관, 지브리·우메다 가챠 성지·140년 문구, 오사카 가방·수제 지갑·사카이 식도',
+    cta: '4대 명소·명품 도감 열기 →',
+  },
+  {
+    num: '05',
+    href: '/survival/',
+    tag: '초보 필수',
+    title: '공항·교통 생존팁 & 오사카 사투리',
+    description: '간사이공항→시내 이동, 지하철 컨택리스·택시 요령, 2026.11 면세 리펀드·숙박세·현금·라커·비상연락처, 원어민 음성 사투리 & 대표 사진 명소',
+    cta: '생존 가이드 보기 →',
+  },
+  {
+    num: '06',
+    href: '/picks/',
+    tag: '동선 자동정리',
+    title: '내 찜 바구니 & 링크 공유',
+    description: '마음에 드는 가게의 하트(♥)를 누르면 난바·신사이바시·우메다 권역별로 동선이 자동 정리되며 링크 하나로 바로 공유할 수 있습니다.',
+    cta: '내 찜 바구니 열기 →',
   },
 ];

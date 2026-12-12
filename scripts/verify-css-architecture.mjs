@@ -40,8 +40,7 @@ if (cssFiles.length !== 1 || path.basename(cssFiles[0]) !== 'app.css') {
   );
 }
 
-// Astro Fonts가 빌드 시 자동 주입하는 변수
-const declaredVars = new Set(['--font-noto-serif-kr']);
+const declaredVars = new Set();
 
 for (const file of cssFiles) {
   const rel = path.relative(root, file);

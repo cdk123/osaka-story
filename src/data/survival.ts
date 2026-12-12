@@ -1,4 +1,11 @@
-import type { AirportRoute, EtiquetteRule, SignboardItem, TransitTip } from './types';
+import type {
+  AirportRoute,
+  EtiquetteRule,
+  ShowCardEntrancePhrase,
+  ShowCardOrderOption,
+  SignboardItem,
+  TransitTip,
+} from './types';
 
 export const airportRoutes: AirportRoute[] = [
   {
@@ -84,7 +91,7 @@ export const transitTips: TransitTip[] = [
     tips: [
       {
         title: '빨간색 ‘空車(쿠샤)’가 빈 차입니다',
-        desc: '한국과 색깔이 정반대입니다. 빨간 글씨 空車가 빈 차이고, 초록 글씨 賃走(친소)는 승객이 타고 있는 탑승 중 차입니다.'
+        desc: '한국과 색깔이 정반대입니다. 빨간 글씨 ‘空車(쿠샤)’가 켜진 차만 빈 차이며, 불이 꺼져 있거나 ‘賃走(친소)·回送(회송)’이 표시된 차는 탑승 불가입니다.'
       },
       {
         title: '뒷문은 100% 자동문, 절대로 손대지 마세요',
@@ -239,9 +246,63 @@ export const etiquetteRules: EtiquetteRule[] = [
   },
   {
     num: 12,
+    titleKo: '2025.9 오사카부 숙박세 인상 & 현장 별도 징수 확인',
+    ruleJa: '大阪府宿泊税 (1인 1박 ¥200~¥500)',
+    summary: '숙박요금 ¥5,000 이상부터 1인 1박당 ¥200~¥500을 체크인 시 별도 징수합니다.',
+    detailedGuide: '2025년 9월 1일부터 오사카부 숙박세 기준이 강화되어 면세점이 ¥7,000 미만에서 ¥5,000 미만으로 하향되고 세액이 인상되었습니다(1인 1박당 ¥5,000~¥14,999는 ¥200, ¥15,000~¥19,999는 ¥400, ¥20,000 이상은 ¥500). 호텔 예약 플랫폼에서 선결제했더라도 체크인 시 프런트에서 별도 결제(일부 숙소 현금)를 요청하는 경우가 많으니 미리 예산에 포함하세요.'
+  },
+  {
+    num: 13,
     titleKo: '100V 어댑터(A타입) & 오사카 긴급 비상연락처',
     ruleJa: '緊急連絡先 (경찰 110 · 구급 119)',
     summary: '11자형 100V 어댑터 필수, 분실·응급 시 한국어 24시간 핫라인을 활용하세요.',
     detailedGuide: '일본은 100V·11자형(A타입) 콘센트를 쓰므로 변환 어댑터가 필수입니다(한국 220V 전용 고열 드라이기·고데기는 작동하지 않거나 고장 납니다). 긴급 연락처: 경찰 110 / 구급·화재 119 / 주오사카 대한민국 총영사관 +81-6-4256-2345 (근무 외 긴급 +81-90-3050-0746) / 영사안전콜센터 +82-2-3210-0404 / JNTO 24시간 한국어 관광 핫라인 050-3816-2787.'
   }
+];
+
+export const showCardTaxiWarning = {
+  title: '일본 택시 탑승 인원 안내',
+  desc: '일본 일반 택시(도요타 재팬택시·크라운)는 최대 4인까지만 탑승할 수 있습니다. 5인 이상 일행은 택시 2대로 나누어 탑승하거나, Uber 앱에서 대형 밴(Taxi XL / Premier Van)을 호출하세요.',
+};
+
+export const showCardEntrancePhrases: ShowCardEntrancePhrase[] = [
+  {
+    badge: '예약 없이 현장 입장 문의',
+    phraseJa: '予約していないのですが、今入れますか？',
+    pronounceKo: '요야쿠 시테이나이노데스가, 이마 하이레마스카?',
+    meaningKo: '예약하지 않았는데, 지금 들어갈 수 있나요? (손가락으로 인원수 표시)',
+  },
+  {
+    badge: '대기 시간 단축 팁',
+    highlight: true,
+    phraseJa: '席が分かれても大丈夫です。',
+    pronounceKo: '세키가 와카레테모 다이죠-부데스.',
+    meaningKo: '자리가 나뉘어 앉아도 괜찮습니다.',
+    note: '다인원 한 테이블은 대기가 길지만, 따로 앉아도 괜찮다고 보여주면 훨씬 빠르게 입장하는 경우가 많습니다.',
+  },
+  {
+    badge: '입식 테이블석 요청',
+    phraseJa: 'できればテーブル席（または掘りごたつ）でお願いします。',
+    pronounceKo: '데키레바 테-부루세키(마타와 호리고타츠)데 오네가이시마스.',
+    meaningKo: '가능하면 좌식 방바닥 대신 입식 테이블석(또는 다리를 내리는 좌석)으로 부탁드립니다.',
+  },
+  {
+    badge: '예약 확인',
+    phraseJa: '予約しています。こちらが予約画面です。',
+    pronounceKo: '요야쿠 시테이마스. 코치라가 요야쿠 가멘데스.',
+    meaningKo: '예약했습니다. 이쪽이 예약 확인 화면입니다.',
+  },
+];
+
+export const showCardOrderOptions: ShowCardOrderOption[] = [
+  { textJa: '生卵は別皿でお願いします。', textKo: '날계란은 다른 접시에 따로 담아주세요. (카레/우동 등)' },
+  { textJa: 'わさび抜きでお願いします。', textKo: '와사비(고추냉이)는 빼고 만들어 주세요.' },
+  { textJa: 'わさびは別添えでお願いします。', textKo: '와사비는 접시 옆에 따로 담아주세요.' },
+  { textJa: '味を少し薄めにしていただけますか？', textKo: '음식 간을 조금 덜 짜게(싱겁게) 해주실 수 있나요?' },
+  { textJa: 'お冷（お水）をいただけますか？', textKo: '시원한 물 좀 더 주시겠어요?' },
+  { textJa: 'お会計をお願いします。', textKo: '계산 부탁드립니다. (기본 일괄 계산)' },
+  {
+    textJa: '別々でお会計できますか？',
+    textKo: '각자 따로 결제할 수 있을까요? (※ 노포·바쁜 식당은 일괄 결제만 가능한 경우가 많습니다)',
+  },
 ];

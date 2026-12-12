@@ -57,7 +57,7 @@ export const PlaceSchema = z
     phone: z.string(),
     openHours: nonEmpty,
     googleQuery: nonEmpty,
-    officialUrl: z.url().optional(),
+    officialUrl: z.url({ protocol: /^https?$/ }).optional(),
     image: imagePath,
     taxiNote: z.string().optional(),
     fingerOrderItems: z.array(FingerOrderItemSchema).optional(),
@@ -317,6 +317,47 @@ export const DecemberStorySchema = z
   })
   .strict();
 
+export const ShowCardEntrancePhraseSchema = z
+  .object({
+    badge: nonEmpty,
+    highlight: z.boolean().optional(),
+    phraseJa: nonEmpty,
+    pronounceKo: nonEmpty,
+    meaningKo: nonEmpty,
+    note: nonEmpty.optional(),
+  })
+  .strict();
+
+export const ShowCardOrderOptionSchema = z
+  .object({
+    textJa: nonEmpty,
+    textKo: nonEmpty,
+  })
+  .strict();
+
+export const IlluminationHighlightSchema = z
+  .object({
+    badge: nonEmpty,
+    title: nonEmpty,
+    description: nonEmpty,
+    placeId: nonEmpty.optional(),
+    placeLabel: nonEmpty.optional(),
+  })
+  .strict();
+
+export const HomePortalCardSchema = z
+  .object({
+    num: nonEmpty,
+    href: z.string().regex(/^\/[a-z0-9/?=&-]*$/),
+    tag: nonEmpty,
+    countKind: z.enum(['food', 'spot']).optional(),
+    highlightClass: z.enum(['highlight-story', 'highlight-dec']).optional(),
+    title: nonEmpty,
+    description: nonEmpty,
+    cta: nonEmpty,
+  })
+  .strict();
+
 export const CatalogSectionDefSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+$/),
@@ -365,3 +406,7 @@ export type EtiquetteRule = z.infer<typeof EtiquetteRuleSchema>;
 export type McdMenuItem = z.infer<typeof McdMenuItemSchema>;
 export type DecemberStory = z.infer<typeof DecemberStorySchema>;
 export type CatalogSectionDef = z.infer<typeof CatalogSectionDefSchema>;
+export type ShowCardEntrancePhrase = z.infer<typeof ShowCardEntrancePhraseSchema>;
+export type ShowCardOrderOption = z.infer<typeof ShowCardOrderOptionSchema>;
+export type IlluminationHighlight = z.infer<typeof IlluminationHighlightSchema>;
+export type HomePortalCard = z.infer<typeof HomePortalCardSchema>;

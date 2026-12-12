@@ -21,8 +21,7 @@
     survival: '/survival/',
     picks: '/picks/',
   };
-  var dest = tabMap[tab];
-  if (dest) {
-    window.location.replace(dest);
+  if (Object.prototype.hasOwnProperty.call(tabMap, tab)) {
+    window.location.replace(tabMap[tab]);
   }
 })();

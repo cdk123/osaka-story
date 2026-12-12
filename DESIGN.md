@@ -39,7 +39,7 @@ colors:
   info-border: "#C9D8EB"
 typography:
   fontSans: "\"Pretendard Variable\", \"Pretendard Fallback\", -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
-  fontSerif: "var(--font-noto-serif-kr)"
+  fontSerif: "\"AppleMyungjo\", \"Batang\", \"Noto Serif KR\", Georgia, serif"
   fontJa: "\"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", YuGothic, Meiryo, \"Noto Sans CJK JP\", \"Noto Sans JP\", sans-serif"
   fontJaSerif: "\"Hiragino Mincho ProN\", \"Yu Mincho\", YuMincho, \"Noto Serif CJK JP\", \"Noto Serif JP\", serif"
   fontMono: "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
@@ -82,7 +82,7 @@ layout:
 - **Self-Hosted Pretendard Variable + Bilingual Japanese Support (외부 CDN 0건):**
   - 한국어 본문·제목·UI는 자가 호스팅 `Pretendard Variable` + `Pretendard Fallback`(`font-synthesis: none`) 단일 산세리프로 통일한다.
   - 일본어(`lang="ja"`) 요소는 `:lang(ja)` 규칙으로 히라기노/유고딕(`--font-ja`) 및 `word-break: normal; line-break: strict`로 자동 전환한다.
-  - 셀프호스팅 명조(`Noto Serif KR`)는 일본어 낙관 배지(`.stamp-badge`) 등 극소수 인장 표현에만 제한 사용한다.
+  - 명조(`--font-serif`)는 별도 웹폰트 인라인 주입 없이 OS 기본 명조 스택(`AppleMyungjo`, `Batang`)을 사용해 일본어 낙관 배지(`.stamp-badge`)와 인용 부호에만 제한 사용한다.
 - **Restrained Weight Hierarchy (볼드 남발 영구 금지):**
   - `--fw-regular` (`400`): 본문, 카드 설명, 팁, 부제, 메타, 보조 문구
   - `--fw-medium` (`500`): 버튼, 탭, 필터 칩, 배지, 라벨, 네비게이션

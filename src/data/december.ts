@@ -1,4 +1,24 @@
-import type { DecemberStory, McdMenuItem } from './types';
+import type { DecemberStory, IlluminationHighlight, McdMenuItem } from './types';
+
+export const decemberHeroImage = '/images/dec/dec-midosuji-illum.jpg';
+
+export const decemberIllumHighlights: IlluminationHighlight[] = [
+  {
+    badge: '기네스 세계기록 인증 · 12월 31일 새벽 1시까지 점등',
+    title: '미도스지 일루미네이션 (우메다 ↔ 난바 4km 빛의 대로)',
+    description: '오사카의 대동맥인 미도스지 대로를 따라 우메다부터 신사이바시·난바까지 약 4km 구간의 은행나무 수백 그루가 황금빛·샴페인골드·주홍빛으로 물듭니다. 특히 12월 31일 밤에는 새해를 맞이하는 시민들을 위해 자정을 넘겨 새벽 1시까지 빛을 밝힙니다.',
+  },
+  {
+    badge: '1918년 근대 건축과 물길의 빛 축제',
+    title: '오사카 빛의 르네상스 (나카노시마 수변 공원 & 중앙공회당)',
+    description: '물의 도시 오사카의 상징인 나카노시마 강변과 붉은 벽돌 중앙공회당에서 펼쳐지는 겨울 빛 축제입니다. 강물에 비치는 화려한 미디어 파사드와 수변 산책로를 따라 늘어선 초롱불 터널이 겨울밤 산책의 낭만을 더해줍니다.',
+    placeId: 'nakanoshima-culture',
+    placeLabel: '나카노시마 중앙공회당 상세 보기 ↗',
+  },
+];
+
+export const mcdMapSearchUrl =
+  'https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%82%AF%E3%83%89%E3%83%8A%E3%83%AB%E3%83%89+%E5%A4%A7%E9%98%AA+%E9%9B%A3%E6%B3%A2+%E6%A2%85%E7%94%B0';
 
 export const mcdMenuItems: McdMenuItem[] = [
   {
@@ -10,7 +30,7 @@ export const mcdMenuItems: McdMenuItem[] = [
     price: '단품 ¥460 전후 / 세트 ¥760 전후 (매장별 상이)',
     period: '매년 11월 말 ~ 1월 초 겨울 한정',
     image: '/images/dec/mcd-gracoro.jpg',
-    story: '1993년 일본 맥도날드 개발팀이 “추운 겨울날 일본인들이 가장 그리워하는 옛날 경양식집의 ‘크림 고로케’를 햄버거로 만들 수 없을까?”라는 고민 끝에 탄생시킨 걸작입니다. 겉은 바삭한 빵가루 옷을 입히고 속에는 통새우와 마카로니가 들어간 뜨거운 화이트 크림 그라탱을 채웠으며, 일반 참깨번 대신 스팀으로 쪄내어 구름처럼 폭신한 버터 번으로 감쌌습니다. 일본에서는 매년 12월 TV에 “그라코로~♪” CM송이 흘러나와야 비로소 연말이 온 것을 실감한다고 말할 정도입니다.',
+    story: '1993년 일본 맥도날드 개발팀이 “추운 겨울날 일본인들이 가장 그리워하는 옛날 경양식집의 ‘크림 고로케’를 햄버거로 만들 수 없을까?”라는 고민 끝에 탄생시킨 걸작입니다. 겉은 바삭한 빵가루 옷을 입히고 속에는 통새우와 마카로니가 들어간 뜨거운 화이트 크림 그라탱을 채웠으며, 일반 참깨번 대신 스팀으로 쪄내어 구름처럼 폭신한 버터 번으로 감쌌습니다. 일본에서는 매년 12월 TV에 “그라코로~” CM송이 흘러나와야 비로소 연말이 온 것을 실감한다고 말할 정도입니다.',
     orderKo: '그라코로 세트 주세요.',
     orderPronounce: '그라코로 셋토오 오네가이시마스.',
     orderJa: 'グラコロ セットをお願いします。',

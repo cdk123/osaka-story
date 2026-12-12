@@ -4,7 +4,7 @@
  * (회사 홈페이지 website/scripts/verify-architecture.mjs 표준 정합 승계)
  */
 
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
@@ -15,9 +15,28 @@ import { stories } from '../src/data/stories.ts';
 import { chapterMeta } from '../src/data/storiesMeta.ts';
 import { dialects } from '../src/data/dialect.ts';
 import { mediaWorks, photoSpots, specialThemes } from '../src/data/media.ts';
-import { busanComparison, districts, markets, specialties, storyTeasers } from '../src/data/city.ts';
-import { airportRoutes, transitTips, signboards, etiquetteRules } from '../src/data/survival.ts';
-import { decStories, mcdMenuItems } from '../src/data/december.ts';
+import {
+  busanComparison,
+  districts,
+  homePortalCards,
+  markets,
+  specialties,
+  storyTeasers,
+} from '../src/data/city.ts';
+import {
+  airportRoutes,
+  etiquetteRules,
+  showCardEntrancePhrases,
+  showCardOrderOptions,
+  signboards,
+  transitTips,
+} from '../src/data/survival.ts';
+import {
+  decStories,
+  decemberHeroImage,
+  decemberIllumHighlights,
+  mcdMenuItems,
+} from '../src/data/december.ts';
 import { catalogSections } from '../src/data/catalog.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -50,7 +69,7 @@ if (!existsSync(designPath)) {
 }
 
 // 2) 필수 정본 파일 및 설정 검증
-for (const reqFile of ['ADR.md', 'AGENTS.md', 'README.md', 'tsconfig.json', 'wrangler.jsonc', 'public/legacy-redirect.js']) {
+for (const reqFile of ['ADR.md', 'AGENTS.md', 'README.md', 'tsconfig.json', 'wrangler.jsonc', 'public/_headers', 'public/favicon.ico', 'public/legacy-redirect.js']) {
   if (!existsSync(path.join(root, reqFile))) {
     errors.push(`필수 파일 누락: ${reqFile}`);
   }
@@ -93,6 +112,10 @@ validateSchema('signboards', z.array(S.SignboardItemSchema).min(1), signboards);
 validateSchema('etiquetteRules', z.array(S.EtiquetteRuleSchema).min(1), etiquetteRules);
 validateSchema('mcdMenuItems', z.array(S.McdMenuItemSchema).min(1), mcdMenuItems);
 validateSchema('decStories', z.array(S.DecemberStorySchema).min(1), decStories);
+validateSchema('homePortalCards', z.array(S.HomePortalCardSchema).min(1), homePortalCards);
+validateSchema('decemberIllumHighlights', z.array(S.IlluminationHighlightSchema).min(1), decemberIllumHighlights);
+validateSchema('showCardEntrancePhrases', z.array(S.ShowCardEntrancePhraseSchema).min(1), showCardEntrancePhrases);
+validateSchema('showCardOrderOptions', z.array(S.ShowCardOrderOptionSchema).min(1), showCardOrderOptions);
 validateSchema('catalogSections', z.array(S.CatalogSectionDefSchema).min(1), catalogSections);
 
 // 4) ID 유일성 · 교차 참조 · 이미지 자산 실존 검증
@@ -169,6 +192,10 @@ for (const t of storyTeasers) {
   checkImage(t.image, `storyTeaser:${t.title}`);
   checkPlaceRef(t.placeId, `storyTeaser:${t.title}`);
 }
+checkImage(decemberHeroImage, 'decemberHeroImage');
+for (const hl of decemberIllumHighlights) {
+  checkPlaceRef(hl.placeId, `decemberIllum:${hl.title}`);
+}
 for (const m of mcdMenuItems) checkImage(m.image, `mcd:${m.id}`);
 for (const ds of decStories) {
   checkImage(ds.image, `decStory:${ds.num}`);
@@ -205,10 +232,13 @@ if (!existsSync(distDir)) {
   errors.push('dist/ 디렉토리가 없습니다. 먼저 npm run build를 실행하세요.');
 } else {
   const requiredOutputs = [
+    '_headers',
+    'favicon.ico',
     'index.html',
     '404.html',
     'december/index.html',
     'stories/index.html',
+    'stories/special-appendix/index.html',
     'places/index.html',
     'survival/index.html',
     'picks/index.html',
@@ -221,6 +251,39 @@ if (!existsSync(distDir)) {
   for (const rel of requiredOutputs) {
     if (!existsSync(path.join(distDir, rel))) {
       errors.push(`dist/ 산출물 누락: ${rel}`);
+    }
+  }
+  // 전 빌드 HTML 내 인라인 <style> · 인라인 실행 <script> 0건(style-src/script-src 'self' CSP 보장) & 404 noindex 검증
+  const walkHtml = (dir) => {
+    const out = [];
+    for (const entry of readdirSync(dir)) {
+      const full = path.join(dir, entry);
+      if (statSync(full).isDirectory()) out.push(...walkHtml(full));
+      else if (entry.endsWith('.html')) out.push(full);
+    }
+    return out;
+  };
+  for (const htmlFile of walkHtml(distDir)) {
+    const html = readFileSync(htmlFile, 'utf8');
+    const relHtml = path.relative(root, htmlFile);
+    if (/<style\b/i.test(html)) {
+      errors.push(`${relHtml}: 인라인 <style> 발견 (style-src 'self' CSP 위반)`);
+    }
+    for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+      const attrs = m[1] || '';
+      const body = (m[2] || '').trim();
+      const isJsonData = /type\s*=\s*["']application\/json["']/i.test(attrs);
+      const hasSrc = /\bsrc\s*=/i.test(attrs);
+      if (!isJsonData && !hasSrc && body.length > 0) {
+        errors.push(`${relHtml}: 인라인 실행 <script> 발견 (script-src 'self' CSP 위반)`);
+      }
+    }
+  }
+  const notFoundPath = path.join(distDir, '404.html');
+  if (existsSync(notFoundPath)) {
+    const notFoundHtml = readFileSync(notFoundPath, 'utf8');
+    if (!/<meta\s+name="robots"\s+content="noindex,\s*nofollow"/i.test(notFoundHtml)) {
+      errors.push('dist/404.html: noindex 메타 태그 누락');
     }
   }
   for (const p of places) {

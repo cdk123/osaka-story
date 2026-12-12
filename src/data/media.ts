@@ -1,4 +1,4 @@
-import type { MediaWork, PhotoSpot } from './types';
+import type { MediaWork, PhotoSpot, SpecialTheme } from './types';
 
 export const mediaWorks: MediaWork[] = [
   {
@@ -117,7 +117,7 @@ export const photoSpots: PhotoSpot[] = [
   }
 ];
 
-export const specialThemes = [
+export const specialThemes: SpecialTheme[] = [
   {
     titleKo: '전 세계 ‘회전초밥’의 발상지 오사카',
     subtitle: '1958년 맥주 공장 컨베이어 벨트에서 탄생한 미식 혁명',
@@ -146,7 +146,7 @@ export const specialThemes = [
     titleKo: '동서 국물 대결, 편의점 & 로컬 마트 야식학',
     subtitle: '서일본 한정 돈베이 (W) vs 동일본 (E) & 오하요 브륄레',
     content: '일본 1위 컵라면 닛신 돈베이 유부우동은 도쿄판(E)과 오사카판(W)의 육수가 완전히 다릅니다. 편의점 컵라면 옆면에서 작은 (W) 표시를 확인해 보세요. 홋카이도 다시마와 연간장으로 맑게 우려낸 천하의 부엌 국물이 담겨 있습니다. 여기에 윗면 설탕을 톡 깨먹는 오하요 브륄레 아이스크림과 쫀득한 로손 모찌롤이 더해지면 밤이 달콤해집니다.',
-    image: '/images/places/dotonbori-imai.jpg',
+    image: '/images/places/matsubaya.jpg',
     placeId: 'matsubaya',
     placeLabel: '1893년 원조 키츠네 우동 마츠바야 보기 →'
   },

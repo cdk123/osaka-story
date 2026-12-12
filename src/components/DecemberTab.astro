@@ -1,7 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import { places } from '../data/places';
-import { decStories, mcdMenuItems } from '../data/december';
+import {
+  decStories,
+  decemberHeroImage,
+  decemberIllumHighlights,
+  mcdMapSearchUrl,
+  mcdMenuItems,
+} from '../data/december';
 import { img } from '../lib/images';
 
 const placesMap = new Map(places.map((p) => [p.id, p]));
@@ -11,7 +17,7 @@ const placesMap = new Map(places.map((p) => [p.id, p]));
   <section class="dec-hero-card">
     <div class="dec-hero-visual">
       <Image
-        src={img('/images/dec/dec-midosuji-illum.jpg')}
+        src={img(decemberHeroImage)}
         alt="오사카 미도스지 일루미네이션 & 나카노시마 빛의 르네상스"
         widths={[400, 800]}
         sizes="100vw"
@@ -34,20 +40,20 @@ const placesMap = new Map(places.map((p) => [p.id, p]));
 
     <!-- 12월 겨울밤의 배경: 오사카 2대 일루미네이션 이야기 -->
     <div class="illum-strip-grid">
-      <div class="illum-box">
-        <span class="illum-badge">기네스 세계기록 인증 · 12월 31일 새벽 1시까지 점등</span>
-        <strong class="illum-title">미도스지 일루미네이션 (우메다 ↔ 난바 4km 빛의 대로)</strong>
-        <p class="illum-desc">
-          오사카의 대동맥인 미도스지 대로를 따라 우메다부터 신사이바시·난바까지 약 4km 구간의 은행나무 수백 그루가 황금빛·샴페인골드·주홍빛으로 물듭니다. 특히 12월 31일 밤에는 새해를 맞이하는 시민들을 위해 자정을 넘겨 새벽 1시까지 빛을 밝힙니다.
-        </p>
-      </div>
-      <div class="illum-box">
-        <span class="illum-badge">1918년 근대 건축과 물길의 빛 축제</span>
-        <strong class="illum-title">오사카 빛의 르네상스 (나카노시마 수변 공원 & 중앙공회당)</strong>
-        <p class="illum-desc">
-          물의 도시 오사카의 상징인 나카노시마 강변과 붉은 벽돌 중앙공회당에서 펼쳐지는 겨울 빛 축제입니다. 강물에 비치는 화려한 미디어 파사드와 수변 산책로를 따라 늘어선 초롱불 터널이 겨울밤 산책의 낭만을 더해줍니다. (<a href="/places/nakanoshima-culture/" class="inline-place-jump">나카노시마 중앙공회당 상세 보기 ↗</a>)
-        </p>
-      </div>
+      {decemberIllumHighlights.map((item) => (
+        <div class="illum-box">
+          <span class="illum-badge">{item.badge}</span>
+          <strong class="illum-title">{item.title}</strong>
+          <p class="illum-desc">
+            {item.description}
+            {item.placeId && (
+              <>
+                {' '}(<a href={`/places/${item.placeId}/`} class="inline-place-jump">{item.placeLabel || '상세 보기 ↗'}</a>)
+              </>
+            )}
+          </p>
+        </div>
+      ))}
     </div>
   </section>
 
@@ -126,9 +132,9 @@ const placesMap = new Map(places.map((p) => [p.id, p]));
         <span class="stamp-badge" lang="ja">冬季限定 マクド物語</span>
         <span class="sec-kicker-text">한국에는 없는 일본 맥도날드 12월의 풍물시</span>
       </div>
-      <h2 class="sec-main-heading">왜 일본인들은 12월이 되면 ‘마쿠도’로 달려갈까? — 겨울 한정판 4선 & 실전 주문판</h2>
+      <h2 class="sec-main-heading">왜 일본인들은 12월이 되면 ‘마쿠도’로 달려갈까? — 겨울 한정판 {mcdMenuItems.length}선 & 실전 주문판</h2>
       <p class="sec-main-sub">
-        도쿄에서는 맥도날드를 ‘마쿠(<span lang="ja">マック</span>)’라 부르지만, 오사카 사람들은 억양을 살려 ‘마쿠도(<span lang="ja">マクド</span>)’라고 부릅니다. 매년 12월에만 맛볼 수 있는 겨울 한정 메뉴 4가지의 탄생 이야기와, 일본어를 몰라도 그대로 읽거나 들려주면 주문할 수 있는 한국어 뜻·한글 발음·음성 재생 카드입니다.
+        도쿄에서는 맥도날드를 ‘마쿠(<span lang="ja">マック</span>)’라 부르지만, 오사카 사람들은 억양을 살려 ‘마쿠도(<span lang="ja">マクド</span>)’라고 부릅니다. 매년 12월에만 맛볼 수 있는 겨울 한정 메뉴 {mcdMenuItems.length}가지의 탄생 이야기와, 일본어를 몰라도 그대로 읽거나 들려주면 주문할 수 있는 한국어 뜻·한글 발음·음성 재생 카드입니다.
       </p>
     </div>
 
@@ -179,7 +185,7 @@ const placesMap = new Map(places.map((p) => [p.id, p]));
     <div class="mcd-bottom-link-bar">
       <span>도톤보리 에비스바시점·난바·우메다 등 오사카 시내 맥도날드(‘마쿠도’) 가까운 매장 위치를 바로 확인하려면?</span>
       <a
-        href="https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%82%AF%E3%83%89%E3%83%8A%E3%83%AB%E3%83%89+%E5%A4%A7%E9%98%AA+%E9%9B%A3%E6%B3%A2+%E6%A2%85%E7%94%B0"
+        href={mcdMapSearchUrl}
         target="_blank"
         rel="noopener noreferrer"
         class="btn btn--secondary btn-mcd-jump"
@@ -189,3 +195,6 @@ const placesMap = new Map(places.map((p) => [p.id, p]));
     </div>
   </section>
 </div>
+<script>
+  import '../scripts/speak';
+</script>

@@ -200,8 +200,8 @@ async function closeChrome(proc, userDataDir) {
   if (userDataDir) {
     try {
       fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
-    } catch {
-      // Ignore cleanup race on temp profile dir
+    } catch (err) {
+      console.warn('[audit:mobile] Temp profile cleanup warning:', err?.message || err);
     }
   }
 }
@@ -279,8 +279,8 @@ class CDPClient {
   close() {
     try {
       this.ws.close();
-    } catch {
-      // Ignore close error
+    } catch (err) {
+      console.warn('[audit:mobile] WebSocket close warning:', err?.message || err);
     }
   }
 }

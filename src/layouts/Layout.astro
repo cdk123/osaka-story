@@ -1,5 +1,4 @@
 ---
-import { Font } from 'astro:assets';
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '../styles/app.css';
 import Header from '../components/Header.astro';
@@ -9,15 +8,22 @@ import { places } from '../data/places';
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
 }
 
 const {
   title = "알면 맛있는 오사카 — 친구처럼 들려주는 오사카 음식·역사·골목 이야기",
-  description = `스토리를 먼저 읽고 즐기는 오사카. 400년 음식·역사 화보 스토리텔링, 12월·연말연시 풍습(코모다루·그라코로), ${places.length}곳 엄선 맛집·명소 도감, 초보 생존 가이드와 스마트 찜 바구니`,
+  description = `스토리를 먼저 읽고 즐기는 오사카. 400년 음식·역사 화보 스토리텔링, 12월·연말연시 풍습, ${places.length}곳 엄선 맛집·명소 도감, 초보 생존 가이드와 스마트 찜 바구니`,
+  noindex = false,
+  ogImage = '/images/city/hero-osaka.jpg',
+  ogType = 'website',
 } = Astro.props;
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-story.sonagicreative.workers.dev';
 const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
+const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${siteOrigin}${ogImage}`;
 ---
 
 <!doctype html>
@@ -26,26 +32,27 @@ const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#161514" />
     <meta name="generator" content={Astro.generator} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <!-- Open Graph / Meta -->
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="알면 맛있는 오사카" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={`${siteOrigin}/images/city/hero-osaka.jpg`} />
+    <meta property="og:type" content={ogType} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:image" content={resolvedOgImage} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <slot name="head" />
-
-    <!-- 서체: Pretendard Variable(자가 호스팅) + 일본어 OS 서체 + 낙관용 명조(Noto Serif KR) -->
-    <Font cssVariable="--font-noto-serif-kr" />
   </head>
   <body>
     <a href="#main-content" class="skip-link">본문 바로가기</a>
@@ -80,25 +87,23 @@ const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
       <span class="fab-text">맨 위로</span>
     </button>
 
-    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <div id="toast" class="toast" role="status" aria-live="polite" popover="manual" hidden></div>
 
     <script>
       import '../scripts/picks';
-      import '../scripts/speak';
 
       const fab = document.getElementById('btn-scroll-top');
       if (fab) {
-        window.addEventListener(
-          'scroll',
-          () => {
-            if (window.scrollY > 360) fab.removeAttribute('hidden');
-            else fab.setAttribute('hidden', 'true');
-          },
-          { passive: true }
-        );
+        const syncScrollTop = () => {
+          if (window.scrollY > 360) fab.removeAttribute('hidden');
+          else fab.setAttribute('hidden', 'true');
+        };
+        syncScrollTop();
+        window.addEventListener('scroll', syncScrollTop, { passive: true });
 
         fab.addEventListener('click', () => {
-          window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, left: 0, behavior: reduced ? 'auto' : 'smooth' });
         });
       }
 

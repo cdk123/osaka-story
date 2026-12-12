@@ -1,5 +1,7 @@
 ---
+import { districts } from '../data/city';
 import { places } from '../data/places';
+import { stories } from '../data/stories';
 
 type TabIcon = 'home' | 'stories' | 'places' | 'picks' | 'survival';
 
@@ -11,8 +13,8 @@ const tabs: {
   sub: string;
   isPicks?: boolean;
 }[] = [
-  { href: '/', label: '홈·도시', shortLabel: '홈', icon: 'home', sub: '스토리·부산비교·8대구역' },
-  { href: '/stories/', label: '오사카 이야기', shortLabel: '이야기', icon: 'stories', sub: '프롤로그~8장·별책' },
+  { href: '/', label: '홈·도시', shortLabel: '홈', icon: 'home', sub: `스토리·부산비교·${districts.length}대구역` },
+  { href: '/stories/', label: '오사카 이야기', shortLabel: '이야기', icon: 'stories', sub: `프롤로그~${stories.length - 1}장·별책` },
   { href: '/places/', label: '맛집·명소 도감', shortLabel: '도감', icon: 'places', sub: `${places.length}곳·맛집·명소·장인` },
   { href: '/picks/', label: '내 찜 바구니', shortLabel: '찜', icon: 'picks', sub: '권역별 동선', isPicks: true },
   { href: '/survival/', label: '초보 생존·사투리', shortLabel: '생존', icon: 'survival', sub: '공항·교통·예절·방언' },
