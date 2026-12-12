@@ -40,12 +40,12 @@ export const chapterMeta: Record<string, StoryChapterMeta> = {
       '도쿄를 제치고 일본 인구·경제 1위에 오른 ‘대오사카 시대’',
       '서양 요리에 오사카의 정을 입힌 ‘요쇼쿠(일본식 경양식)’',
       '1925년 위장 약한 단골을 위한 배려, 오므라이스 완성형의 탄생',
-      '날계란 비빔 카레·오사카 스파이스 카레·암소 와규 스키야키·호일 함박'
+      '날계란 비빔 카레·오사카 스파이스 카레·암소 와규 스키야키·포일 함박'
     ],
     paraPhotos: [
       { img: '/images/places/nakanoshima-culture.jpg', caption: '1920년대 도쿄를 추월해 세계 6대 대도시로 도약했던 ‘대오사카(大大阪) 시대’의 나카노시마 중앙공회당' },
-      { img: '/images/places/touyou-tei.jpg', caption: '서양의 스테이크와 스튜를 일본인의 입맛에 맞게 재해석한 은박지 호일 함박스테이크' },
-      { img: '/images/places/hokkyokusei-omurice.jpg', caption: '위장이 약해 오믈렛과 밥만 먹던 단골손님을 위해 1925년 탄생한 세계 최초의 오므라이스' },
+      { img: '/images/places/touyou-tei.jpg', caption: '서양의 스테이크와 스튜를 일본인의 입맛에 맞게 재해석한 은박지 포일 함박스테이크' },
+      { img: '/images/places/hokkyokusei-omurice.jpg', caption: '위장이 약해 오믈렛과 밥만 먹던 단골손님을 위해 1925년 탄생한 오므라이스의 완성형' },
       { img: '/images/places/jiyuken.jpg', caption: '식지 않도록 밥에 카레를 미리 비벼 내고 날계란을 얹어준 1910년 창업 원조 명물 카레' }
     ]
   },
@@ -76,8 +76,8 @@ export const chapterMeta: Record<string, StoryChapterMeta> = {
     ],
     paraPhotos: [
       { img: '/images/places/kaitenzushi-belt.jpg', caption: '1958년 아사히 맥주 공장의 컨베이어 벨트에서 영감을 얻어 오사카에서 세계 최초로 발명된 회전초밥 레일' },
-      { img: '/images/places/kamukura-ramen.jpg', caption: '프렌치 콘소메 기법으로 배추와 돼지고기의 달큰한 감칠맛을 뽑아낸 오사카 소울 라멘과 1인 미니화로 규카츠' },
-      { img: '/images/places/rikuro-ojisan.jpg', caption: '종소리와 함께 갓 구워져 나와 하단에 건포도가 박힌 리쿠로 오지상 수플레 치즈케이크' },
+      { img: '/images/places/kamukura-ramen.jpg', caption: '프렌치 콘소메 기법으로 배추와 돼지고기의 달큰한 감칠맛을 뽑아낸 〈도톤보리 카무쿠라〉의 오사카 소울 라멘' },
+      { img: '/images/places/dotonbori-imai.jpg', caption: '서일본판(W) 돈베이 유부우동의 뿌리가 된 오사카 맑은 홋카이도 다시마 국물과 달콤한 유부' },
       { img: '/images/places/soraniwa-onsen.jpg', caption: '16세기 아즈치모모야마 거리를 재현한 천공 정원 온천과 목욕 후 마시는 차가운 유리병 우유의 로망' }
     ]
   },
@@ -88,7 +88,7 @@ export const chapterMeta: Record<string, StoryChapterMeta> = {
       '화려한 네온사인 뒤편에 숨은 오사카의 고즈넉한 시간과 자연',
       '1,300년 전설의 ‘단풍잎 튀김’을 파는 미노오 폭포 산책길',
       '전쟁의 화마를 기적처럼 피한 1920년대 목조 골목, 나카자키초',
-      '고려청자 미술관 나카노시마와 1,800년 고사(古社) 스미요시 신년 축제'
+      '붉은 벽돌 중앙공회당의 나카노시마와 1,800년 고사(古社) 스미요시 신년 축제'
     ],
     paraPhotos: [
       { img: '/images/places/karahori-len.jpg', caption: '오사카 원래의 언덕 지형과 100년 전 목조 가옥이 그대로 살아 숨 쉬는 가라호리 골목 풍경' },
@@ -102,7 +102,7 @@ export const chapterMeta: Record<string, StoryChapterMeta> = {
     heroImg: '/images/places/tenma-kiriko.jpg',
     subheadings: [
       '자유 자치 도시 ‘동양의 베네치아’ 사카이(堺)의 600년 주방칼',
-      '술과 차의 맛을 돋우는 나니와 주석기(스즈키)·덴마 키리코·센슈 타올',
+      '술과 차의 맛을 돋우는 나니와 주석기(스즈키)·덴마 키리코·센슈 타월',
       'Made in Osaka 로컬 가방(마스터피스)·수제 가죽지갑(무네카와)·140년 문구',
       '“집안을 일으킨다(興す)” 220년 전통과자 오코시·G20 와요·백화점 명과'
     ],
@@ -110,7 +110,7 @@ export const chapterMeta: Record<string, StoryChapterMeta> = {
       { img: '/images/places/sakai-knives.jpg', caption: '일본 프로 일식 셰프가 사용하는 전통 수제 단조 화식도(和包丁)의 약 90%를 점유하는 600년 전통 사카이 식도' },
       { img: '/images/places/naniwa-suzuki.jpg', caption: '물이 정화되고 술과 차의 잡미를 없애주는 오사카 국가 지정 전통공예 나니와 주석기(大阪浪華錫器)' },
       { img: '/images/places/masterpiece-osaka.jpg', caption: '오사카 자체 공방 장인들이 만드는 로컬 가방 브랜드 마스터피스 플래그십 스토어' },
-      { img: '/images/places/amidaike-daikoku.jpg', caption: '출세와 번창을 기원하며 1805년부터 선물하던 오사카 전통 쌀강정 오코시와 G20 공식 선물 와요' }
+      { img: '/images/places/amidaike-daikoku.jpg', caption: '출세와 번창을 기원하며 1805년부터 선물하던 오사카 전통 쌀강정 〈아미다이케 다이코쿠〉 오코시' }
     ]
   },
   'chapter-7': {

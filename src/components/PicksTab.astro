@@ -24,7 +24,7 @@ const placesLite = await Promise.all(
   <div id="shared-picks-banner" class="shared-banner" hidden>
     <div class="banner-content">
       <div class="banner-text">
-        <strong class="banner-title">친구가 공유한 오사카 찜 목록이 도착했습니다!</strong>
+        <strong class="banner-title">친구가 공유한 오사카 찜 목록이 도착했습니다.</strong>
         <p class="banner-desc" id="shared-banner-count-text">총 0곳의 장소가 담겨 있습니다.</p>
       </div>
     </div>
@@ -52,7 +52,7 @@ const placesLite = await Promise.all(
 
     <div class="picks-global-actions">
       <button type="button" id="btn-share-picks-link" class="btn btn--primary action-share-link">
-        <span>카톡·친구 공유 링크 복사</span>
+        <span>공유 링크 복사</span>
       </button>
 
       <button type="button" id="btn-clear-all-picks" class="btn action-clear-all" title="전체 삭제">
@@ -65,9 +65,9 @@ const placesLite = await Promise.all(
   <div id="picks-empty-state" class="picks-empty-state">
     <h2 class="empty-title">아직 찜한 장소가 없습니다.</h2>
     <p class="empty-desc">
-      [도감]에서 마음에 드는 가게 카드의 하트(♥)를 눌러보세요!
+      도감에서 마음에 드는 가게 카드의 하트(♥)를 눌러 담아보세요.
     </p>
-    <a href="/places/" class="btn btn--secondary btn-primary-action">
+    <a href="/places/" class="btn btn--primary btn-primary-action">
       맛집·명소 둘러보러 가기
     </a>
   </div>
@@ -76,7 +76,7 @@ const placesLite = await Promise.all(
   <div id="picks-grouped-container" class="picks-grouped-container">
     <section class="picks-area-section" id="area-group-namba" hidden>
       <div class="area-group-header">
-        <span class="area-dot red"></span>
+        <span class="area-dot red" aria-hidden="true"></span>
         <h2 class="area-group-title">난바 · 도톤보리 권역</h2>
         <span class="area-count" id="count-namba">0</span>
       </div>
@@ -85,7 +85,7 @@ const placesLite = await Promise.all(
 
     <section class="picks-area-section" id="area-group-shinsaibashi" hidden>
       <div class="area-group-header">
-        <span class="area-dot orange"></span>
+        <span class="area-dot orange" aria-hidden="true"></span>
         <h2 class="area-group-title">신사이바시 권역</h2>
         <span class="area-count" id="count-shinsaibashi">0</span>
       </div>
@@ -94,7 +94,7 @@ const placesLite = await Promise.all(
 
     <section class="picks-area-section" id="area-group-umeda" hidden>
       <div class="area-group-header">
-        <span class="area-dot blue"></span>
+        <span class="area-dot blue" aria-hidden="true"></span>
         <h2 class="area-group-title">우메다 (키타) 권역</h2>
         <span class="area-count" id="count-umeda">0</span>
       </div>
@@ -103,8 +103,8 @@ const placesLite = await Promise.all(
 
     <section class="picks-area-section" id="area-group-other" hidden>
       <div class="area-group-header">
-        <span class="area-dot gray"></span>
-        <h2 class="area-group-title">기타 (중앙구·혼마치·센슈·외곽) 권역</h2>
+        <span class="area-dot gray" aria-hidden="true"></span>
+        <h2 class="area-group-title">기타 (주오구·혼마치·센슈·외곽) 권역</h2>
         <span class="area-count" id="count-other">0</span>
       </div>
       <div class="area-cards-grid" id="grid-other"></div>

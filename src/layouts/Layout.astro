@@ -13,7 +13,7 @@ interface Props {
 
 const {
   title = "알면 맛있는 오사카 — 친구처럼 들려주는 오사카 음식·역사·골목 이야기",
-  description = `스토리를 먼저 읽고 즐기는 오사카! 400년 음식·역사 화보 스토리텔링, 12월·연말연시 풍습(코모다루·그라코로), ${places.length}곳 엄선 맛집·명소 도감, 초보 생존 가이드와 스마트 찜 바구니`,
+  description = `스토리를 먼저 읽고 즐기는 오사카. 400년 음식·역사 화보 스토리텔링, 12월·연말연시 풍습(코모다루·그라코로), ${places.length}곳 엄선 맛집·명소 도감, 초보 생존 가이드와 스마트 찜 바구니`,
 } = Astro.props;
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://osaka-story.sonagicreative.workers.dev';
@@ -44,14 +44,15 @@ const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
 
     <slot name="head" />
 
-    <!-- 서체: 본문·일본어는 OS 내장, 한국어 제목 명조만 셀프호스팅(astro.config.mjs fonts) -->
+    <!-- 서체: Pretendard Variable(자가 호스팅) + 일본어 OS 서체 + 낙관용 명조(Noto Serif KR) -->
     <Font cssVariable="--font-noto-serif-kr" />
   </head>
   <body>
+    <a href="#main-content" class="skip-link">본문 바로가기</a>
     <Header />
     <Navigation />
 
-    <main class="main-content-wrap">
+    <main id="main-content" class="main-content-wrap">
       <div class="container main-container">
         <slot />
       </div>
@@ -64,18 +65,18 @@ const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
           <span class="footer-title">알면 맛있는 오사카 (osaka-story)</span>
         </div>
         <p class="footer-desc">
-          친구처럼 들려주는 오사카 음식·역사·골목 이야기 및 범용 웹 가이드북 · 순정 Astro 정적 웹사이트
+          친구처럼 들려주는 오사카 음식·역사·골목 이야기와 현장 여행 가이드북
         </p>
         <div class="footer-badges">
           <span class="stamp-badge" lang="ja">浪華現代</span>
           <span class="stamp-badge" lang="ja">天下の台所</span>
         </div>
-        <small class="footer-copy">© 2026 <strong>cdk123</strong> · 알면 맛있는 오사카 (osaka-story). All Rights Reserved.</small>
+        <small class="footer-copy">© 2026 알면 맛있는 오사카 (osaka-story). All Rights Reserved.</small>
       </div>
     </footer>
 
     <button type="button" id="btn-scroll-top" class="scroll-top-fab" aria-label="맨 위로 이동" hidden>
-      <span class="fab-arrow">↑</span>
+      <span class="fab-arrow" aria-hidden="true">↑</span>
       <span class="fab-text">맨 위로</span>
     </button>
 

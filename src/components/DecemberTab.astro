@@ -35,7 +35,7 @@ const placesMap = new Map(places.map((p) => [p.id, p]));
     <!-- 12월 겨울밤의 배경: 오사카 2대 일루미네이션 이야기 -->
     <div class="illum-strip-grid">
       <div class="illum-box">
-        <span class="illum-badge">기네스 세계기록 인증 · 12월 31일 새벽 1시까지 점등!</span>
+        <span class="illum-badge">기네스 세계기록 인증 · 12월 31일 새벽 1시까지 점등</span>
         <strong class="illum-title">미도스지 일루미네이션 (우메다 ↔ 난바 4km 빛의 대로)</strong>
         <p class="illum-desc">
           오사카의 대동맥인 미도스지 대로를 따라 우메다부터 신사이바시·난바까지 약 4km 구간의 은행나무 수백 그루가 황금빛·샴페인골드·주홍빛으로 물듭니다. 특히 12월 31일 밤에는 새해를 맞이하는 시민들을 위해 자정을 넘겨 새벽 1시까지 빛을 밝힙니다.
@@ -128,7 +128,7 @@ const placesMap = new Map(places.map((p) => [p.id, p]));
       </div>
       <h2 class="sec-main-heading">왜 일본인들은 12월이 되면 ‘마쿠도’로 달려갈까? — 겨울 한정판 4선 & 실전 주문판</h2>
       <p class="sec-main-sub">
-        도쿄에서는 맥도날드를 ‘마쿠(マック)’라 부르지만, 오사카 사람들은 억양을 살려 <strong>‘마쿠도(マクド)’</strong>라고 부릅니다. 매년 12월에만 맛볼 수 있는 겨울 한정 메뉴 4가지의 탄생 이야기와, <strong>일본어를 몰라도 그대로 읽거나 들려주면 바로 주문되는 [한국어 뜻 + 한글 발음 + 음성 재생] 카드</strong>입니다.
+        도쿄에서는 맥도날드를 ‘마쿠(<span lang="ja">マック</span>)’라 부르지만, 오사카 사람들은 억양을 살려 ‘마쿠도(<span lang="ja">マクド</span>)’라고 부릅니다. 매년 12월에만 맛볼 수 있는 겨울 한정 메뉴 4가지의 탄생 이야기와, 일본어를 몰라도 그대로 읽거나 들려주면 주문할 수 있는 한국어 뜻·한글 발음·음성 재생 카드입니다.
       </p>
     </div>
 
@@ -168,8 +168,8 @@ const placesMap = new Map(places.map((p) => [p.id, p]));
                 </button>
               </div>
               <div class="order-ko-meaning">한국어: “{item.orderKo}”</div>
-              <div class="order-ko-pronounce">발음: <strong>“{item.orderPronounce}”</strong></div>
-              <div class="order-ja-text" lang="ja">일본어: {item.orderJa}</div>
+              <div class="order-ko-pronounce">발음: “{item.orderPronounce}”</div>
+              <div class="order-ja-text">일본어: <span lang="ja">{item.orderJa}</span></div>
             </div>
           </div>
         </article>

@@ -18,11 +18,11 @@ import { img } from '../lib/images';
     <div class="nys-left">
       <span class="stamp-badge ny-stamp">12월·연말연시 안내</span>
       <p class="nys-text">
-        <strong>12월 31일~1월 3일 오사카 여행자라면?</strong> 짚 감은 술통(코모다루)·해넘이 소바·스미요시 신년 축제·백화점 휴무 생존법과 일본 맥도날드 ‘그라코로’ 주문 가이드는 전용 탭에서 사진과 함께 보실 수 있습니다.
+        12월 31일~1월 3일 오사카 여행자라면 짚 감은 술통(코모다루)·해넘이 메밀국수·스미요시 신년 축제·백화점 휴무 생존법과 일본 맥도날드 ‘그라코로’ 주문 가이드를 전용 페이지에서 사진과 함께 살펴보세요.
       </p>
     </div>
     <a href="/december/" class="btn btn--primary btn-nys-go">
-      12월·연말연시 특집 보러가기 →
+      12월·연말연시 특집 보러 가기 →
     </a>
   </section>
 
@@ -51,8 +51,8 @@ import { img } from '../lib/images';
             ))}
           </ul>
           <div class="air-recommend">
-            <strong class="rec-label">추천:</strong>
-            <span class="rec-text">{route.recommendFor}</span>
+            <span class="rec-label">추천:</span>
+            <span>{route.recommendFor}</span>
           </div>
         </div>
       ))}
@@ -65,7 +65,7 @@ import { img } from '../lib/images';
   <section class="survival-section">
     <div class="sec-title-wrap">
       <span class="stamp-badge">교통 백과</span>
-      <h2 class="sec-title">지하철 · 버스 · 택시 이용 꿀팁</h2>
+      <h2 class="sec-title">지하철 · 버스 · 택시 이용 요령</h2>
       <p class="sec-sub">신용카드 컨택리스 탑승부터 일본 택시 자동문과 승차 정원 규칙까지</p>
     </div>
 
@@ -92,7 +92,7 @@ import { img } from '../lib/images';
   <section class="survival-section">
     <div class="sec-title-wrap">
       <span class="stamp-badge">간판 해독</span>
-      <h2 class="sec-title">거리 표지판 & 식당 앞 노렌(暖簾) 해독법</h2>
+      <h2 class="sec-title">거리 표지판 & 식당 앞 노렌(<span lang="ja">暖簾</span>) 해독법</h2>
       <p class="sec-sub">가게 앞 천 커튼이 걸려 있으면 영업 중! 헷갈리는 한자 간판을 한눈에 정리했습니다.</p>
     </div>
 
@@ -148,7 +148,7 @@ import { img } from '../lib/images';
       <span class="stamp-badge">오사카벤</span>
       <h2 class="sec-title">실전 오사카 사투리 10선 & 원어민 발음 듣기</h2>
       <p class="sec-sub">
-        ‘오오키니~’ 한마디에 식당 주인의 얼굴에 환한 미소가 번집니다. [발음 듣기]를 눌러 억양을 들어보세요!
+        ‘오오키니~’ 한마디에 식당 주인의 얼굴에 미소가 번집니다. 발음 듣기를 눌러 억양을 들어보세요.
       </p>
     </div>
 
@@ -234,12 +234,12 @@ import { img } from '../lib/images';
 
   <div class="seigaiha-divider"></div>
 
-  <!-- 7. 인생샷 포토 스팟 5선 -->
+  <!-- 7. 오사카 대표 사진 명소 5선 -->
   <section class="survival-section">
     <div class="sec-title-wrap">
-      <span class="stamp-badge">인생 사진</span>
-      <h2 class="sec-title">흔하지 않은 오사카 인생샷 포토존 5선</h2>
-      <p class="sec-sub">관광객 인파 없이 일행과 고즈넉한 추억을 남기는 감성 촬영지</p>
+      <span class="stamp-badge">사진 명소</span>
+      <h2 class="sec-title">오사카 대표 사진 명소 5선</h2>
+      <p class="sec-sub">관광객 인파를 벗어나 일행과 고즈넉한 추억을 남기는 촬영지</p>
     </div>
 
     <div class="photospot-grid">
@@ -257,8 +257,8 @@ import { img } from '../lib/images';
             </div>
             <p class="photo-scene">{spot.sceneDesc}</p>
             <div class="photo-tip-box">
-              <strong class="ptip-label">촬영 팁:</strong>
-              <span class="ptip-text">{spot.tip}</span>
+              <span class="ptip-label">촬영 팁:</span>
+              <span>{spot.tip}</span>
             </div>
             {spot.placeId && (
               <a href={`/places/${spot.placeId}/`} class="btn btn--ghost btn-survival-place-jump">

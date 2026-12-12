@@ -2,7 +2,7 @@ import type { CityDistrict, SpecialtyItem, StoryTeaser, TraditionalMarket } from
 
 export const busanComparison = {
   title: '오사카는 부산보다 얼마나 크고 작을까?',
-  summary: '오사카시 중심부는 부산의 약 1/3 크기! 평지에 촘촘히 압축되어 있어 지하철 10~20분이면 어디든 닿습니다.',
+  summary: '오사카시 전체 면적은 부산의 약 1/3 크기입니다. 평지에 촘촘히 압축되어 있어 지하철 10~20분이면 핵심 권역 어디든 닿습니다.',
   heroImage: '/images/city/hero-osaka.jpg',
   stats: [
     {
@@ -15,7 +15,7 @@ export const busanComparison = {
     {
       label: '인구 비교',
       osakaCity: '약 278만 명 (주간 활동인구 370만 이상)',
-      osakaPrefecture: '약 880만 명 (일본 2위 대도시권)',
+      osakaPrefecture: '약 880만 명 (게이한신 대도시권 약 1,900만 명)',
       busanCompare: '부산(약 330만 명)과 거주 인구는 비슷하나, 낮에는 인근 교토·고베에서 수백만 명이 유입',
       note: '도쿄 다음으로 거대한 일본 경제의 핵심 심장부입니다.'
     },
@@ -105,9 +105,9 @@ export const districts: CityDistrict[] = [
     nameKo: '호쿠세츠 & 센슈 (북부 자연 · 남부 장인)',
     nameJa: '北摂・箕面 / 泉州・堺',
     characterKo: '1,300년 단풍잎 튀김 계곡과 600년 역사의 프로 셰프 주방칼 산지',
-    highlights: ['미노오 폭포 피톤치드 산책길', '모미지 덴푸라 (단풍잎 튀김)', '사카이 수제 주방칼(타워 나이프)', '130년 센슈 타올 & 센슈 물가지'],
+    highlights: ['미노오 폭포 피톤치드 산책길', '모미지 덴푸라 (단풍잎 튀김)', '사카이 수제 주방칼(타워 나이프)', '130년 센슈 타월 & 센슈 물가지'],
     subwayStations: ['한큐 미노오역', '난카이 사카이역', '간사이공항역'],
-    description: '오사카의 북쪽 끝과 남쪽 끝에 위치한 숨은 보물입니다. 북부 호쿠세츠는 맑은 물과 계곡 폭포의 힐링을, 남부 센슈와 사카이는 일본 최고의 장인 식도와 1초 흡수 수건의 산지로서 여행의 깊이를 더해줍니다.',
+    description: '오사카의 북쪽 끝과 남쪽 끝에 위치한 숨은 보물입니다. 북부 호쿠세츠는 맑은 물과 계곡 폭포의 힐링을, 남부 센슈와 사카이는 일본 최고의 장인 식도와 물기를 즉시 흡수하는 수건의 산지로서 여행의 깊이를 더해줍니다.',
     image: '/images/places/minoh-waterfall.jpg',
     googleQuery: '箕面大滝 箕面公園',
     jumpTab: 'spots',
@@ -158,10 +158,10 @@ export const markets: TraditionalMarket[] = [
     placeLabel: '구로몬 시장 미식 가이드 카드 보기 →'
   },
   {
-    nameKo: '키즈 도매시장 (기즈 이치바)',
+    nameKo: '키즈 도매시장 (키즈 이치바)',
     nameJa: '木津卸売市場',
     historyKo: '1710년대 자연 발생해 1810년 에도 막부의 공인을 받아 이어져 온 300년 역사의 민간 수산·청과 도매시장',
-    featuresKo: '현지 전문 요리사들이 새벽마다 찾는 로컬 도매시장! 인기 카이센동 집은 오전 6시 전후부터 줄이 서므로 오픈런 아침 코스로 추천',
+    featuresKo: '현지 전문 요리사들이 새벽마다 찾는 로컬 도매시장입니다. 인기 카이센동 집은 오전 6시 전후부터 줄이 서므로 오픈런 아침 코스로 추천',
     signatureFoods: ['새벽 갓 뜬 카이센동', '두툼한 장어구이 덮밥', '계란말이 노포의 다시마키 타마고'],
     access: '오사카메트로 미도스지선·요츠바시선 다이코쿠초역 1번 출구 도보 3분',
     image: '/images/city/market-kizu.jpg',
@@ -173,7 +173,7 @@ export const markets: TraditionalMarket[] = [
     nameKo: '덴진바시스지 상점가',
     nameJa: '天神橋筋商店街',
     historyKo: '오사카텐만구 신사 참배객들을 위해 에도 시대부터 자연스럽게 형성된 상점가',
-    featuresKo: '1초메부터 7초메까지 총 길이 약 2.6km에 달하는 일본 최장(最長)의 아케이드 상점가! 끝까지 완주하면 상점가 연합회에서 ‘완보 증명서’ 발급',
+    featuresKo: '1초메부터 7초메까지 총 길이 약 2.6km에 달하는 일본 최장(最長)의 아케이드 상점가입니다. 끝까지 완주하면 상점가 연합회에서 ‘완보 증명서’ 발급',
     signatureFoods: ['하루코마 카운터 스시', '우마이야 타코야키', '나카무라야 고로케', '옛날식 킷사텐 토스트'],
     access: '오사카메트로 사카이스지선 오기마치역 / 미나미모리마치역 직결',
     image: '/images/city/market-tenjinbashi.jpg',
@@ -197,7 +197,7 @@ export const specialties: SpecialtyItem[] = [
   },
   {
     nameKo: '오사카만 3대 명품 해산물',
-    nameJa: '大阪湾の三大多幸 (真蛸・鱧・虎河豚)',
+    nameJa: '大阪湾の三大名物魚介 (真蛸・鱧・虎河豚)',
     category: '수산물',
     originArea: '오사카만 및 세토내해 연안',
     descriptionKo: '오사카만은 플랑크톤이 풍부해 육질이 차지고 단단한 ‘참문어(마다코)’, 뼈를 잘게 발라내는 섬세한 칼질로 여름을 나는 ‘갯장어(하모)’, 그리고 겨울 미식의 제왕 ‘참복(토라후구)’의 천국입니다.',
@@ -211,7 +211,7 @@ export const specialties: SpecialtyItem[] = [
     nameJa: '塩昆布 (えびすめ)',
     category: '가공식품·조미료',
     originArea: '오사카 주오구 / 신사이바시 (오구라야 야마모토 등)',
-    descriptionKo: '홋카이도에서 들여온 최상급 다시마를 오사카 특제 양념 간장과 미림에 졸여 겉에 하얀 소금 결정이 피어나도록 건조한 천연 밥도둑입니다.',
+    descriptionKo: '홋카이도에서 들여온 최상급 다시마를 오사카 특제 양념 간장과 미림에 조려 겉에 하얀 소금 결정이 피어나도록 건조한 천연 밥도둑입니다.',
     tip: '갓 지은 흰 쌀밥에 두세 가닥만 얹어도 다른 반찬이 필요 없으며, 뜨거운 물을 부어 먹는 오차즈케용으로 최고입니다.',
     image: '/images/places/oguraya-yamamoto.jpg',
     placeId: 'oguraya-yamamoto',
@@ -229,11 +229,11 @@ export const specialties: SpecialtyItem[] = [
     placeLabel: '340년 양갱 총본산 츠루야 하치만 보기 →'
   },
   {
-    nameKo: '사카이 식도 & 센슈 타올 & 나니와 주석기',
+    nameKo: '사카이 식도 & 센슈 타월 & 나니와 주석기',
     nameJa: '堺打刃物・泉州タオル・大阪浪華錫器',
     category: '국가 지정 전통 공예품',
     originArea: '사카이시, 센슈, 오사카시',
-    descriptionKo: '칼날에 이름이 새겨지는 600년 전통의 프로 셰프 수제 화식도, 빨지 않고 바로 써도 1초 만에 물기를 흡수하는 이즈미 산맥 지하수 세척(아토자라시) 타올, 술의 잡미를 없애주는 주석 술잔은 오사카 장인 정신의 3대 정점입니다.',
+    descriptionKo: '칼날에 이름이 새겨지는 600년 전통의 프로 셰프 수제 화식도, 빨지 않고 바로 써도 물기를 즉시 흡수하는 이즈미 산맥 지하수 세척(아토자라시) 타월, 술의 잡미를 없애주는 주석 술잔은 오사카 장인 정신의 3대 정점입니다.',
     tip: '식도는 기내 반입이 절대 불가하므로 반드시 위탁 수하물 캐리어에 넣어야 하며, 주석 잔은 면세점에서 찾기 어려우므로 백화점 7층 공예 코너에서 구매하세요.',
     image: '/images/places/sakai-knives.jpg',
     placeId: 'sakai-knives',
@@ -302,7 +302,7 @@ export const storyTeasers: StoryTeaser[] = [
     title: '전 세계 오므라이스는 왜 1925년 오사카의 작은 양식당에서 탄생했을까?',
     summary: '소화불량으로 매일 오믈렛과 흰 밥만 시키던 단골손님을 안타깝게 여긴 주방장이 케첩 볶음밥을 얇은 달걀지단으로 감싸 내어준 배려가 오늘날 전 세계가 아는 ‘오므라이스(Omu + Rice)’ 완성형이 되었습니다.',
     image: '/images/places/hokkyokusei-omurice.jpg',
-    imageAlt: '1925년 세계 최초 오므라이스',
+    imageAlt: '1925년 오므라이스 완성형',
     storyHref: '/stories/chapter-2/',
     storyLabel: '제2장 스토리 읽기',
     placeId: 'hokkyokusei',

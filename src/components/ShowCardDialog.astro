@@ -17,14 +17,14 @@ const { place, fullNameKo, fullNameJa, telHref, copyPayload, fingerItems } = Ast
 <dialog id="show-driver-dialog" class="show-dialog" aria-labelledby="dialog-place-name-ko">
   <div class="dialog-shell">
     <header class="modal-header">
-      <div class="modal-tabs" role="tablist">
-        <button type="button" class="m-tab-btn active" role="tab" aria-selected="true" data-modal-tab="taxi">
+      <div class="modal-tabs" role="tablist" aria-label="안내 화면 선택">
+        <button type="button" id="tab-btn-taxi" class="m-tab-btn active" role="tab" aria-selected="true" aria-controls="modal-tab-taxi" tabindex="0" data-modal-tab="taxi">
           택시 기사님
         </button>
-        <button type="button" class="m-tab-btn" role="tab" aria-selected="false" data-modal-tab="entrance">
+        <button type="button" id="tab-btn-entrance" class="m-tab-btn" role="tab" aria-selected="false" aria-controls="modal-tab-entrance" tabindex="-1" data-modal-tab="entrance">
           입장·좌석
         </button>
-        <button type="button" class="m-tab-btn" role="tab" aria-selected="false" data-modal-tab="order">
+        <button type="button" id="tab-btn-order" class="m-tab-btn" role="tab" aria-selected="false" aria-controls="modal-tab-order" tabindex="-1" data-modal-tab="order">
           손가락 주문
         </button>
       </div>
@@ -35,7 +35,7 @@ const { place, fullNameKo, fullNameJa, telHref, copyPayload, fingerItems } = Ast
 
     <div class="modal-content" id="dialog-scroll-area">
       <!-- 1. 택시 탭 -->
-      <section id="modal-tab-taxi" class="modal-tab-pane active" role="tabpanel">
+      <section id="modal-tab-taxi" class="modal-tab-pane active" role="tabpanel" aria-labelledby="tab-btn-taxi">
         <div class="lead-phrase-box">
           <p class="japanese-lead" lang="ja">運転手さん、ここまでお願いします。</p>
           <span class="korean-lead">기사님, 여기로 가주세요.</span>
@@ -48,18 +48,18 @@ const { place, fullNameKo, fullNameJa, telHref, copyPayload, fingerItems } = Ast
 
         <div class="address-card">
           <div class="addr-row">
-            <span class="addr-label">住所 (주소)</span>
+            <span class="addr-label"><span lang="ja">住所</span> (주소)</span>
             <span class="addr-value" lang="ja">{place.addressJa || '大阪府大阪市中央区'}</span>
             <span class="addr-sub-ko">{place.addressKo}</span>
           </div>
           {telHref && (
             <div class="addr-row">
-              <span class="addr-label">電話 (전화)</span>
+              <span class="addr-label"><span lang="ja">電話</span> (전화)</span>
               <a href={telHref} class="addr-value phone">{place.phone}</a>
             </div>
           )}
           <div class="addr-row">
-            <span class="addr-label">営業時間 (영업시간)</span>
+            <span class="addr-label"><span lang="ja">営業時間</span> (영업시간)</span>
             <span class="addr-sub-ko">{place.openHours || '-'}</span>
           </div>
           <button type="button" id="btn-copy-address" class="btn-copy-addr" data-copy={copyPayload}>
@@ -75,15 +75,15 @@ const { place, fullNameKo, fullNameJa, telHref, copyPayload, fingerItems } = Ast
         </div>
 
         <div class="taxi-family-warning">
-          <strong class="warn-title">일본 택시 탑승 인원 안내</strong>
+          <span class="warn-title">일본 택시 탑승 인원 안내</span>
           <p class="warn-desc">
-            일본 일반 택시(도요타 재팬택시/크라운)는 <strong>최대 4인까지만 탑승 가능</strong>합니다. 5인 이상 일행은 <strong>택시 2대로 나누어 탑승</strong>하시거나, Uber 앱에서 <strong>Taxi XL / Premier Van(대형 밴)</strong>을 호출하세요.
+            일본 일반 택시(도요타 재팬택시·크라운)는 최대 4인까지만 탑승할 수 있습니다. 5인 이상 일행은 택시 2대로 나누어 탑승하거나, Uber 앱에서 대형 밴(Taxi XL / Premier Van)을 호출하세요.
           </p>
         </div>
       </section>
 
       <!-- 2. 식당 입구 탭 -->
-      <section id="modal-tab-entrance" class="modal-tab-pane" role="tabpanel">
+      <section id="modal-tab-entrance" class="modal-tab-pane" role="tabpanel" aria-labelledby="tab-btn-entrance" hidden>
         <div class="phrase-card">
           <span class="badge-role">예약 없이 현장 입장 문의</span>
           <p class="phrase-ja-giant" lang="ja">予約していないのですが、今入れますか？</p>
@@ -92,12 +92,12 @@ const { place, fullNameKo, fullNameJa, telHref, copyPayload, fingerItems } = Ast
         </div>
 
         <div class="phrase-card highlight-card">
-          <span class="badge-role golden">★ 초강력 웨이팅 단축 치트키</span>
+          <span class="badge-role golden">대기 시간 단축 팁</span>
           <p class="phrase-ja-giant" lang="ja">席が分かれても大丈夫です。</p>
           <p class="phrase-pronounce">세키가 와카레테모 다이죠-부데스.</p>
-          <p class="phrase-meaning">자리가 서로 나뉘어 앉아도 괜찮습니다!</p>
+          <p class="phrase-meaning">자리가 나뉘어 앉아도 괜찮습니다.</p>
           <div class="cheat-explain">
-            다인원 한 테이블은 대기가 길지만, 따로 앉아도 괜찮다고 보여주면 5분 만에 입장하는 경우가 많습니다!
+            다인원 한 테이블은 대기가 길지만, 따로 앉아도 괜찮다고 보여주면 훨씬 빠르게 입장하는 경우가 많습니다.
           </div>
         </div>
 
@@ -117,7 +117,7 @@ const { place, fullNameKo, fullNameJa, telHref, copyPayload, fingerItems } = Ast
       </section>
 
       <!-- 3. 손가락 주문 탭 -->
-      <section id="modal-tab-order" class="modal-tab-pane" role="tabpanel">
+      <section id="modal-tab-order" class="modal-tab-pane" role="tabpanel" aria-labelledby="tab-btn-order" hidden>
         <div class="order-lead-box">
           <p class="phrase-ja-giant" lang="ja">これをお願いします。</p>
           <span class="korean-lead">손가락으로 메뉴를 가리키며: “이걸로 주세요.”</span>
@@ -136,7 +136,7 @@ const { place, fullNameKo, fullNameJa, telHref, copyPayload, fingerItems } = Ast
         </div>
 
         <div class="order-options-group">
-          <h2 class="options-title">자주 쓰는 실전 요청 카드 (손가락으로 콕 짚기)</h2>
+          <h2 class="options-title">자주 쓰는 실전 요청 카드 (손가락으로 가리켜 주문하기)</h2>
           <div class="option-item-card">
             <div class="opt-ja" lang="ja">生卵は別皿でお願いします。</div>
             <div class="opt-ko">날계란은 다른 접시에 따로 담아주세요. (카레/우동 등)</div>

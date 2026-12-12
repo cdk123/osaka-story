@@ -14,14 +14,23 @@ export function initPlaceDetail() {
       order: document.getElementById('modal-tab-order'),
     };
 
-    function selectTab(name: 'taxi' | 'entrance' | 'order') {
+    const tabOrder: ('taxi' | 'entrance' | 'order')[] = ['taxi', 'entrance', 'order'];
+
+    function selectTab(name: 'taxi' | 'entrance' | 'order', focusBtn = false) {
       tabBtns.forEach((btn) => {
         const active = btn.getAttribute('data-modal-tab') === name;
         btn.classList.toggle('active', active);
         btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+        if (active && focusBtn) btn.focus();
       });
-      (Object.keys(panes) as ('taxi' | 'entrance' | 'order')[]).forEach((key) => {
-        panes[key]?.classList.toggle('active', key === name);
+      tabOrder.forEach((key) => {
+        const pane = panes[key];
+        if (!pane) return;
+        const active = key === name;
+        pane.classList.toggle('active', active);
+        if (active) pane.removeAttribute('hidden');
+        else pane.setAttribute('hidden', 'true');
       });
       if (scrollArea) scrollArea.scrollTop = 0;
     }
@@ -70,6 +79,24 @@ export function initPlaceDetail() {
         const t = btn.getAttribute('data-modal-tab') as 'taxi' | 'entrance' | 'order' | null;
         if (t) selectTab(t);
       });
+      btn.addEventListener('keydown', (e) => {
+        const cur = btn.getAttribute('data-modal-tab') as 'taxi' | 'entrance' | 'order' | null;
+        if (!cur) return;
+        const idx = tabOrder.indexOf(cur);
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          selectTab(tabOrder[(idx + 1) % tabOrder.length], true);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          selectTab(tabOrder[(idx - 1 + tabOrder.length) % tabOrder.length], true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          selectTab(tabOrder[0], true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          selectTab(tabOrder[tabOrder.length - 1], true);
+        }
+      });
     });
   }
 
@@ -82,7 +109,7 @@ export function initPlaceDetail() {
         throw new Error('Clipboard API unavailable');
       }
       await navigator.clipboard.writeText(text);
-      toast('일본어 주소와 상호가 복사되었습니다!');
+      toast('일본어 주소와 상호를 복사했습니다.');
     } catch (err) {
       console.warn('[place-detail] Address copy failed:', err);
       toast('주소 복사에 실패했습니다.');
@@ -98,7 +125,7 @@ export function initPlaceDetail() {
         text: `오사카 추천 장소 [${title}] 상세 정보입니다:`,
         url: window.location.href,
       },
-      '장소 링크가 복사되었습니다. 카톡에 붙여넣으세요.'
+      '장소 링크를 복사했습니다. 메신저나 메모장에 붙여 넣으세요.'
     );
   });
 }

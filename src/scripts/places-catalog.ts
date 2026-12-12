@@ -70,8 +70,13 @@ export function initPlacesCatalog() {
       const secCountEl = sec.querySelector(`[data-sec-count="${secId}"]`);
       if (secCountEl) secCountEl.textContent = String(secMatched);
 
-      if (secMatched > 0) sec.removeAttribute('hidden');
-      else sec.setAttribute('hidden', 'true');
+      if (secMatched > 0) {
+        sec.removeAttribute('hidden');
+        sec.classList.toggle('search-active', Boolean(query));
+      } else {
+        sec.setAttribute('hidden', 'true');
+        sec.classList.remove('search-active');
+      }
     });
 
     if (matchingCountEl) matchingCountEl.textContent = String(totalMatched);

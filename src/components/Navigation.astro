@@ -23,7 +23,7 @@ const isTabActive = (href: string) => (href === '/' ? pathname === '/' : pathnam
 ---
 
 <!-- 태블릿 & 데스크톱 플랫 5대 탭바 -->
-<nav class="desktop-nav" aria-label="메인 네비게이션">
+<nav class="desktop-nav" aria-label="메인 내비게이션">
   <div class="container">
     <div class="kifuda-tab-bar">
       {tabs.map((tab) => {
@@ -49,7 +49,7 @@ const isTabActive = (href: string) => (href === '/' ? pathname === '/' : pathnam
 </nav>
 
 <!-- 모바일 하단 고정 5대 탭바 (단색 18px SVG 아이콘) -->
-<nav class="mobile-bottom-nav" aria-label="모바일 하단 네비게이션">
+<nav class="mobile-bottom-nav" aria-label="모바일 하단 내비게이션">
   <div class="mobile-tabs-wrap">
     {tabs.map((tab) => {
       const active = isTabActive(tab.href);

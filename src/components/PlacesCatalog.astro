@@ -34,7 +34,7 @@ const spotCount = allSections.filter((s) => s.group === 'spot').reduce((sum, s) 
 
   <!-- 2. 필터 & 검색 컨트롤 -->
   <section class="filter-bar" id="catalog-filter-bar">
-    <div class="cat-chips-rail" aria-label="분류 선택">
+    <div class="cat-chips-rail" role="group" aria-label="분류 선택">
       <button type="button" class="chip cat-chip active" data-cat-chip="all" aria-pressed="true">
         <span>전체</span>
         <span class="chip-cnt">{places.length}</span>
@@ -61,6 +61,7 @@ const spotCount = allSections.filter((s) => s.group === 'spot').reduce((sum, s) 
           type="search"
           id="catalog-search-input"
           placeholder="가게명·일본어 상호·메뉴 검색"
+          aria-label="가게명, 일본어 상호, 대표 메뉴 검색"
           class="search-input"
           autocomplete="off"
         />
@@ -120,7 +121,7 @@ const spotCount = allSections.filter((s) => s.group === 'spot').reduce((sum, s) 
               <p class="cat-desc">{sec.description}</p>
               <div class="cat-tip-bar">{sec.tip}</div>
               <div class="cat-story-action">
-                <a href={`/stories/${sec.storyChapterId}/`} class="btn btn--secondary btn-open-story-chapter">
+                <a href={`/stories/${sec.storyChapterId}/`} class="btn btn--primary btn-open-story-chapter">
                   관련 역사·배경 이야기 읽기 →
                 </a>
               </div>

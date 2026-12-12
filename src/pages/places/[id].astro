@@ -69,7 +69,7 @@ const pageDescription = `${place.nameKo} (${place.areaLabel}) — 대표 메뉴:
           <span class="area-badge">{place.areaLabel}</span>
           <div class="stamp-group">
             {place.badges.map((badge) => (
-              <span class="stamp-badge">{badge}</span>
+              <span class="stamp-badge" lang="ja">{badge}</span>
             ))}
           </div>
         </div>
@@ -173,8 +173,8 @@ const pageDescription = `${place.nameKo} (${place.areaLabel}) — 대표 메뉴:
           <p class="story-desc">{place.story}</p>
           {place.tip && (
             <div class="tip-box">
-              <strong class="tip-label">현장 꿀팁</strong>
-              <span class="tip-content">{place.tip}</span>
+              <span class="tip-label">현장 팁</span>
+              <span>{place.tip}</span>
             </div>
           )}
         </section>

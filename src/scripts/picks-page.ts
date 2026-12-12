@@ -148,7 +148,7 @@ export function initPicksPage() {
   sharePicksBtn?.addEventListener('click', () => {
     const myPicks = sanitize(getPicks());
     if (myPicks.length === 0) {
-      toast('아직 찜한 장소가 없습니다! 먼저 하트로 찜해보세요.');
+      toast('아직 찜한 장소가 없습니다. 먼저 하트로 찜해 보세요.');
       return;
     }
     const shareUrl = new URL('/picks/', window.location.origin);
@@ -157,10 +157,10 @@ export function initPicksPage() {
     void shareOrCopy(
       {
         title: '내가 찜한 오사카 미식·명소 코스',
-        text: `오사카 여행에서 가보고 싶은 장소 ${myPicks.length}곳을 정리했습니다! 확인해 보세요:`,
+        text: `오사카 여행에서 가보고 싶은 장소 ${myPicks.length}곳을 정리했습니다.`,
         url: shareUrl.toString(),
       },
-      '공유 링크가 복사되었습니다. 단톡방이나 메모장에 붙여넣으세요.'
+      '공유 링크를 복사했습니다. 메신저나 메모장에 붙여 넣으세요.'
     );
   });
 
@@ -246,15 +246,15 @@ export function initPicksPage() {
     setPicks(merged);
     banner?.setAttribute('hidden', 'true');
     cleanPicksParamFromUrl();
-    toast('친구의 찜 목록이 내 찜에 안전하게 합쳐졌습니다!');
+    toast('친구의 찜 목록을 내 찜에 합쳤습니다.');
   });
 
   document.getElementById('btn-replace-picks')?.addEventListener('click', async () => {
-    if (await askConfirm('찜 목록 교체', '기존 내 찜 목록을 지우고 친구의 찜 목록으로 완전히 교체하시겠습니까?')) {
+    if (await askConfirm('찜 목록 교체', '기존 내 찜 목록을 지우고 친구의 찜 목록으로 교체하시겠습니까?')) {
       setPicks(pendingSharedPicks);
       banner?.setAttribute('hidden', 'true');
       cleanPicksParamFromUrl();
-      toast('친구의 찜 목록으로 교체되었습니다!');
+      toast('친구의 찜 목록으로 교체했습니다.');
     }
   });
 
