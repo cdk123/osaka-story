@@ -11,6 +11,7 @@ updated: "2026-12-12"
 - **디자인 토큰·규격**: [DESIGN.md](DESIGN.md) (`src/styles/app.css` 1:1 정합)
 - **실행·검증 명령**: [README.md](README.md)
 - **데이터·계약 스키마**: `src/data/schemas.ts` (`Zod v4 .strict()`)
+- **클라우드 환경 · CI/CD**: [.agents/environment.json](.agents/environment.json) · [.github/workflows/deploy.yml](.github/workflows/deploy.yml)
 
 ## 실행 규율
 1. `dist/`를 직접 수정하지 않는다.
